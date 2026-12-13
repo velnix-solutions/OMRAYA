@@ -1,0 +1,1270 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-00 — Landing Page — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details[open] summary .accordion-chevron { transform: rotate(180deg); }
+    .hero-lighting {
+      background-image:
+        radial-gradient(640px circle at 78% 28%, rgba(6, 182, 212, 0.14), transparent 60%),
+        radial-gradient(560px circle at 22% 72%, rgba(37, 99, 235, 0.18), transparent 65%);
+    }
+    .cta-lighting {
+      background-image:
+        radial-gradient(520px circle at 50% 0%, rgba(6, 182, 212, 0.14), transparent 70%);
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 250ms cubic-bezier(0.2, 0, 0, 1), transform 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pure-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. NAVIGATION -->
+  <header id="site-nav" class="sticky top-0 z-50 w-full bg-pure-white border-b border-border transition-shadow duration-state-change ease-state-change">
+    <div class="max-w-[1200px] mx-auto px-container-pad h-16 md:h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue rounded">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#102A43"></rect>
+          <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-navy tracking-tight">OMRAYA</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#solution" data-design-text-token="label-md" class="font-body text-label-md text-slate-gray hover:text-deep-navy transition-colors duration-state-change">Solution</a>
+        <a href="#features" data-design-text-token="label-md" class="font-body text-label-md text-slate-gray hover:text-deep-navy transition-colors duration-state-change">Features</a>
+        <a href="#product-showcase" data-design-text-token="label-md" class="font-body text-label-md text-slate-gray hover:text-deep-navy transition-colors duration-state-change">Product</a>
+        <a href="#how-it-works" data-design-text-token="label-md" class="font-body text-label-md text-slate-gray hover:text-deep-navy transition-colors duration-state-change">How It Works</a>
+        <a href="#faq" data-design-text-token="label-md" class="font-body text-label-md text-slate-gray hover:text-deep-navy transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openDemoModal()" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Book a Demo</span>
+        </button>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-pure-white text-deep-navy border border-border hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change ease-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-border bg-pure-white px-container-pad py-gutter-lg">
+      <nav aria-label="Mobile" class="flex flex-col gap-gutter-md">
+        <a href="#solution" class="mobile-nav-link font-body text-title-md text-midnight py-gutter-xs">Solution</a>
+        <a href="#features" class="mobile-nav-link font-body text-title-md text-midnight py-gutter-xs">Features</a>
+        <a href="#product-showcase" class="mobile-nav-link font-body text-title-md text-midnight py-gutter-xs">Product</a>
+        <a href="#how-it-works" class="mobile-nav-link font-body text-title-md text-midnight py-gutter-xs">How It Works</a>
+        <a href="#faq" class="mobile-nav-link font-body text-title-md text-midnight py-gutter-xs">FAQ</a>
+        <button type="button" onclick="openDemoModal()" class="mt-gutter-sm inline-flex items-center justify-center h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Book a Demo</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO AND PRODUCT PREVIEW -->
+    <section class="relative bg-deep-navy text-on-deep-navy overflow-hidden">
+      <div class="hero-lighting absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-[1200px] mx-auto px-container-pad py-section-sm md:py-section-lg lg:py-section-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-navy-surface border border-navy-border">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-cyan-glow">AI Lead Intelligence for Dubai Real Estate</span>
+            </div>
+
+            <h1 data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-on-deep-navy text-balance">
+              Qualify every property inquiry in seconds, not hours.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted max-w-prose text-pretty">
+              OMRAYA captures, qualifies, and scores buyer leads from Property Finder, Bayut, and WhatsApp—routing cash-ready clients straight to your top Dubai advisors.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openDemoModal()" class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Book a Demo</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <a href="#how-it-works" class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-navy-surface text-on-navy-surface border border-navy-border font-body text-label-lg hover:bg-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">See How It Works</span>
+              </a>
+            </div>
+
+            <!-- Key Hero Proof Metrics -->
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-navy-border">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-deep-navy tabular-nums">11s</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Avg. AI response</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-cyan-glow tabular-nums">3.4x</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Viewing conversion</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-deep-navy tabular-nums">24/7</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">EN &amp; AR coverage</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Product Mockup -->
+          <div class="lg:col-span-6">
+            <div class="bg-pure-white text-midnight rounded-lg border border-navy-border shadow-2xl overflow-hidden">
+              <!-- Mockup Top Bar -->
+              <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-cloud-white border-b border-border">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-deep-navy">OMRAYA Lead Queue — Dubai Marina &amp; Palm</span>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">LIVE AI</span>
+              </div>
+
+              <!-- Mockup KPI Row -->
+              <div class="grid grid-cols-3 gap-gutter-sm p-gutter-md bg-pure-white border-b border-border">
+                <div class="p-gutter-sm rounded bg-cloud-white border border-border">
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Qualified Today</div>
+                  <div data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight tabular-nums">48</div>
+                </div>
+                <div class="p-gutter-sm rounded bg-cloud-white border border-border">
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Cash Buyers</div>
+                  <div data-design-text-token="title-lg" class="font-headline text-title-lg text-royal-blue tabular-nums">31</div>
+                </div>
+                <div class="p-gutter-sm rounded bg-cloud-white border border-border">
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Est. Pipeline</div>
+                  <div data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight tabular-nums">AED 184M</div>
+                </div>
+              </div>
+
+              <!-- Mockup Lead Rows -->
+              <div class="divide-y divide-border">
+                <div class="p-gutter-md flex items-center justify-between gap-gutter-sm bg-blue-tint">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-on-blue-tint">Tariq Al Mansoori</span>
+                      <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-pure-white text-royal-blue font-mono text-label-sm">WHATSAPP</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Palm Jumeirah · 4BR Villa · Cash Ready</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-blue-tint tabular-nums">AED 14.5M</div>
+                    <span data-design-text-token="label-sm" class="inline-block px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm tabular-nums">SCORE 94</span>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md flex items-center justify-between gap-gutter-sm bg-pure-white">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">Elena Petrova</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Dubai Hills Estate · Off-Plan · Viewing Thu</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">AED 6.2M</div>
+                    <span data-design-text-token="label-sm" class="inline-block px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm tabular-nums">SCORE 89</span>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md flex items-center justify-between gap-gutter-sm bg-pure-white">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">Vikram Mehta</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Downtown Dubai · 2BR Investment · Pre-approved</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">AED 3.8M</div>
+                    <span data-design-text-token="label-sm" class="inline-block px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm tabular-nums">SCORE 82</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Qualification Footer Note -->
+              <div class="px-gutter-md py-gutter-sm bg-cloud-white border-t border-border flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-midnight">Auto-routed to Layla Haddad (Senior Palm Advisor)</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray tabular-nums">9s ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRUST AND PRODUCT POSITIONING -->
+    <section class="bg-pure-white border-b border-border py-section-sm">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <p data-design-text-token="label-lg" class="font-body text-label-lg text-deep-navy">
+            Built to connect seamlessly with Dubai&#39;s leading property portals and brokerage CRMs
+          </p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">
+            Zero manual CSV exports · Instant webhook sync
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">Property Finder</span>
+          </div>
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">Bayut</span>
+          </div>
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">Dubizzle</span>
+          </div>
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">WhatsApp API</span>
+          </div>
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">HubSpot</span>
+          </div>
+          <div class="flex items-center justify-center h-12 px-gutter-md rounded bg-cloud-white border border-border">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">Salesforce</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUSINESS PROBLEMS -->
+    <section class="bg-cloud-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+            Why Dubai brokerages lose high-intent buyers before the first call
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+            High portal spend only pays off when every inquiry is answered immediately and routed with accurate buyer context.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="flex items-start gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg h-full">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Slow Portal Follow-Up</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Buyers browsing Bayut or Property Finder message three agencies at once. A 20-minute delay means a competitor books the viewing first.
+              </p>
+            </div>
+          </article>
+
+          <article class="flex items-start gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg h-full">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">filter_alt_off</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Unqualified Inquiry Noise</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Senior advisors waste hours chasing low-intent clicks instead of closing AED 5M+ cash buyers and off-plan portfolio investors.
+              </p>
+            </div>
+          </article>
+
+          <article class="flex items-start gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg h-full">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_error</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Fragmented WhatsApp Threads</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Critical details—financing status, Golden Visa goals, and handover timelines—stay trapped on personal phones instead of your CRM.
+              </p>
+            </div>
+          </article>
+
+          <article class="flex items-start gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg h-full">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility_off</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Zero Attribution Visibility</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Managing directors lack real-time insight into which portals, Meta campaigns, or community listings produce qualified viewings.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OMRAYA SOLUTION -->
+    <section id="solution" class="bg-pure-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+              An intelligent qualification layer between your portals and advisors
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+              OMRAYA engages every inbound lead within seconds on WhatsApp and web chat, verifies real buying readiness, and delivers a scored dossier directly into your CRM.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Verifies AED budget, cash vs. mortgage, and target community</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Scores buyer intent from 0–100 with transparent reasoning</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Routes warm buyers to the right language &amp; area specialist</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-cloud-white border border-border rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- Pipeline Visual Flow -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+                <div class="bg-pure-white border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">1. CAPTURE</span>
+                  <div data-design-text-token="title-md" class="font-headline text-title-md text-midnight">All Inbound Channels</div>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="body-sm" class="px-gutter-sm py-gutter-xs rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">Bayut</span>
+                    <span data-design-text-token="body-sm" class="px-gutter-sm py-gutter-xs rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">Property Finder</span>
+                    <span data-design-text-token="body-sm" class="px-gutter-sm py-gutter-xs rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">WhatsApp</span>
+                  </div>
+                </div>
+
+                <div class="bg-deep-navy text-on-deep-navy border border-navy-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">2. OMRAYA AI</span>
+                    <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+                  </div>
+                  <div data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy">Instant Qualification</div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">
+                    Natural EN/AR dialogue extracts budget, unit type, and viewing window in 11s.
+                  </p>
+                </div>
+
+                <div class="bg-pure-white border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-royal-blue">3. ROUTE &amp; SYNC</span>
+                  <div data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Advisor &amp; CRM</div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">
+                    Hot leads (80+) trigger instant advisor WhatsApp alerts and full CRM logging.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CORE FEATURES -->
+    <section id="features" class="bg-cloud-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+            Everything your brokerage needs to turn inquiries into viewings
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+            Designed around how Dubai real estate teams actually operate across off-plan launches and secondary luxury sales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Feature 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Instant AI Qualification</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Sub-12 second response</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Greets every portal and ad inquiry on WhatsApp immediately, confirming budget, bedroom count, and purchase timeline.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Intent &amp; Budget Scoring</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">0–100 AI readiness score</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Distinguishes cash-ready investors and pre-approved residents from casual browsers using clear, auditable scoring signals.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Smart Advisor Routing</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Community &amp; language match</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Assigns Palm, Downtown, or Dubai Hills inquiries to the right specialist based on language, availability, and deal tier.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">translate</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Multilingual Conversations</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">EN, AR, RU, ZH native</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Communicates fluently with international buyers in their preferred language while syncing clean English summaries to your CRM.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Automated Viewing Booking</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Direct calendar sync</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Proposes available viewing slots to qualified buyers and sends calendar invites with property briefs to both parties.
+              </p>
+            </div>
+          </article>
+
+          <!-- Feature 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm hover:shadow-md hover:border-royal-blue transition-all duration-state-change ease-state-change h-full">
+            <header class="flex items-start gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync_alt</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Two-Way CRM Sync</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">HubSpot, Salesforce &amp; more</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Eliminates manual data entry by writing structured lead fields, transcripts, and portal attribution directly into your CRM.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRODUCT INTERFACE SHOWCASE -->
+    <section id="product-showcase" class="bg-pure-white py-section-lg lg:py-section-xl reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+              Inside the OMRAYA Command Center
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+              Inspect live lead scores, AI qualification transcripts, and portal ROI in one uncluttered workspace.
+            </p>
+          </div>
+
+          <!-- Interactive Showcase Tabs -->
+          <div role="tablist" aria-label="Product views" class="inline-flex p-gutter-xs rounded bg-cloud-white border border-border self-start">
+            <button type="button" role="tab" aria-selected="true" data-tab-target="tab-pipeline" class="showcase-tab px-gutter-md py-gutter-sm rounded bg-pure-white text-deep-navy shadow-sm font-body text-label-md transition-colors duration-state-change">
+              Lead Pipeline
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-target="tab-dossier" class="showcase-tab px-gutter-md py-gutter-sm rounded text-slate-gray hover:text-midnight font-body text-label-md transition-colors duration-state-change">
+              AI Dossier
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-target="tab-analytics" class="showcase-tab px-gutter-md py-gutter-sm rounded text-slate-gray hover:text-midnight font-body text-label-md transition-colors duration-state-change">
+              Portal Analytics
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Window Frame -->
+        <div class="bg-pure-white border border-border rounded-lg shadow-lg overflow-hidden">
+          <!-- Window Chrome -->
+          <div class="px-gutter-lg py-gutter-md bg-cloud-white border-b border-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-deep-navy">OMRAYA Workspace · Dubai Brokerage HQ</span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">SYNCED WITH HUBSPOT</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-slate-gray tabular-nums">Q4 Pipeline · 142 Active Qualified Leads</span>
+          </div>
+
+          <!-- TAB 1: Lead Pipeline -->
+          <div id="tab-pipeline" class="showcase-panel grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border">
+            <div class="lg:col-span-8 overflow-x-auto">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Lead</span></th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Source</span></th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Community</span></th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Budget</span></th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">AI Score</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    <tr class="bg-blue-tint">
+                      <td class="py-gutter-md px-gutter-md">
+                        <div data-design-text-token="label-lg" class="font-body text-label-lg text-on-blue-tint">Tariq Al Mansoori</div>
+                        <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Cash Buyer · Viewing Thu</div>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Property Finder</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-blue-tint">Palm Jumeirah</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-blue-tint tabular-nums">AED 14.5M</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm tabular-nums">94 / HOT</span></td>
+                    </tr>
+                    <tr class="hover:bg-cloud-white transition-colors duration-state-change">
+                      <td class="py-gutter-md px-gutter-md">
+                        <div data-design-text-token="label-lg" class="font-body text-label-lg text-midnight">Elena Petrova</div>
+                        <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Off-Plan · 3BR Villa</div>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Bayut</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Dubai Hills</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">AED 6.2M</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm tabular-nums">89 / HOT</span></td>
+                    </tr>
+                    <tr class="hover:bg-cloud-white transition-colors duration-state-change">
+                      <td class="py-gutter-md px-gutter-md">
+                        <div data-design-text-token="label-lg" class="font-body text-label-lg text-midnight">Vikram Mehta</div>
+                        <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Mortgage Pre-approved</div>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Meta Lead Ad</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Downtown Dubai</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">AED 3.8M</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm tabular-nums">82 / WARM</span></td>
+                    </tr>
+                    <tr class="hover:bg-cloud-white transition-colors duration-state-change">
+                      <td class="py-gutter-md px-gutter-md">
+                        <div data-design-text-token="label-lg" class="font-body text-label-lg text-midnight">Claire Dubois</div>
+                        <div data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Q1 Relocation · 2BR</div>
+                      </td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">WhatsApp Direct</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-midnight">Dubai Marina</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">AED 2.9M</span></td>
+                      <td class="py-gutter-md px-gutter-md"><span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm tabular-nums">68 / NURTURE</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Selected Lead AI Qualification Sidebar -->
+            <div class="lg:col-span-4 p-gutter-lg bg-cloud-white flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-royal-blue">AI QUALIFICATION SUMMARY</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-midnight tabular-nums">94 / 100</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Tariq Al Mansoori</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Routed to Layla Haddad · 11s response</p>
+              </div>
+              <div class="bg-pure-white border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Financing</span>
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">100% Cash Ready</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Timeline</span>
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Within 30 Days</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Viewing Slot</span>
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-royal-blue">Thu, 4:00 PM GST</span>
+                </div>
+              </div>
+              <!-- Mini SVG Chart: Weekly Qualified Leads -->
+              <div class="bg-pure-white border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Weekly Qualified Volume</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-success-tint bg-success-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">+38%</span>
+                </div>
+                <svg viewBox="0 0 260 56" class="w-full h-14" aria-label="Weekly qualified leads bar chart">
+                  <rect x="8" y="34" width="24" height="18" rx="4" fill="#E2E8F0"></rect>
+                  <rect x="44" y="28" width="24" height="24" rx="4" fill="#E2E8F0"></rect>
+                  <rect x="80" y="22" width="24" height="30" rx="4" fill="#E2E8F0"></rect>
+                  <rect x="116" y="18" width="24" height="34" rx="4" fill="#2563EB"></rect>
+                  <rect x="152" y="12" width="24" height="40" rx="4" fill="#2563EB"></rect>
+                  <rect x="188" y="8" width="24" height="44" rx="4" fill="#06B6D4"></rect>
+                  <rect x="224" y="4" width="24" height="48" rx="4" fill="#102A43"></rect>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: AI Dossier -->
+          <div id="tab-dossier" hidden class="showcase-panel p-gutter-lg md:p-gutter-xl bg-pure-white grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-border pb-gutter-sm">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-midnight">WhatsApp AI Qualification Transcript</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">AUTO-TRANSLATED TO EN</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-cloud-white border border-border max-w-lg">
+                  <div data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray mb-gutter-xs">BUYER · 10:14:02 GST</div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-midnight">Hi, I saw the 4BR Signature Villa listing on Palm Jumeirah. Is it vacant on transfer?</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-deep-navy text-on-deep-navy max-w-lg self-end">
+                  <div data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow mb-gutter-xs">OMRAYA AI · 10:14:11 GST (9s)</div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-deep-navy">Hello Tariq! Yes, the villa is vacant on transfer. Are you looking to purchase with cash or mortgage, and when would you like to view?</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-cloud-white border border-border max-w-lg">
+                  <div data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray mb-gutter-xs">BUYER · 10:15:08 GST</div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-midnight">Cash purchase, budget up to AED 15M. Thursday at 4 PM works well.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-cloud-white border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-royal-blue">EXTRACTED CRM FIELDS</span>
+              <div class="divide-y divide-border">
+                <div class="py-gutter-sm flex justify-between"><span class="text-body-sm text-slate-gray">Intent</span><span class="text-label-md text-midnight">Primary Residence</span></div>
+                <div class="py-gutter-sm flex justify-between"><span class="text-body-sm text-slate-gray">Verified Budget</span><span class="font-mono text-mono-md text-midnight tabular-nums">AED 15,000,000</span></div>
+                <div class="py-gutter-sm flex justify-between"><span class="text-body-sm text-slate-gray">Payment Type</span><span class="text-label-md text-on-success-tint">Cash Buyer</span></div>
+                <div class="py-gutter-sm flex justify-between"><span class="text-body-sm text-slate-gray">Viewing Booked</span><span class="text-label-md text-royal-blue">Thu · 4:00 PM</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Portal Analytics -->
+          <div id="tab-analytics" hidden class="showcase-panel p-gutter-lg md:p-gutter-xl bg-pure-white flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-md bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Property Finder Qualified Rate</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight tabular-nums">41.8%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-tint">+14.2% vs. manual triage</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Bayut Qualified Rate</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight tabular-nums">36.4%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-tint">10s median first reply</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Qualified Pipeline Value</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-royal-blue tabular-nums">AED 412M</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Last 30 days across 18 advisors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HOW IT WORKS -->
+    <section id="how-it-works" class="bg-cloud-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+            Live in your brokerage in under 48 hours
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+            No complex engineering project. Connect your portals and CRM, set your qualification rules, and let OMRAYA handle the first response.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">STEP 1</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Connect Portals &amp; WhatsApp</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Link Property Finder, Bayut, Meta Lead Ads, and your WhatsApp Business API alongside HubSpot or Salesforce.
+            </p>
+          </div>
+
+          <div class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-cyan-tint text-on-cyan-tint">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">STEP 2</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">AI Qualifies Every Lead</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              OMRAYA replies in seconds, verifies AED budget, financing readiness, and preferred Dubai communities in English or Arabic.
+            </p>
+          </div>
+
+          <div class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">STEP 3</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Advisors Close Qualified Deals</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              High-scoring buyers are booked directly onto the right advisor&#39;s calendar with a complete dossier waiting in your CRM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BENEFITS -->
+    <section class="bg-pure-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+            Measurable impact from week one
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+            When every buyer receives a fast, informed reply, your advisors spend their time on viewings and offers—not cold follow-ups.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <div class="p-gutter-lg rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-royal-blue tabular-nums">3.4x</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">More Qualified Viewings</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Capture high-intent portal leads before they move on to another brokerage.</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-navy tabular-nums">62%</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Less Agent Triage Time</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Eliminate repetitive qualifying calls and manual CRM note entry.</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-royal-blue tabular-nums">11s</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Median Response Time</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Consistent first-touch SLA across evenings, weekends, and off-plan launches.</p>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm h-full">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-navy tabular-nums">100%</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Structured CRM Records</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Every budget, community, and source tag logged automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TARGET AUDIENCE -->
+    <section class="bg-cloud-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+            Built for ambitious Dubai real estate teams
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-gray text-pretty">
+            Tailored workflows for luxury secondary specialists, high-volume off-plan teams, and multi-branch brokerages.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Luxury Brokerages</h3>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">AED 10M+</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Deliver white-glove, immediate responses to HNW buyers inquiring on Palm Jumeirah, Emirates Hills, and Downtown penthouses.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-border flex items-center justify-between">
+              <button type="button" onclick="openDemoModal()" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-royal-blue hover:underline">
+                <span data-design-text-token="label-md">See Luxury Workflow</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Off-Plan Sales Teams</h3>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-blue-tint text-on-blue-tint font-mono text-label-sm">LAUNCHES</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Absorb 500+ launch-day inquiries from Emaar, Nakheel, and Damac campaigns without dropping a single qualified investor.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-border flex items-center justify-between">
+              <button type="button" onclick="openDemoModal()" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-royal-blue hover:underline">
+                <span data-design-text-token="label-md">See Off-Plan Workflow</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-md p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Enterprise Agencies</h3>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cloud-white border border-border text-midnight font-mono text-label-sm">50+ AGENTS</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Enforce response-time SLAs, standardize CRM hygiene, and track branch-level ROI from a single executive dashboard.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-border flex items-center justify-between">
+              <button type="button" onclick="openDemoModal()" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-royal-blue hover:underline">
+                <span data-design-text-token="label-md">See Enterprise Setup</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section id="faq" class="bg-pure-white py-section-md lg:py-section-lg reveal-section">
+      <div class="max-w-[1200px] mx-auto px-container-pad">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight text-balance">
+              Frequently asked questions
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray text-pretty">
+              Clear answers on portal integrations, Arabic &amp; multilingual support, and CRM data security.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+              <details name="faq-group" open class="group bg-pure-white border border-border rounded-md overflow-hidden">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">How quickly does OMRAYA connect to our existing CRM and portals?</span>
+                  <span class="material-symbols-outlined text-title-lg text-slate-gray accordion-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-border">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                    Most Dubai brokerages connect Property Finder, Bayut, WhatsApp Business API, and HubSpot or Salesforce in under 48 hours with guided onboarding.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-pure-white border border-border rounded-md overflow-hidden">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">Does OMRAYA qualify leads in Arabic as well as English?</span>
+                  <span class="material-symbols-outlined text-title-lg text-slate-gray accordion-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-border">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                    Yes. OMRAYA conducts natural conversations in English, Arabic, Russian, and Mandarin while logging structured English qualification summaries into your CRM.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-pure-white border border-border rounded-md overflow-hidden">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">Can we set custom scoring rules for off-plan vs. secondary sales?</span>
+                  <span class="material-symbols-outlined text-title-lg text-slate-gray accordion-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-border">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                    Yes. You can define separate qualification criteria, minimum AED budgets, and routing rules for off-plan launches, secondary sales, and luxury rentals.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-pure-white border border-border rounded-md overflow-hidden">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">How does advisor handoff work once a buyer is qualified?</span>
+                  <span class="material-symbols-outlined text-title-lg text-slate-gray accordion-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-border">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                    As soon as a lead crosses your score threshold, OMRAYA alerts the matched specialist via WhatsApp or Slack with the full buyer dossier and booked viewing time.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-pure-white border border-border rounded-md overflow-hidden">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none select-none hover:bg-cloud-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue transition-colors duration-state-change">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-midnight">Is our brokerage lead data kept private and secure?</span>
+                  <span class="material-symbols-outlined text-title-lg text-slate-gray accordion-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-border">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                    All brokerage data is encrypted in transit and at rest, strictly isolated per tenant, and never used to train models for competing agencies.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FINAL CTA -->
+    <section class="relative bg-deep-navy text-on-deep-navy py-section-lg lg:py-section-xl overflow-hidden">
+      <div class="cta-lighting absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-[1200px] mx-auto px-container-pad text-center flex flex-col items-center gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-navy-surface border border-navy-border">
+          <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-cyan-glow">Ready in 48 Hours</span>
+        </div>
+
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-deep-navy max-w-2xl text-balance">
+          Turn every Dubai property inquiry into a qualified viewing
+        </h2>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted max-w-xl text-pretty">
+          See how OMRAYA qualifies live Property Finder, Bayut, and WhatsApp leads for your brokerage in a 20-minute walkthrough.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openDemoModal()" class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Book a Demo</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <a href="#product-showcase" class="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-navy-surface text-on-navy-surface border border-navy-border font-body text-label-lg hover:bg-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore Product View</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. FOOTER -->
+  <footer class="bg-midnight text-on-midnight border-t border-navy-border py-section-sm">
+    <div class="max-w-[1200px] mx-auto px-container-pad flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <a href="#top" class="inline-flex items-center gap-gutter-sm self-start">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-midnight">OMRAYA</span>
+          </a>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted max-w-sm">
+            AI Lead Intelligence built for Dubai real estate agencies and brokerage firms.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-midnight">Platform</span>
+            <a href="#solution" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Solution</a>
+            <a href="#features" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Core Features</a>
+            <a href="#product-showcase" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Product Showcase</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-midnight">Workflows</span>
+            <a href="#how-it-works" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">How It Works</a>
+            <a href="#faq" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">FAQ</a>
+            <button type="button" onclick="openDemoModal()" class="text-left font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Book a Demo</button>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-midnight">Dubai HQ</span>
+            <span class="font-body text-body-sm text-navy-muted">DIFC Gate Avenue, Dubai, UAE</span>
+            <span class="font-body text-body-sm text-navy-muted">hello@omraya.ai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-navy-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">© 2026 OMRAYA Technologies. All rights reserved.</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#faq" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Privacy</a>
+          <a href="#faq" class="font-body text-body-sm text-navy-muted hover:text-on-midnight transition-colors">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Book a Demo Modal -->
+  <div id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="demo-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Book your OMRAYA walkthrough</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">See live portal &amp; WhatsApp qualification for your Dubai brokerage.</p>
+        </div>
+        <button type="button" onclick="closeDemoModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="demo-form" class="flex flex-col gap-gutter-md" onsubmit="handleDemoSubmit(event)">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="demo-name" class="font-body text-label-md text-midnight">Full Name</label>
+          <input id="demo-name" type="text" required placeholder="Karim Al Hashemi" class="h-11 px-gutter-md rounded border border-border text-body-md text-midnight focus:border-royal-blue focus:ring-royal-blue">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="demo-email" class="font-body text-label-md text-midnight">Work Email</label>
+          <input id="demo-email" type="email" required placeholder="karim@brokerage.ae" class="h-11 px-gutter-md rounded border border-border text-body-md text-midnight focus:border-royal-blue focus:ring-royal-blue">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="demo-team" class="font-body text-label-md text-midnight">Active Advisors</label>
+          <select id="demo-team" class="h-11 px-gutter-md rounded border border-border text-body-md text-midnight focus:border-royal-blue focus:ring-royal-blue">
+            <option>1–15 Advisors</option>
+            <option>16–50 Advisors</option>
+            <option>50+ Advisors</option>
+          </select>
+        </div>
+        <button type="submit" class="h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover transition-colors">
+          Request Live Demo
+        </button>
+      </form>
+
+      <div id="demo-success" hidden class="p-gutter-md rounded-md bg-success-tint text-on-success-tint flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span class="font-body text-body-md">Request received. Our Dubai team will send calendar times shortly.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sticky navbar subtle shadow on scroll
+    const siteNav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 8) {
+        siteNav.classList.add('shadow-sm');
+      } else {
+        siteNav.classList.remove('shadow-sm');
+      }
+    }, { passive: true });
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileIcon = document.getElementById('mobile-menu-icon');
+    mobileToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.hasAttribute('hidden');
+      if (isHidden) {
+        mobileMenu.removeAttribute('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        mobileIcon.textContent = 'close';
+      } else {
+        mobileMenu.setAttribute('hidden', '');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileIcon.textContent = 'menu';
+      }
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.setAttribute('hidden', '');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileIcon.textContent = 'menu';
+      });
+    });
+
+    // Product showcase tabs
+    const tabs = document.querySelectorAll('.showcase-tab');
+    const panels = document.querySelectorAll('.showcase-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-tab-target');
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-pure-white', 'text-deep-navy', 'shadow-sm');
+          t.classList.add('text-slate-gray');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-pure-white', 'text-deep-navy', 'shadow-sm');
+        tab.classList.remove('text-slate-gray');
+
+        panels.forEach((p) => {
+          if (p.id === targetId) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    // Demo Modal
+    const demoModal = document.getElementById('demo-modal');
+    const demoForm = document.getElementById('demo-form');
+    const demoSuccess = document.getElementById('demo-success');
+
+    function openDemoModal() {
+      demoModal.removeAttribute('hidden');
+      demoForm.removeAttribute('hidden');
+      demoSuccess.setAttribute('hidden', '');
+    }
+
+    function closeDemoModal() {
+      demoModal.setAttribute('hidden', '');
+    }
+
+    function handleDemoSubmit(e) {
+      e.preventDefault();
+      demoForm.setAttribute('hidden', '');
+      demoSuccess.removeAttribute('hidden');
+    }
+
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) closeDemoModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !demoModal.hasAttribute('hidden')) {
+        closeDemoModal();
+      }
+    });
+  </script>
+
+
+</body></html>
