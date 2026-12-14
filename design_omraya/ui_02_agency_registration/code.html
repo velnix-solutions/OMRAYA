@@ -1,0 +1,676 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-02 — Agency Registration — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .brand-lighting {
+      background-image:
+        radial-gradient(560px circle at 85% 20%, rgba(6, 182, 212, 0.16), transparent 60%),
+        radial-gradient(520px circle at 15% 85%, rgba(37, 99, 235, 0.22), transparent 65%);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pure-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-1 md:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE COMPACT BRAND HEADER (hidden on tablet/desktop) -->
+    <header class="md:hidden bg-deep-navy text-on-deep-navy px-container-pad py-gutter-md flex items-center justify-between border-b border-navy-border">
+      <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+          <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-deep-navy">OMRAYA</span>
+      </a>
+      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AGENCY ONBOARDING</span>
+    </header>
+
+    <!-- LEFT PANEL — BRAND EXPERIENCE (tablet & desktop) -->
+    <aside class="hidden md:flex md:col-span-5 relative bg-deep-navy text-on-deep-navy flex-col justify-between p-gutter-xl lg:p-section-sm overflow-hidden">
+      <div class="brand-lighting absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10">
+        <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+            <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-deep-navy tracking-tight">OMRAYA</span>
+        </a>
+      </div>
+
+      <!-- Center Headline + Subtle AI Intelligence Visual -->
+      <div class="relative z-10 flex flex-col gap-gutter-xl max-w-md my-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-deep-navy text-balance">
+            Start Managing Your Leads Smarter.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted text-pretty">
+            Set up your agency workspace to capture, qualify, and route real estate inquiries automatically with AI-powered lead intelligence.
+          </p>
+        </div>
+
+        <!-- Subtle 3-Step Workspace Setup Preview -->
+        <div class="hidden lg:flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-surface border border-navy-border shadow-xl">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">WORKSPACE SETUP</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-deep-navy border border-navy-border">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">domain_add</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-deep-navy">Register agency &amp; primary administrator</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-deep-navy border border-navy-border">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">mark_email_read</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-deep-navy">Verify work email to activate workspace</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-deep-navy border border-navy-border">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">hub</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-deep-navy">Connect Property Finder, Bayut &amp; WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Brand Footer -->
+      <div class="relative z-10 flex items-center justify-between pt-gutter-md border-t border-navy-border">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">AI Lead Intelligence for Real Estate Teams.</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-navy-muted">DUBAI · UAE</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL — REGISTRATION FORM -->
+    <main class="md:col-span-7 bg-pure-white flex items-start md:items-center justify-center p-gutter-lg md:p-gutter-xl">
+      <div class="w-full max-w-[480px] flex flex-col gap-gutter-lg py-gutter-sm">
+
+        <!-- Form Header -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Create Your Agency Account</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+            Set up your workspace and start organizing your real estate leads.
+          </p>
+        </div>
+
+        <!-- Global Server Error Alert -->
+        <div id="register-alert" hidden role="alert" class="p-gutter-md rounded-md border border-error bg-pure-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="register-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="register-form" novalidate class="flex flex-col gap-gutter-lg">
+
+          <!-- Section 1: Agency Information -->
+          <fieldset class="flex flex-col gap-gutter-md">
+            <legend data-design-text-token="label-sm" class="font-mono text-label-sm text-royal-blue mb-gutter-xs">AGENCY INFORMATION</legend>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="agency-name" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Agency Name</label>
+              <input id="agency-name" name="agencyName" type="text" required placeholder="e.g., Horizon Prime Properties" aria-describedby="agency-name-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="agency-name-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="business-email" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Business Email</label>
+              <input id="business-email" name="businessEmail" type="email" required placeholder="info@agency.ae" aria-describedby="business-email-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="business-email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="business-phone" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Business Phone</label>
+                <input id="business-phone" name="businessPhone" type="tel" required placeholder="+971 50 123 4567" aria-describedby="business-phone-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+                <span id="business-phone-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="country" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Country</label>
+                <select id="country" name="country" required class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+                  <option value="AE" selected>United Arab Emirates</option>
+                  <option value="SA">Saudi Arabia</option>
+                  <option value="QA">Qatar</option>
+                  <option value="BH">Bahrain</option>
+                  <option value="KW">Kuwait</option>
+                  <option value="OM">Oman</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="website" data-design-text-token="label-md" class="font-body text-label-md text-midnight">
+                Website <span class="text-slate-gray font-normal">(Optional)</span>
+              </label>
+              <input id="website" name="website" type="url" placeholder="https://agency.ae" aria-describedby="website-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="website-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+          </fieldset>
+
+          <!-- Section 2: Administrator Information -->
+          <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-border">
+            <legend data-design-text-token="label-sm" class="font-mono text-label-sm text-royal-blue mb-gutter-xs">ADMINISTRATOR INFORMATION</legend>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="full-name" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Full Name</label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="e.g., Layla Al Mansoori" aria-describedby="full-name-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="full-name-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="work-email" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Work Email</label>
+              <input id="work-email" name="workEmail" type="email" autocomplete="email" required placeholder="layla@agency.ae" aria-describedby="work-email-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="work-email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="password" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Password</label>
+                <div class="relative">
+                  <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="Min. 8 characters" aria-describedby="password-error password-strength-label" class="h-12 w-full pl-gutter-md pr-11 rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+                  <button type="button" data-toggle-for="password" aria-label="Show password" aria-pressed="false" class="toggle-pw-btn absolute inset-y-0 right-0 px-gutter-sm inline-flex items-center justify-center text-slate-gray hover:text-midnight focus-visible:outline-none focus-visible:text-royal-blue">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="password-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="confirm-password" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Confirm Password</label>
+                <div class="relative">
+                  <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Re-enter password" aria-describedby="confirm-password-error" class="h-12 w-full pl-gutter-md pr-11 rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+                  <button type="button" data-toggle-for="confirm-password" aria-label="Show confirm password" aria-pressed="false" class="toggle-pw-btn absolute inset-y-0 right-0 px-gutter-sm inline-flex items-center justify-center text-slate-gray hover:text-midnight focus-visible:outline-none focus-visible:text-royal-blue">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="confirm-password-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+              </div>
+            </div>
+
+            <!-- Password Strength Bar -->
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex-1 grid grid-cols-3 gap-gutter-xs" aria-hidden="true">
+                <div id="str-bar-1" class="h-1 rounded-full bg-border transition-colors"></div>
+                <div id="str-bar-2" class="h-1 rounded-full bg-border transition-colors"></div>
+                <div id="str-bar-3" class="h-1 rounded-full bg-border transition-colors"></div>
+              </div>
+              <span id="password-strength-label" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">
+                8+ chars, uppercase &amp; number
+              </span>
+            </div>
+          </fieldset>
+
+          <!-- Terms & Conditions -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="accept-terms" class="inline-flex items-start gap-gutter-sm cursor-pointer select-none">
+              <input id="accept-terms" name="acceptTerms" type="checkbox" required aria-describedby="terms-error" class="mt-1 w-4 h-4 rounded-sm border-border text-royal-blue focus:ring-royal-blue focus:ring-offset-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">
+                I accept the <button type="button" onclick="openPolicyModal(&#39;terms&#39;)" class="text-royal-blue hover:underline font-medium">Terms and Conditions</button> and <button type="button" onclick="openPolicyModal(&#39;privacy&#39;)" class="text-royal-blue hover:underline font-medium">Privacy Policy</button>.
+              </span>
+            </label>
+            <span id="terms-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+          </div>
+
+          <!-- Primary Create Account Button -->
+          <button id="create-account-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-12 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change shadow-sm">
+            <svg id="register-spinner" hidden class="spinner w-4 h-4 text-on-royal-blue" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+            <span id="register-btn-label" data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <!-- Email Verification Pending State (shown only after server-side 201 Created) -->
+        <div id="verification-state" hidden class="p-gutter-lg rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-success-tint text-on-success-tint">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mark_email_read</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Verify your work email</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              We sent a verification link to <span id="verified-email-target" class="text-midnight font-medium"></span>. Please verify your email before signing in to your agency workspace.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <button type="button" onclick="resendVerification()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+              Resend Verification Email
+            </button>
+            <a href="../omraya-login/OmrayaLogin.html" class="h-11 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center justify-center hover:bg-royal-blue-hover">
+              Go to Sign In
+            </a>
+          </div>
+        </div>
+
+        <!-- Existing Account Link -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray text-center pt-gutter-md border-t border-border">
+          Already registered? <a href="../omraya-login/OmrayaLogin.html" class="font-body text-label-md text-royal-blue hover:underline">Sign In</a>
+        </p>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Terms / Privacy Modal -->
+  <div id="policy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <h3 id="policy-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Privacy Policy</h3>
+        <button type="button" onclick="closePolicyModal()" aria-label="Close policy dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="policy-modal-body" data-design-text-token="body-md" class="font-body text-body-md text-slate-gray"></p>
+      <button type="button" onclick="closePolicyModal()" class="self-end h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const registerForm = document.getElementById('register-form');
+    const registerAlert = document.getElementById('register-alert');
+    const registerAlertText = document.getElementById('register-alert-text');
+    const createBtn = document.getElementById('create-account-btn');
+    const registerSpinner = document.getElementById('register-spinner');
+    const registerBtnLabel = document.getElementById('register-btn-label');
+    const verificationState = document.getElementById('verification-state');
+    const verifiedEmailTarget = document.getElementById('verified-email-target');
+
+    const fields = {
+      agencyName: { input: document.getElementById('agency-name'), error: document.getElementById('agency-name-error') },
+      businessEmail: { input: document.getElementById('business-email'), error: document.getElementById('business-email-error') },
+      businessPhone: { input: document.getElementById('business-phone'), error: document.getElementById('business-phone-error') },
+      country: { input: document.getElementById('country'), error: null },
+      website: { input: document.getElementById('website'), error: document.getElementById('website-error') },
+      fullName: { input: document.getElementById('full-name'), error: document.getElementById('full-name-error') },
+      workEmail: { input: document.getElementById('work-email'), error: document.getElementById('work-email-error') },
+      password: { input: document.getElementById('password'), error: document.getElementById('password-error') },
+      confirmPassword: { input: document.getElementById('confirm-password'), error: document.getElementById('confirm-password-error') },
+      acceptTerms: { input: document.getElementById('accept-terms'), error: document.getElementById('terms-error') }
+    };
+
+    // Password visibility toggles
+    document.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-for'));
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isPw = target.type === 'password';
+        target.type = isPw ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(isPw));
+        btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        icon.textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+    });
+
+    // Live password strength indicator
+    const strBars = [document.getElementById('str-bar-1'), document.getElementById('str-bar-2'), document.getElementById('str-bar-3')];
+    const strLabel = document.getElementById('password-strength-label');
+
+    function evaluatePasswordScore(pw) {
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+      if (/\d/.test(pw) || /[^A-Za-z0-9]/.test(pw)) score++;
+      return score;
+    }
+
+    fields.password.input.addEventListener('input', () => {
+      const pw = fields.password.input.value;
+      const score = evaluatePasswordScore(pw);
+      strBars.forEach((bar, i) => {
+        bar.className = 'h-1 rounded-full transition-colors ' + (
+          i < score
+            ? (score === 1 ? 'bg-error' : score === 2 ? 'bg-electric-cyan' : 'bg-success')
+            : 'bg-border'
+        );
+      });
+      if (!pw) {
+        strLabel.textContent = '8+ chars, uppercase & number';
+      } else if (score === 1) {
+        strLabel.textContent = 'Weak password';
+      } else if (score === 2) {
+        strLabel.textContent = 'Fair password';
+      } else if (score === 3) {
+        strLabel.textContent = 'Strong password';
+      }
+    });
+
+    function setError(fieldObj, message) {
+      if (!fieldObj.error) return;
+      if (message) {
+        fieldObj.error.textContent = message;
+        fieldObj.error.removeAttribute('hidden');
+        fieldObj.input.setAttribute('aria-invalid', 'true');
+        if (fieldObj.input.type !== 'checkbox') fieldObj.input.classList.add('border-error');
+      } else {
+        fieldObj.error.textContent = '';
+        fieldObj.error.setAttribute('hidden', '');
+        fieldObj.input.removeAttribute('aria-invalid');
+        if (fieldObj.input.type !== 'checkbox') fieldObj.input.classList.remove('border-error');
+      }
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }
+
+    function isValidPhone(val) {
+      const digits = val.replace(/[\s\-().+]/g, '');
+      return /^\d{7,15}$/.test(digits);
+    }
+
+    function isValidUrl(val) {
+      if (!val.trim()) return true;
+      try {
+        const u = new URL(val.trim());
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function setLoading(loading) {
+      createBtn.disabled = loading;
+      if (loading) {
+        registerSpinner.removeAttribute('hidden');
+        registerBtnLabel.textContent = 'Creating Account...';
+      } else {
+        registerSpinner.setAttribute('hidden', '');
+        registerBtnLabel.textContent = 'Create Account';
+      }
+    }
+
+    registerForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      registerAlert.setAttribute('hidden', '');
+      let valid = true;
+
+      if (!fields.agencyName.input.value.trim()) {
+        setError(fields.agencyName, 'Agency name is required.');
+        valid = false;
+      } else {
+        setError(fields.agencyName, '');
+      }
+
+      if (!isValidEmail(fields.businessEmail.input.value)) {
+        setError(fields.businessEmail, 'Enter a valid business email address.');
+        valid = false;
+      } else {
+        setError(fields.businessEmail, '');
+      }
+
+      if (!isValidPhone(fields.businessPhone.input.value)) {
+        setError(fields.businessPhone, 'Enter a valid phone number.');
+        valid = false;
+      } else {
+        setError(fields.businessPhone, '');
+      }
+
+      if (!isValidUrl(fields.website.input.value)) {
+        setError(fields.website, 'Enter a valid URL starting with https://');
+        valid = false;
+      } else {
+        setError(fields.website, '');
+      }
+
+      if (!fields.fullName.input.value.trim()) {
+        setError(fields.fullName, 'Administrator full name is required.');
+        valid = false;
+      } else {
+        setError(fields.fullName, '');
+      }
+
+      if (!isValidEmail(fields.workEmail.input.value)) {
+        setError(fields.workEmail, 'Enter a valid work email address.');
+        valid = false;
+      } else {
+        setError(fields.workEmail, '');
+      }
+
+      const pw = fields.password.input.value;
+      if (evaluatePasswordScore(pw) < 3) {
+        setError(fields.password, 'Use at least 8 characters with uppercase, lowercase, and a number.');
+        valid = false;
+      } else {
+        setError(fields.password, '');
+      }
+
+      if (fields.confirmPassword.input.value !== pw || !fields.confirmPassword.input.value) {
+        setError(fields.confirmPassword, 'Passwords do not match.');
+        valid = false;
+      } else {
+        setError(fields.confirmPassword, '');
+      }
+
+      if (!fields.acceptTerms.input.checked) {
+        setError(fields.acceptTerms, 'You must accept the Terms and Conditions and Privacy Policy.');
+        valid = false;
+      } else {
+        setError(fields.acceptTerms, '');
+      }
+
+      if (!valid) return;
+
+      setLoading(true);
+      const workEmail = fields.workEmail.input.value.trim();
+
+      try {
+        const res = await fetch('/api/auth/register-agency', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agency: {
+              name: fields.agencyName.input.value.trim(),
+              businessEmail: fields.businessEmail.input.value.trim(),
+              businessPhone: fields.businessPhone.input.value.trim(),
+              country: fields.country.input.value,
+              website: fields.website.input.value.trim() || null
+            },
+            admin: {
+              fullName: fields.fullName.input.value.trim(),
+              workEmail,
+              password: pw
+            },
+            acceptedTerms: true
+          })
+        });
+
+        if (res.status === 409) {
+          setError(fields.workEmail, 'This work email is already registered.');
+          registerAlertText.textContent = 'An account with this work email already exists. Try signing in instead.';
+          registerAlert.removeAttribute('hidden');
+          return;
+        }
+
+        if (!res.ok) {
+          registerAlertText.textContent = 'Unable to create workspace right now. Please review your details and try again.';
+          registerAlert.removeAttribute('hidden');
+          return;
+        }
+
+        // Only show verification state after server-side validation and creation succeed
+        verifiedEmailTarget.textContent = workEmail;
+        registerForm.setAttribute('hidden', '');
+        verificationState.removeAttribute('hidden');
+      } catch (_err) {
+        registerAlertText.textContent = 'Registration service is not connected yet. Connect /api/auth/register-agency to create your workspace.';
+        registerAlert.removeAttribute('hidden');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    async function resendVerification() {
+      try {
+        await fetch('/api/auth/resend-verification', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: verifiedEmailTarget.textContent })
+        });
+      } catch (_err) {}
+    }
+
+    // Policy Modal
+    const policyModal = document.getElementById('policy-modal');
+    const policyTitle = document.getElementById('policy-modal-title');
+    const policyBody = document.getElementById('policy-modal-body');
+
+    function openPolicyModal(type) {
+      if (type === 'terms') {
+        policyTitle.textContent = 'Terms and Conditions';
+        policyBody.textContent = 'OMRAYA workspaces are provisioned for licensed real estate brokerages. Administrators are responsible for managing authorized advisor access and portal integrations.';
+      } else {
+        policyTitle.textContent = 'Privacy Policy';
+        policyBody.textContent = 'All agency lead records, WhatsApp transcripts, and CRM sync logs are encrypted in transit and at rest, isolated per brokerage tenant, and never shared across agencies.';
+      }
+      policyModal.removeAttribute('hidden');
+    }
+
+    function closePolicyModal() {
+      policyModal.setAttribute('hidden', '');
+    }
+
+    policyModal.addEventListener('click', (e) => {
+      if (e.target === policyModal) closePolicyModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !policyModal.hasAttribute('hidden')) {
+        closePolicyModal();
+      }
+    });
+  </script>
+
+
+</body></html>
