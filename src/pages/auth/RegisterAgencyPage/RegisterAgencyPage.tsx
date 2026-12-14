@@ -7,7 +7,7 @@ import { AnimatedModal } from '../../../components/motion/AnimatedModal';
 import { fadeInUpVariants, formErrorVariants } from '../../../animations/variants';
 
 export const RegisterAgencyPage: React.FC = () => {
-  const { navigate, registerAgency, showToast } = useApp();
+  const { navigate, registerAgency, showToast, apiFetch } = useApp();
   const prefersReduced = useReducedMotion();
 
   const [agencyName, setAgencyName] = useState('');
@@ -75,14 +75,13 @@ export const RegisterAgencyPage: React.FC = () => {
 
   const handleResend = async () => {
     try {
-      await fetch('/api/auth/resend-verification', {
+      await apiFetch('/api/auth/resend-verification', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: registeredEmail }),
       });
       showToast(`Verification email resent to ${registeredEmail}`, 'success');
-    } catch {
-      showToast('Failed to resend verification email.', 'error');
+    } catch (err) {
+      showToast((err as Error).message || 'Failed to resend verification email.', 'error');
     }
   };
 

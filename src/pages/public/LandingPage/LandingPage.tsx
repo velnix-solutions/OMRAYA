@@ -9,7 +9,7 @@ import { collapseVariants, fadeInUpVariants } from '../../../animations/variants
 import { MOTION_DURATIONS, MOTION_EASINGS } from '../../../animations/motion-config';
 
 export const LandingPage: React.FC = () => {
-  const { navigate, enterDemoWorkspace, showToast } = useApp();
+  const { navigate, enterDemoWorkspace, showToast, apiFetch } = useApp();
   const prefersReduced = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'pipeline' | 'dossier' | 'analytics'>('pipeline');
@@ -33,14 +33,11 @@ export const LandingPage: React.FC = () => {
     e.preventDefault();
     setDemoSubmitting(true);
     try {
-      const res = await fetch('/api/demo-request', {
+      const data = await apiFetch<{ message: string }>('/api/demo-request', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(demoForm),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data as { error?: string }).error || 'Failed to book demo');
-      setDemoSuccess((data as { message: string }).message);
+      setDemoSuccess(data.message);
       showToast('Demo request submitted!', 'success');
     } catch (err) {
       showToast((err as Error).message, 'error');
@@ -211,7 +208,7 @@ export const LandingPage: React.FC = () => {
                       type="button"
                       whileHover={prefersReduced ? undefined : { y: -1 }}
                       whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                      onClick={() => void enterDemoWorkspace('AGENCY_ADMIN', 'dashboard')}
+                      onClick={() => void enterDemoWorkspace('AGENCY_ADMIN', 'dashboard').catch(() => undefined)}
                       className="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover transition-colors shadow-sm"
                     >
                       <span>Launch Live Workspace</span>
@@ -1208,7 +1205,7 @@ export const LandingPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
               <button
                 type="button"
-                onClick={() => void enterDemoWorkspace('AGENCY_ADMIN', 'dashboard')}
+                onClick={() => void enterDemoWorkspace('AGENCY_ADMIN', 'dashboard').catch(() => undefined)}
                 className="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover transition-colors"
               >
                 <span>Open Agency Workspace</span>

@@ -6,7 +6,7 @@ import { FadeIn } from '../../../components/motion/FadeIn';
 import { fadeInUpVariants, formErrorVariants } from '../../../animations/variants';
 
 export const ForgotPasswordPage: React.FC = () => {
-  const { navigate, showToast } = useApp();
+  const { navigate, showToast, apiFetch } = useApp();
   const prefersReduced = useReducedMotion();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
@@ -30,12 +30,10 @@ export const ForgotPasswordPage: React.FC = () => {
       return;
     }
     try {
-      const res = await fetch('/api/auth/forgot-password', {
+      await apiFetch('/api/auth/forgot-password', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
       });
-      if (!res.ok) throw new Error('Unable to dispatch reset link.');
       setSent(true);
       setCooldown(60);
       showToast('Password reset link sent.', 'success');

@@ -15,6 +15,12 @@ import type {
   PlatformUser,
   UserRole,
 } from '../types';
+import {
+  clearStoredSession,
+  handleBrowserApi,
+  loadStoredSession,
+  saveStoredSession,
+} from '../data/browserStore';
 
 export interface ToastItem {
   id: string;
@@ -139,9 +145,12 @@ function parseInitialRoute(): AppRoute {
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<AppRoute>(parseInitialRoute);
   const [selectedLeadId, setSelectedLeadId] = useState<string>('LD-9401');
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [token, setToken] = useState<string>('');
-  const [activeRole, setActiveRoleState] = useState<UserRole>('AGENCY_ADMIN');
+  const [initialSession] = useState(loadStoredSession);
+  const [user, setUser] = useState<AuthUser | null>(initialSession?.user ?? null);
+  const [token, setToken] = useState<string>(initialSession?.token ?? '');
+  const [activeRole, setActiveRoleState] = useState<UserRole>(
+    initialSession?.user.role ?? 'AGENCY_ADMIN',
+  );
   const [globalSearch, setGlobalSearch] = useState<string>('');
   const [loadingWorkspace, setLoadingWorkspace] = useState<boolean>(false);
 
@@ -178,6 +187,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const apiFetchWithToken = useCallback(
     async <T = unknown,>(url: string, init: RequestInit = {}, overrideToken?: string): Promise<T> => {
       const activeTok = overrideToken ?? token;
+      if (activeTok.startsWith('local.')) {
+        return handleBrowserApi<T>(url, init, activeTok);
+      }
       const headers = new Headers(init.headers || {});
       if (!headers.has('Content-Type') && init.body) {
         headers.set('Content-Type', 'application/json');
@@ -185,7 +197,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (activeTok) {
         headers.set('Authorization', `Bearer ${activeTok}`);
       }
-      const res = await fetch(url, { ...init, headers });
+      let res: Response;
+      try {
+        res = await fetch(url, { ...init, headers });
+      } catch {
+        return handleBrowserApi<T>(url, init, activeTok);
+      }
       let data: unknown = null;
       let parseFailed = false;
       try {
@@ -194,11 +211,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         parseFailed = true;
       }
       if (!res.ok) {
+        if (
+          res.status === 404 ||
+          res.status === 502 ||
+          res.status === 503 ||
+          res.status === 504 ||
+          (res.status === 500 && parseFailed)
+        ) {
+          return handleBrowserApi<T>(url, init, activeTok);
+        }
         const errMsg =
           data && typeof data === 'object' && 'error' in data
             ? String((data as { error?: string }).error || '')
             : '';
         throw new Error(errMsg || `Request failed (${res.status})`);
+      }
+      if (parseFailed && res.headers.get('Content-Type')?.includes('text/html')) {
+        return handleBrowserApi<T>(url, init, activeTok);
       }
       if (parseFailed || data === null || typeof data !== 'object') {
         throw new Error('Server returned an unexpected non-JSON response.');
@@ -264,29 +293,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const enterDemoWorkspace = useCallback(
     async (role: UserRole = 'AGENCY_ADMIN', targetRoute?: AppRoute) => {
-      const res = await fetch('/api/auth/demo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ role }),
-      });
-      const data = (await res.json()) as { token: string; user: AuthUser };
-      setToken(data.token);
-      setUser(data.user);
-      setActiveRoleState(data.user.role);
-      await refreshWorkspace(data.token, data.user.role);
-      if (targetRoute) {
-        setRoute(targetRoute);
-        window.location.hash = HASH_FROM_ROUTE[targetRoute];
+      try {
+        const data = await apiFetchWithToken<{ token: string; user: AuthUser }>('/api/auth/demo', {
+          method: 'POST',
+          body: JSON.stringify({ role }),
+        });
+        saveStoredSession({ token: data.token, user: data.user });
+        setToken(data.token);
+        setUser(data.user);
+        setActiveRoleState(data.user.role);
+        await refreshWorkspace(data.token, data.user.role);
+        if (targetRoute) {
+          setRoute(targetRoute);
+          window.location.hash = HASH_FROM_ROUTE[targetRoute];
+        }
+      } catch (err) {
+        showToast((err as Error).message || 'Failed to enter demo workspace.', 'error');
+        throw err;
       }
     },
-    [refreshWorkspace],
+    [apiFetchWithToken, refreshWorkspace, showToast],
   );
 
   const setActiveRole = useCallback(
     (nextRole: UserRole) => {
       setActiveRoleState(nextRole);
       if (nextRole === 'PLATFORM_ADMIN' && (!user || user.role !== 'PLATFORM_ADMIN')) {
-        void enterDemoWorkspace('PLATFORM_ADMIN');
+        void enterDemoWorkspace('PLATFORM_ADMIN').catch(() => undefined);
       }
     },
     [user, enterDemoWorkspace],
@@ -294,23 +327,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const loginWithCredentials = useCallback(
     async (email: string, password: string): Promise<AuthUser> => {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error((data as { error?: string }).error || 'Invalid credentials');
-      }
-      const authData = data as { token: string; user: AuthUser };
+      const authData = await apiFetchWithToken<{ token: string; user: AuthUser }>(
+        '/api/auth/login',
+        {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        },
+      );
+      saveStoredSession({ token: authData.token, user: authData.user });
       setToken(authData.token);
       setUser(authData.user);
       setActiveRoleState(authData.user.role);
       await refreshWorkspace(authData.token, authData.user.role);
       return authData.user;
     },
-    [refreshWorkspace],
+    [apiFetchWithToken, refreshWorkspace],
   );
 
   const registerAgency = useCallback(
@@ -322,27 +353,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       city: string;
       reraOrn: string;
     }): Promise<AuthUser> => {
-      const res = await fetch('/api/auth/register-agency', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error((data as { error?: string }).error || 'Registration failed');
-      }
-      const authData = data as { token: string; user: AuthUser };
+      const authData = await apiFetchWithToken<{ token: string; user: AuthUser }>(
+        '/api/auth/register-agency',
+        {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        },
+      );
+      saveStoredSession({ token: authData.token, user: authData.user });
       setToken(authData.token);
       setUser(authData.user);
       setActiveRoleState(authData.user.role);
       await refreshWorkspace(authData.token, authData.user.role);
       return authData.user;
     },
-    [refreshWorkspace],
+    [apiFetchWithToken, refreshWorkspace],
   );
 
   const logout = useCallback(() => {
-    void fetch('/api/auth/logout', { method: 'POST' });
+    clearStoredSession();
     setToken('');
     setUser(null);
     setRoute('login');
@@ -371,9 +400,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ].includes(next);
 
       if (isPlatformRoute && (!token || user?.role !== 'PLATFORM_ADMIN')) {
-        void enterDemoWorkspace('PLATFORM_ADMIN');
+        void enterDemoWorkspace('PLATFORM_ADMIN').catch(() => undefined);
       } else if (isAgencyRoute && !token) {
-        void enterDemoWorkspace('AGENCY_ADMIN');
+        void enterDemoWorkspace('AGENCY_ADMIN').catch(() => undefined);
       }
     },
     [token, user?.role, enterDemoWorkspace],
@@ -391,7 +420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // If user lands directly on an internal hash route, auto-authenticate demo workspace
     const initial = parseInitialRoute();
     if (initial.startsWith('platform-') && !token) {
-      void enterDemoWorkspace('PLATFORM_ADMIN');
+      void enterDemoWorkspace('PLATFORM_ADMIN').catch(() => undefined);
     } else if (
       [
         'dashboard',
@@ -406,11 +435,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ].includes(initial) &&
       !token
     ) {
-      void enterDemoWorkspace('AGENCY_ADMIN');
+      void enterDemoWorkspace('AGENCY_ADMIN').catch(() => undefined);
     }
 
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, [token, enterDemoWorkspace]);
+
+  useEffect(() => {
+    if (initialSession?.token) {
+      void refreshWorkspace(initialSession.token, initialSession.user.role);
+    }
+  }, [initialSession, refreshWorkspace]);
 
   const downloadCsv = useCallback(
     (filename: string, headers: string[], rows: Array<Array<string | number>>) => {
