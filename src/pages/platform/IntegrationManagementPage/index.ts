@@ -1,0 +1,1 @@
+export { IntegrationManagementPage } from './IntegrationManagementPage';
