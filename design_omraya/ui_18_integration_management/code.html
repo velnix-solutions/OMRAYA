@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-18 — Integration Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="OmrayaIntegrations.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-activity" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Platform Settings module is accessible from Platform Overview.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">Integration Management</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search integrations, providers, or event IDs..." aria-label="Global search" oninput="renderAll();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (Scoped)</option>
+            <option value="AGENT_BLOCKED">Role: Sales Manager / Agent (403)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;1 integration health check warning detected on WhatsApp Business Platform.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Integration Management Restricted</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Sales Managers and Real Estate Agents cannot access platform-level integration configurations or webhook endpoints.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="integrations-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- AGENCY ADMIN SCOPED BANNER -->
+          <div id="agency-scoped-banner" hidden class="bg-blue-tint border border-royal-blue rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-blue-tint" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-sm text-on-blue-tint">Scoped View: Showing agency-permitted integrations for <strong>Skyline Properties</strong>. Platform-level credentials and infrastructure services are hidden.</span>
+            </div>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="font-body text-label-md text-on-blue-tint underline">Switch to Platform Admin</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Integration Management</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+                <span id="last-refreshed" class="font-mono text-label-sm text-slate-gray">Checked 10:35 UTC</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Monitor external services, manage platform connections, and review integration health.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="#sec-integration-logs" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                <span>Integration Logs</span>
+              </a>
+
+              <button type="button" onclick="refreshStatus()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Refresh Status</span>
+              </button>
+
+              <button id="add-integration-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAddDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_link</span>
+                <span>Add Integration</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. FIVE SUMMARY CARDS -->
+          <section aria-label="Integration Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Integrations</span>
+              <span id="sum-total" class="font-headline text-headline-md text-midnight tabular-nums">10</span>
+              <span class="font-body text-body-sm text-slate-gray">Registered configurations</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Connected</span>
+              <span id="sum-connected" class="font-headline text-headline-md text-on-success-tint tabular-nums">6</span>
+              <span class="font-body text-body-sm text-slate-gray">Verified active checks</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Disconnected</span>
+              <span id="sum-disconnected" class="font-headline text-headline-md text-midnight tabular-nums">1</span>
+              <span class="font-body text-body-sm text-slate-gray">Manually paused</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Failed</span>
+              <span id="sum-failed" class="font-headline text-headline-md text-error tabular-nums">1</span>
+              <span class="font-body text-body-sm text-slate-gray">Connection or sync error</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Pending Setup</span>
+              <span id="sum-pending" class="font-headline text-headline-md text-on-warning-tint tabular-nums">2</span>
+              <span class="font-body text-body-sm text-slate-gray">Awaiting configuration</span>
+            </div>
+          </section>
+
+          <!-- CATEGORY FILTER & STATE PREVIEW -->
+          <section aria-label="Category and State Filters" class="bg-pure-white border border-border rounded-lg px-gutter-md py-gutter-sm shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Integration categories">
+              <button type="button" data-cat="ALL" onclick="setCategory(&#39;ALL&#39;)" class="cat-tab h-9 px-gutter-sm rounded bg-deep-navy text-on-deep-navy font-body text-label-md transition-colors">All Categories</button>
+              <button type="button" data-cat="AI Providers" onclick="setCategory(&#39;AI Providers&#39;)" class="cat-tab h-9 px-gutter-sm rounded text-slate-gray hover:bg-cloud-white font-body text-label-md transition-colors">AI Providers</button>
+              <button type="button" data-cat="Communication" onclick="setCategory(&#39;Communication&#39;)" class="cat-tab h-9 px-gutter-sm rounded text-slate-gray hover:bg-cloud-white font-body text-label-md transition-colors">Communication</button>
+              <button type="button" data-cat="Lead Capture" onclick="setCategory(&#39;Lead Capture&#39;)" class="cat-tab h-9 px-gutter-sm rounded text-slate-gray hover:bg-cloud-white font-body text-label-md transition-colors">Lead Capture</button>
+              <button type="button" data-cat="CRM &amp; Business Tools" onclick="setCategory(&#39;CRM &amp; Business Tools&#39;)" class="cat-tab h-9 px-gutter-sm rounded text-slate-gray hover:bg-cloud-white font-body text-label-md transition-colors">CRM &amp; Business Tools</button>
+              <button type="button" data-cat="Infrastructure" onclick="setCategory(&#39;Infrastructure&#39;)" class="cat-tab h-9 px-gutter-sm rounded text-slate-gray hover:bg-cloud-white font-body text-label-md transition-colors">Infrastructure</button>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <label for="view-state-select" class="font-body text-body-sm text-slate-gray">State:</label>
+              <select id="view-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ready" selected>Live Data</option>
+                <option value="loading">Loading</option>
+                <option value="empty">Empty State</option>
+                <option value="error">API Error</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- LOADING / EMPTY / ERROR STATES -->
+          <section id="state-loading" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md" aria-live="polite">
+            <div class="h-44 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse"></div>
+            <div class="h-44 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse"></div>
+            <div class="h-44 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse"></div>
+          </section>
+
+          <section id="state-empty" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-slate-gray" aria-hidden="true">hub</span>
+            <h2 class="font-headline text-title-lg text-midnight">No Integrations Found</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">No configured integrations match your current category or search query.</p>
+            <button type="button" onclick="resetFilters()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Reset Filters</button>
+          </section>
+
+          <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-error" aria-hidden="true">cloud_off</span>
+            <h2 class="font-headline text-title-lg text-midnight">Unable to Load Integration Health</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">The integration registry service could not be reached. Retry to verify connection statuses.</p>
+            <button type="button" onclick="refreshStatus()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Retry</button>
+          </section>
+
+          <!-- READY CONTENT -->
+          <div id="integrations-ready-content" class="flex flex-col gap-gutter-lg">
+
+            <!-- 5 & 6. INTEGRATION CARDS GRID -->
+            <section aria-label="Configured Integrations" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md" id="integrations-grid"></section>
+
+            <!-- 12. WEBHOOK MANAGEMENT -->
+            <section id="sec-webhooks" aria-label="Webhook Management" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+              <div class="p-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Webhook Management</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Signed inbound &amp; outbound webhooks with HMAC signature verification, replay protection, and idempotent delivery.</p>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm self-start">HMAC-SHA256 VERIFIED</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Webhook Name</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Integration</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Endpoint</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Event Types</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Last Event / Result</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="webhooks-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 13. AGENCY-LEVEL INTEGRATION MANAGEMENT -->
+            <section id="sec-agency-integrations" aria-label="Agency-Level Integration Management" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+              <div class="p-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Agency-Level Integration Status</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Review connected services per agency. Agency-specific secrets and private tokens are never exposed.</p>
+                </div>
+                <span class="font-mono text-label-sm text-slate-gray">5 agency connections</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Agency</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Integration</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Provider</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Last Check</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Last Activity</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="agency-integrations-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 11. INTEGRATION LOGS -->
+            <section id="sec-integration-logs" aria-label="Integration Logs" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+              <div class="p-gutter-lg border-b border-border flex flex-col gap-gutter-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Integration Logs</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Diagnostic event stream for connection checks, sync runs, and webhook deliveries.</p>
+                  </div>
+                  <span id="log-count" class="font-mono text-label-sm text-slate-gray">Showing 6 events</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+                  <select id="log-type-filter" onchange="renderLogs();" aria-label="Filter by event type" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">All Event Types</option>
+                    <option value="Connection">Connection</option>
+                    <option value="Sync">Sync</option>
+                    <option value="Webhook">Webhook</option>
+                    <option value="Test">Test</option>
+                  </select>
+                  <select id="log-status-filter" onchange="renderLogs();" aria-label="Filter by status" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Success">Success</option>
+                    <option value="Failed">Failed</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                  <select id="log-date-filter" onchange="renderLogs();" aria-label="Filter by date range" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">Last 7 Days</option>
+                    <option value="Today">Today</option>
+                  </select>
+                  <button type="button" onclick="resetFilters()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white transition-colors">Clear Filters</button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Event ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Integration</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Provider</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Event Type</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Timestamp</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Duration</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logs-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- RIGHT DRAWER: ADD / CONFIGURE / DETAILS -->
+  <div id="drawer-backdrop" hidden onclick="closeDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="integration-drawer" hidden aria-label="Integration Drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <span id="drawer-eyebrow" class="font-mono text-label-sm text-slate-gray">INTEGRATION</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-midnight">Details</h2>
+      </div>
+      <button type="button" onclick="closeDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+    <div id="drawer-footer" class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm"></div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const INTEGRATIONS = [
+      { id: 'INT-101', name: 'OpenAI API', provider: 'OpenAI', category: 'AI Providers', scope: 'Platform', status: 'Connected', desc: 'Primary LLM inference for property inquiry qualification and chat.', lastCheck: '2026-12-13 10:34 UTC', lastSync: 'Real-time', created: '2026-01-14', updated: '2026-12-10', configVersion: 'v2.4', icon: 'smart_toy', meta: { Model: 'gpt-4o-mini', Timeout: '10,000 ms', 'Rate Limit': '500 req/min' } },
+      { id: 'INT-102', name: 'Anthropic Claude', provider: 'Anthropic', category: 'AI Providers', scope: 'Platform', status: 'Connected', desc: 'Secondary reasoning provider for long-form lead summaries.', lastCheck: '2026-12-13 10:34 UTC', lastSync: 'Real-time', created: '2026-03-02', updated: '2026-12-08', configVersion: 'v1.8', icon: 'psychology', meta: { Model: 'claude-3-5-sonnet', Timeout: '12,000 ms', 'Rate Limit': '250 req/min' } },
+      { id: 'INT-103', name: 'SendGrid Email Service', provider: 'SendGrid', category: 'Communication', scope: 'Platform', status: 'Connected', desc: 'Transactional notifications, agent invites, and follow-up reminders.', lastCheck: '2026-12-13 10:32 UTC', lastSync: '2026-12-13 10:30 UTC', created: '2026-01-10', updated: '2026-11-28', configVersion: 'v3.1', icon: 'mail', meta: { 'Sender Name': 'OMRAYA Notifications', 'Sender Email': 'noreply@omraya.io', TLS: 'Enforced' } },
+      { id: 'INT-104', name: 'WhatsApp Business Platform', provider: 'Meta Cloud API', category: 'Communication', scope: 'Agency', status: 'Error', desc: 'Two-way WhatsApp lead intake and verified template messaging.', lastCheck: '2026-12-13 10:33 UTC', lastSync: '2026-12-13 09:45 UTC', created: '2026-04-18', updated: '2026-12-13', configVersion: 'v2.0', icon: 'chat', meta: { 'Phone Number ID': 'pn_9948210', Webhook: 'Enabled', 'Last Error': 'Token expired for 1 agency workspace' } },
+      { id: 'INT-105', name: 'Website Lead Forms', provider: 'OMRAYA Embed', category: 'Lead Capture', scope: 'Agency', status: 'Connected', desc: 'Embeddable property inquiry capture forms with origin validation.', lastCheck: '2026-12-13 10:35 UTC', lastSync: '2026-12-13 10:34 UTC', created: '2026-01-12', updated: '2026-12-01', configVersion: 'v1.5', icon: 'web', meta: { 'Allowed Origins': '48 verified domains', Captcha: 'Turnstile Active' } },
+      { id: 'INT-106', name: 'Website AI Chatbot', provider: 'OMRAYA Widget', category: 'Lead Capture', scope: 'Agency', status: 'Connected', desc: 'Conversational property assistant embedded on agency portals.', lastCheck: '2026-12-13 10:35 UTC', lastSync: 'Real-time', created: '2026-02-04', updated: '2026-12-11', configVersion: 'v2.2', icon: 'forum', meta: { 'Active Embeds': '41 workspaces', 'Stream Mode': 'SSE' } },
+      { id: 'INT-107', name: 'HubSpot CRM', provider: 'HubSpot', category: 'CRM & Business Tools', scope: 'Agency', status: 'Pending Setup', desc: 'Bidirectional qualified lead synchronization to HubSpot Deals.', lastCheck: 'Not checked', lastSync: 'Never', created: '2026-12-10', updated: '2026-12-10', configVersion: 'v0.1', icon: 'sync_alt', meta: { 'OAuth App': 'Awaiting consent', 'Sync Interval': '15 min' } },
+      { id: 'INT-108', name: 'Salesforce Connector', provider: 'Salesforce', category: 'CRM & Business Tools', scope: 'Agency', status: 'Not Configured', desc: 'Enterprise CRM lead and opportunity export.', lastCheck: 'Not checked', lastSync: 'Never', created: '—', updated: '—', configVersion: '—', icon: 'cloud_sync', meta: { Status: 'Coming Soon / Not Configured' } },
+      { id: 'INT-109', name: 'S3 Cloud Storage', provider: 'AWS S3', category: 'Infrastructure', scope: 'Platform', status: 'Connected', desc: 'Encrypted storage for agency logos, floorplans, and exports.', lastCheck: '2026-12-13 10:35 UTC', lastSync: '2026-12-13 10:35 UTC', created: '2026-01-05', updated: '2026-11-19', configVersion: 'v4.0', icon: 'cloud_upload', meta: { Bucket: 'omraya-prod-assets', Encryption: 'AES-256 KMS' } },
+      { id: 'INT-110', name: 'Background Job Services', provider: 'BullMQ / Redis', category: 'Infrastructure', scope: 'Platform', status: 'Disconnected', desc: 'Async export rendering and scheduled follow-up digest workers.', lastCheck: '2026-12-13 10:15 UTC', lastSync: 'Paused', created: '2026-01-05', updated: '2026-12-13', configVersion: 'v2.9', icon: 'memory', meta: { Queues: 'exports, webhooks, digests', State: 'Maintenance pause' } }
+    ];
+
+    const WEBHOOKS = [
+      { id: 'WH-01', name: 'WhatsApp Inbound Hook', integration: 'WhatsApp Business Platform', endpoint: 'https://api.omraya.io/v1/hooks/wa', events: 'message.received, status.updated', status: 'Active', lastEvent: '2026-12-13 10:31 UTC', result: '200 OK' },
+      { id: 'WH-02', name: 'Website Form Capture Hook', integration: 'Website Lead Forms', endpoint: 'https://api.omraya.io/v1/hooks/forms', events: 'lead.submitted', status: 'Active', lastEvent: '2026-12-13 10:34 UTC', result: '200 OK' },
+      { id: 'WH-03', name: 'HubSpot Deal Sync Hook', integration: 'HubSpot CRM', endpoint: 'https://api.omraya.io/v1/hooks/hubspot', events: 'deal.updated', status: 'Disabled', lastEvent: '—', result: 'Pending Setup' }
+    ];
+
+    const AGENCY_INTEGRATIONS = [
+      { agency: 'Skyline Properties', integration: 'Website AI Chatbot', provider: 'OMRAYA Widget', status: 'Connected', lastCheck: '10:34 UTC', lastActivity: 'Lead captured 2m ago' },
+      { agency: 'Oasis Realty Group', integration: 'WhatsApp Business Platform', provider: 'Meta Cloud API', status: 'Error', lastCheck: '10:33 UTC', lastActivity: 'Auth refresh failed 45m ago' },
+      { agency: 'Al Noor Brokerage', integration: 'Website Lead Forms', provider: 'OMRAYA Embed', status: 'Connected', lastCheck: '10:32 UTC', lastActivity: 'Form submission 9m ago' },
+      { agency: 'Marina Crest Homes', integration: 'Website AI Chatbot', provider: 'OMRAYA Widget', status: 'Connected', lastCheck: '10:31 UTC', lastActivity: 'Qualification synced 14m ago' },
+      { agency: 'Desert Rose Estates', integration: 'HubSpot CRM', provider: 'HubSpot', status: 'Pending Setup', lastCheck: '—', lastActivity: 'Awaiting OAuth authorization' }
+    ];
+
+    const LOGS = [
+      { id: 'EVT-5041', integration: 'OpenAI API', provider: 'OpenAI', type: 'Test', status: 'Success', ts: '2026-12-13 10:34 UTC', dur: '184ms', detail: 'Health endpoint returned HTTP 200. Latency within SLA.' },
+      { id: 'EVT-5040', integration: 'WhatsApp Business Platform', provider: 'Meta Cloud API', type: 'Connection', status: 'Failed', ts: '2026-12-13 10:33 UTC', dur: '412ms', detail: 'Authentication Failed: OAuth token expired for Oasis Realty Group.' },
+      { id: 'EVT-5039', integration: 'Website Lead Forms', provider: 'OMRAYA Embed', type: 'Webhook', status: 'Success', ts: '2026-12-13 10:31 UTC', dur: '64ms', detail: 'HMAC-SHA256 signature verified; payload deduplicated and queued.' },
+      { id: 'EVT-5038', integration: 'SendGrid Email Service', provider: 'SendGrid', type: 'Sync', status: 'Success', ts: '2026-12-13 10:30 UTC', dur: '290ms', detail: 'Delivered 142 queued notification emails.' },
+      { id: 'EVT-5037', integration: 'HubSpot CRM', provider: 'HubSpot', type: 'Connection', status: 'Pending', ts: '2026-12-13 09:50 UTC', dur: '—', detail: 'Awaiting workspace administrator OAuth consent.' },
+      { id: 'EVT-5036', integration: 'S3 Cloud Storage', provider: 'AWS S3', type: 'Test', status: 'Success', ts: '2026-12-13 09:30 UTC', dur: '95ms', detail: 'Bucket write/read probe succeeded.' }
+    ];
+
+    let activeCategory = 'ALL';
+    let roleMode = 'PLATFORM_ADMIN';
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function setRoleMode(mode) {
+      roleMode = mode;
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode === 'AGENT_BLOCKED';
+      const scoped = mode === 'AGENCY_ADMIN';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('integrations-workspace').hidden = blocked;
+      document.getElementById('agency-scoped-banner').hidden = !scoped;
+      document.getElementById('sec-agency-integrations').hidden = scoped;
+      renderAll();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-deep-navy', active);
+        btn.classList.toggle('text-on-deep-navy', active);
+        btn.classList.toggle('text-slate-gray', !active);
+        btn.classList.toggle('hover:bg-cloud-white', !active);
+      });
+      renderCards();
+    }
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('integrations-ready-content').hidden = state !== 'ready';
+    }
+
+    function refreshStatus() {
+      setViewState('loading');
+      document.getElementById('view-state-select').value = 'loading';
+      setTimeout(() => {
+        setViewState('ready');
+        document.getElementById('view-state-select').value = 'ready';
+        const now = new Date();
+        document.getElementById('last-refreshed').textContent = `Checked ${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')} UTC`;
+        renderAll();
+        showToast('Integration health checks refreshed.');
+      }, 350);
+    }
+
+    function resetFilters() {
+      document.getElementById('global-search').value = '';
+      document.getElementById('log-type-filter').value = 'ALL';
+      document.getElementById('log-status-filter').value = 'ALL';
+      document.getElementById('view-state-select').value = 'ready';
+      setViewState('ready');
+      setCategory('ALL');
+      renderAll();
+    }
+
+    function statusBadge(status) {
+      if (status === 'Connected' || status === 'Active' || status === 'Success') return 'bg-success-tint text-on-success-tint';
+      if (status === 'Pending Setup' || status === 'Pending') return 'bg-warning-tint text-on-warning-tint';
+      if (status === 'Error' || status === 'Failed') return 'bg-error text-on-error';
+      if (status === 'Disconnected' || status === 'Disabled') return 'bg-cloud-white text-deep-navy border border-border';
+      return 'bg-cloud-white text-slate-gray border border-border';
+    }
+
+    function renderSummary() {
+      const list = roleMode === 'AGENCY_ADMIN' ? INTEGRATIONS.filter(i => i.scope === 'Agency') : INTEGRATIONS;
+      document.getElementById('sum-total').textContent = list.length;
+      document.getElementById('sum-connected').textContent = list.filter(i => i.status === 'Connected').length;
+      document.getElementById('sum-disconnected').textContent = list.filter(i => i.status === 'Disconnected').length;
+      document.getElementById('sum-failed').textContent = list.filter(i => i.status === 'Error').length;
+      document.getElementById('sum-pending').textContent = list.filter(i => i.status === 'Pending Setup' || i.status === 'Not Configured').length;
+    }
+
+    function renderCards() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      const list = INTEGRATIONS.filter(i => {
+        if (roleMode === 'AGENCY_ADMIN' && i.scope !== 'Agency') return false;
+        if (activeCategory !== 'ALL' && i.category !== activeCategory) return false;
+        if (q && !i.name.toLowerCase().includes(q) && !i.provider.toLowerCase().includes(q) && !i.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('integrations-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-pure-white border border-border rounded-lg p-gutter-lg text-center text-slate-gray font-body text-body-sm">No integrations match the active filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(i => `
+        <article class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-cloud-white border border-border flex items-center justify-center text-deep-navy shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${i.icon}</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <h3 class="font-headline text-title-md text-midnight truncate">${i.name}</h3>
+                  <span class="font-mono text-label-sm text-slate-gray">${i.category} · ${i.scope}</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm shrink-0 ${statusBadge(i.status)}">${i.status}</span>
+            </div>
+
+            <p class="font-body text-body-sm text-slate-gray">${i.desc}</p>
+
+            <div class="grid grid-cols-2 gap-gutter-xs border-t border-border pt-gutter-sm font-body text-body-sm">
+              <div><span class="text-slate-gray">Last Check</span><div class="font-mono text-label-sm text-midnight">${i.lastCheck}</div></div>
+              <div><span class="text-slate-gray">Last Sync</span><div class="font-mono text-label-sm text-midnight">${i.lastSync}</div></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs border-t border-border pt-gutter-sm">
+            <button type="button" onclick="openConfigureDrawer('${i.id}')" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-sm hover:bg-royal-blue-hover transition-colors">Configure</button>
+            <button type="button" onclick="openDetailsDrawer('${i.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white transition-colors">View Details</button>
+            ${i.status !== 'Not Configured' ? `<button type="button" onclick="runConnectionTest('${i.id}')" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy hover:bg-pure-white transition-colors">Test Connection</button>` : ''}
+            ${i.status === 'Connected' ? `<button type="button" onclick="disconnectIntegration('${i.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-error hover:bg-cloud-white transition-colors">Disconnect</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderWebhooks() {
+      document.getElementById('webhooks-tbody').innerHTML = WEBHOOKS.map(w => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-md font-label text-midnight">${w.name}</td>
+          <td class="py-gutter-sm px-gutter-md text-deep-navy">${w.integration}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${w.endpoint}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-midnight">${w.events}</td>
+          <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(w.status)}">${w.status}</span></td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${w.lastEvent} · ${w.result}</td>
+          <td class="py-gutter-sm px-gutter-md text-right">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <button type="button" onclick="showToast('Webhook signature test sent to ${w.name}.')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">Test</button>
+              <button type="button" onclick="toggleWebhook('${w.id}')" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy hover:bg-pure-white">${w.status === 'Active' ? 'Disable' : 'Enable'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleWebhook(id) {
+      const w = WEBHOOKS.find(x => x.id === id);
+      if (!w) return;
+      w.status = w.status === 'Active' ? 'Disabled' : 'Active';
+      renderWebhooks();
+      showToast(`${w.name} is now ${w.status}.`);
+    }
+
+    function renderAgencyIntegrations() {
+      document.getElementById('agency-integrations-tbody').innerHTML = AGENCY_INTEGRATIONS.map(a => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-md font-label text-midnight">${a.agency}</td>
+          <td class="py-gutter-sm px-gutter-md text-deep-navy">${a.integration}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${a.provider}</td>
+          <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(a.status)}">${a.status}</span></td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${a.lastCheck}</td>
+          <td class="py-gutter-sm px-gutter-md text-slate-gray">${a.lastActivity}</td>
+          <td class="py-gutter-sm px-gutter-md text-right">
+            <button type="button" onclick="showToast('Viewing non-secret integration summary for ${a.agency}.')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">View Details</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLogs() {
+      const type = document.getElementById('log-type-filter').value;
+      const status = document.getElementById('log-status-filter').value;
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+
+      const filtered = LOGS.filter(l => {
+        if (type !== 'ALL' && l.type !== type) return false;
+        if (status !== 'ALL' && l.status !== status) return false;
+        if (q && !l.id.toLowerCase().includes(q) && !l.integration.toLowerCase().includes(q) && !l.provider.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('log-count').textContent = `Showing ${filtered.length} events`;
+      document.getElementById('logs-tbody').innerHTML = filtered.length ? filtered.map(l => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-royal-blue">${l.id}</td>
+          <td class="py-gutter-sm px-gutter-md text-midnight">${l.integration}</td>
+          <td class="py-gutter-sm px-gutter-md text-deep-navy">${l.provider}</td>
+          <td class="py-gutter-sm px-gutter-md">${l.type}</td>
+          <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(l.status)}">${l.status}</span></td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${l.ts}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${l.dur}</td>
+          <td class="py-gutter-sm px-gutter-md text-right">
+            <button type="button" onclick="openLogDrawer('${l.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">View Details</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="8" class="py-gutter-lg text-center text-slate-gray">No integration events match the active filters.</td></tr>`;
+    }
+
+    function runConnectionTest(id) {
+      const i = INTEGRATIONS.find(x => x.id === id);
+      if (!i) return;
+      if (i.status === 'Error') {
+        showToast(`Test result for ${i.name}: Authentication Failed (token expired).`);
+      } else {
+        i.lastCheck = '2026-12-13 10:36 UTC';
+        renderCards();
+        showToast(`Test result for ${i.name}: Connection Successful.`);
+      }
+    }
+
+    function disconnectIntegration(id) {
+      const i = INTEGRATIONS.find(x => x.id === id);
+      if (!i) return;
+      i.status = 'Disconnected';
+      i.lastSync = 'Paused';
+      renderSummary();
+      renderCards();
+      showToast(`${i.name} disconnected.`);
+    }
+
+    function openAddDrawer() {
+      document.getElementById('drawer-eyebrow').textContent = 'NEW INTEGRATION';
+      document.getElementById('drawer-title').textContent = 'Add Integration';
+      document.getElementById('drawer-body').innerHTML = `
+        <form id="add-int-form" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-cat" class="font-body text-label-sm text-deep-navy">Integration Category</label>
+            <select id="add-cat" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option>AI Providers</option>
+              <option>Communication</option>
+              <option>Lead Capture</option>
+              <option>CRM &amp; Business Tools</option>
+              <option>Infrastructure</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-prov" class="font-body text-label-sm text-deep-navy">Integration Provider</label>
+            <input id="add-prov" type="text" placeholder="e.g. Google Gemini, HubSpot" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-name" class="font-body text-label-sm text-deep-navy">Integration Name</label>
+            <input id="add-name" type="text" placeholder="Display name" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-scope" class="font-body text-label-sm text-deep-navy">Scope</label>
+            <select id="add-scope" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="Platform">Platform Scope</option>
+              <option value="Agency">Agency Scope</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-secret" class="font-body text-label-sm text-deep-navy">API Credential (Write-only, stored in Vault)</label>
+            <input id="add-secret" type="password" placeholder="••••••••••••" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="add-desc" class="font-body text-label-sm text-deep-navy">Description (Optional)</label>
+            <textarea id="add-desc" rows="2" placeholder="Operational purpose..." class="p-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></textarea>
+          </div>
+        </form>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Cancel</button>
+        <button type="button" onclick="showToast('Safe connection probe sent.')" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Test Connection</button>
+        <button type="button" onclick="saveNewIntegration()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Configuration</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('integration-drawer').hidden = false;
+    }
+
+    function saveNewIntegration() {
+      const name = document.getElementById('add-name').value.trim();
+      const prov = document.getElementById('add-prov').value.trim();
+      const secret = document.getElementById('add-secret').value.trim();
+      if (!name || !prov || !secret) {
+        showToast('Please complete all required configuration fields.');
+        return;
+      }
+      INTEGRATIONS.unshift({
+        id: `INT-${111 + INTEGRATIONS.length}`,
+        name,
+        provider: prov,
+        category: document.getElementById('add-cat').value,
+        scope: document.getElementById('add-scope').value,
+        status: 'Pending Setup',
+        desc: document.getElementById('add-desc').value.trim() || 'Configured via Platform Admin.',
+        lastCheck: 'Pending test',
+        lastSync: 'Never',
+        created: '2026-12-13',
+        updated: '2026-12-13',
+        configVersion: 'v1.0',
+        icon: 'hub',
+        meta: { 'Credential Status': 'Stored in Vault (Redacted)' }
+      });
+      closeDrawer();
+      renderAll();
+      showToast(`${name} saved with Pending Setup status. Run Test Connection to verify.`);
+    }
+
+    function openDetailsDrawer(id) {
+      const i = INTEGRATIONS.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('drawer-eyebrow').textContent = `${i.id} · ${i.category.toUpperCase()}`;
+      document.getElementById('drawer-title').textContent = i.name;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-deep-navy shrink-0" aria-hidden="true">shield_lock</span>
+          <p class="font-body text-body-sm text-slate-gray">Credentials are managed in secrets vault. API keys, tokens, and passwords are never returned to the browser.</p>
+        </div>
+        <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Provider</span><span class="text-midnight">${i.provider}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Scope</span><span class="text-midnight">${i.scope}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Connection Status</span><span class="font-mono text-midnight">${i.status}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Last Health Check</span><span class="font-mono text-midnight">${i.lastCheck}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Last Sync</span><span class="font-mono text-midnight">${i.lastSync}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Credential Status</span><span class="font-mono text-on-success-tint">Vault Encrypted</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Config Version</span><span class="font-mono text-slate-gray">${i.configVersion}</span></div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Non-Sensitive Configuration</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+            ${Object.entries(i.meta).map(([k, v]) => `<div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">${k}</span><span class="font-mono text-midnight">${v}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="runConnectionTest('${i.id}')" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Test Connection</button>
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Close</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('integration-drawer').hidden = false;
+    }
+
+    function openConfigureDrawer(id) {
+      const i = INTEGRATIONS.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('drawer-eyebrow').textContent = 'CONFIGURATION';
+      document.getElementById('drawer-title').textContent = `Configure ${i.name}`;
+      document.getElementById('drawer-body').innerHTML = `
+        <form class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cfg-prov" class="font-body text-label-sm text-deep-navy">Provider</label>
+            <input id="cfg-prov" type="text" value="${i.provider}" readonly class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-slate-gray" />
+          </div>
+          ${Object.entries(i.meta).map(([k, v], idx) => `
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cfg-f-${idx}" class="font-body text-label-sm text-deep-navy">${k}</label>
+              <input id="cfg-f-${idx}" type="text" value="${v}" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+            </div>
+          `).join('')}
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="cfg-rot" class="font-body text-label-sm text-deep-navy">Rotate Secret Credential (Optional)</label>
+            <input id="cfg-rot" type="password" placeholder="Enter new key to rotate (leave blank to keep)" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+        </form>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Cancel</button>
+        <button type="button" onclick="runConnectionTest('${i.id}')" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Test Connection</button>
+        <button type="button" onclick="closeDrawer(); showToast('Updated configuration for ${i.name}.');" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Changes</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('integration-drawer').hidden = false;
+    }
+
+    function openLogDrawer(id) {
+      const l = LOGS.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('drawer-eyebrow').textContent = 'EVENT DIAGNOSTICS';
+      document.getElementById('drawer-title').textContent = l.id;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Integration</span><span class="text-midnight">${l.integration}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Provider</span><span class="text-midnight">${l.provider}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Event Type</span><span class="text-midnight">${l.type}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Status</span><span class="font-mono text-midnight">${l.status}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Duration</span><span class="font-mono text-midnight">${l.dur}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Timestamp</span><span class="font-mono text-slate-gray">${l.ts}</span></div>
+        </div>
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-deep-navy">Safe Diagnostic Summary</span>
+          <p class="font-body text-body-sm text-slate-gray">${l.detail}</p>
+        </div>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `<button type="button" onclick="closeDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Close</button>`;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('integration-drawer').hidden = false;
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('integration-drawer').hidden = true;
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderCards();
+      renderWebhooks();
+      renderAgencyIntegrations();
+      renderLogs();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
