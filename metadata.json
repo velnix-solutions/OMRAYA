@@ -1,0 +1,6 @@
+{
+  "name": "OMRAYA",
+  "description": "AI Lead Intelligence & Real Estate Brokerage CRM Platform for Dubai brokerages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
