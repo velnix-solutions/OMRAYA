@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-01 — Login — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .brand-lighting {
+      background-image:
+        radial-gradient(560px circle at 85% 20%, rgba(6, 182, 212, 0.16), transparent 60%),
+        radial-gradient(520px circle at 15% 85%, rgba(37, 99, 235, 0.22), transparent 65%);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pure-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-1 md:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE COMPACT BRAND HEADER (hidden on tablet/desktop) -->
+    <header class="md:hidden bg-deep-navy text-on-deep-navy px-container-pad py-gutter-md flex items-center justify-between border-b border-navy-border">
+      <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+          <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-deep-navy">OMRAYA</span>
+      </a>
+      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+    </header>
+
+    <!-- LEFT PANEL — BRAND EXPERIENCE (tablet & desktop) -->
+    <aside class="hidden md:flex md:col-span-5 lg:col-span-6 relative bg-deep-navy text-on-deep-navy flex-col justify-between p-gutter-xl lg:p-section-sm overflow-hidden">
+      <div class="brand-lighting absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10">
+        <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+            <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-deep-navy tracking-tight">OMRAYA</span>
+        </a>
+      </div>
+
+      <!-- Center Headline + Subtle AI Intelligence Visual -->
+      <div class="relative z-10 flex flex-col gap-gutter-xl max-w-lg my-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-deep-navy text-balance">
+            Welcome to Smarter Lead Management.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted text-pretty">
+            Capture, qualify, and manage real estate inquiries in one intelligent workspace.
+          </p>
+        </div>
+
+        <!-- Subtle AI-inspired Signal Flow Card -->
+        <div class="hidden lg:flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-navy-surface border border-navy-border shadow-xl">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">LIVE QUALIFICATION ENGINE</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-navy-muted">RERA READY</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-deep-navy border border-navy-border flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Inbound</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Property Finder</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-deep-navy border border-navy-border flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">AI Score</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-cyan-glow tabular-nums">94 / Cash</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-deep-navy border border-navy-border flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Routed To</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Palm Advisor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Brand Footer -->
+      <div class="relative z-10 flex items-center justify-between pt-gutter-md border-t border-navy-border">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">AI Lead Intelligence for Real Estate Teams.</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-navy-muted">DUBAI · UAE</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL — LOGIN FORM -->
+    <main class="md:col-span-7 lg:col-span-6 bg-pure-white flex items-center justify-center p-gutter-lg md:p-gutter-xl">
+      <div class="w-full max-w-[420px] flex flex-col gap-gutter-lg">
+
+        <!-- Form Header -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Welcome Back</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+            Sign in to access your OMRAYA workspace.
+          </p>
+        </div>
+
+        <!-- Global Authentication Error / Status Area -->
+        <div id="auth-alert" hidden role="alert" class="p-gutter-md rounded-md border border-error bg-pure-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="auth-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- Email Field -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="email" data-design-text-token="label-md" class="font-body text-label-md text-midnight">
+              Email Address
+            </label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="Enter your work email" aria-describedby="email-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+            <span id="email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="password" data-design-text-token="label-md" class="font-body text-label-md text-midnight">
+              Password
+            </label>
+            <div class="relative">
+              <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" aria-describedby="password-error" class="h-12 w-full pl-gutter-md pr-12 rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 px-gutter-md inline-flex items-center justify-center text-slate-gray hover:text-midnight focus-visible:outline-none focus-visible:text-royal-blue transition-colors duration-state-change">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="password-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <label for="remember-me" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+              <input id="remember-me" name="rememberMe" type="checkbox" class="w-4 h-4 rounded-sm border-border text-royal-blue focus:ring-royal-blue focus:ring-offset-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-midnight">Remember me</span>
+            </label>
+
+            <button type="button" onclick="openForgotModal()" data-design-text-token="label-md" class="font-body text-label-md text-royal-blue hover:text-royal-blue-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue rounded">
+              Forgot Password?
+            </button>
+          </div>
+
+          <!-- Primary Sign In Button -->
+          <button id="signin-button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-sm w-full h-12 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change shadow-sm">
+            <svg id="signin-spinner" hidden class="spinner w-4 h-4 text-on-royal-blue" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+            <span id="signin-label" data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Bottom Administrator Note -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray text-center pt-gutter-md border-t border-border">
+          Don&#39;t have an account? Contact your agency administrator.
+        </p>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" hidden role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="forgot-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Reset your password</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">
+            Enter your work email and we will send password reset instructions if your account is active.
+          </p>
+        </div>
+        <button type="button" onclick="closeForgotModal()" aria-label="Close reset password dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="forgot-form" class="flex flex-col gap-gutter-md" onsubmit="handleForgotSubmit(event)">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="forgot-email" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Work Email</label>
+          <input id="forgot-email" type="email" required placeholder="Enter your work email" class="h-12 px-gutter-md rounded-md border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+        </div>
+        <button type="submit" class="h-12 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-lg hover:bg-royal-blue-hover transition-colors">
+          Send Reset Link
+        </button>
+      </form>
+
+      <div id="forgot-success" hidden class="p-gutter-md rounded-md bg-success-tint text-on-success-tint flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">If an account exists for that email, reset instructions have been sent.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const rememberInput = document.getElementById('remember-me');
+    const emailError = document.getElementById('email-error');
+    const passwordError = document.getElementById('password-error');
+    const authAlert = document.getElementById('auth-alert');
+    const authAlertText = document.getElementById('auth-alert-text');
+    const signinButton = document.getElementById('signin-button');
+    const signinSpinner = document.getElementById('signin-spinner');
+    const signinLabel = document.getElementById('signin-label');
+
+    // Password visibility toggle
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const togglePasswordIcon = document.getElementById('toggle-password-icon');
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePasswordBtn.setAttribute('aria-pressed', String(isPassword));
+      togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    // Role-based route mapping (backend must also enforce RBAC on all protected APIs & routes)
+    const ROLE_ROUTES = {
+      PLATFORM_ADMIN: '/admin/dashboard',
+      AGENCY_ADMIN: '/agency/dashboard',
+      SALES_MANAGER: '/sales/dashboard',
+      REAL_ESTATE_AGENT: '/agent/workspace'
+    };
+
+    function setFieldError(input, errorEl, message) {
+      if (message) {
+        errorEl.textContent = message;
+        errorEl.removeAttribute('hidden');
+        input.setAttribute('aria-invalid', 'true');
+        input.classList.add('border-error');
+      } else {
+        errorEl.textContent = '';
+        errorEl.setAttribute('hidden', '');
+        input.removeAttribute('aria-invalid');
+        input.classList.remove('border-error');
+      }
+    }
+
+    function setLoading(isLoading) {
+      signinButton.disabled = isLoading;
+      if (isLoading) {
+        signinSpinner.removeAttribute('hidden');
+        signinLabel.textContent = 'Signing In...';
+      } else {
+        signinSpinner.setAttribute('hidden', '');
+        signinLabel.textContent = 'Sign In';
+      }
+    }
+
+    function showAuthAlert(message) {
+      authAlertText.textContent = message;
+      authAlert.removeAttribute('hidden');
+    }
+
+    function clearAuthAlert() {
+      authAlertText.textContent = '';
+      authAlert.setAttribute('hidden', '');
+    }
+
+    function validateEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    }
+
+    emailInput.addEventListener('input', () => {
+      if (!emailError.hasAttribute('hidden') && validateEmail(emailInput.value)) {
+        setFieldError(emailInput, emailError, '');
+      }
+      clearAuthAlert();
+    });
+
+    passwordInput.addEventListener('input', () => {
+      if (!passwordError.hasAttribute('hidden') && passwordInput.value.length > 0) {
+        setFieldError(passwordInput, passwordError, '');
+      }
+      clearAuthAlert();
+    });
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearAuthAlert();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      let valid = true;
+
+      if (!email) {
+        setFieldError(emailInput, emailError, 'Work email is required.');
+        valid = false;
+      } else if (!validateEmail(email)) {
+        setFieldError(emailInput, emailError, 'Please enter a valid work email address.');
+        valid = false;
+      } else {
+        setFieldError(emailInput, emailError, '');
+      }
+
+      if (!password) {
+        setFieldError(passwordInput, passwordError, 'Password is required.');
+        valid = false;
+      } else {
+        setFieldError(passwordInput, passwordError, '');
+      }
+
+      if (!valid) return;
+
+      setLoading(true);
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email,
+            password,
+            rememberMe: rememberInput.checked
+          })
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          showAuthAlert('Invalid email or password. Please check your credentials and try again.');
+          return;
+        }
+
+        if (!response.ok) {
+          showAuthAlert('Unable to sign in right now. Please try again or contact your agency administrator.');
+          return;
+        }
+
+        const data = await response.json();
+        const destination = ROLE_ROUTES[data.role];
+        if (!destination) {
+          showAuthAlert('Your account role is not configured. Contact your agency administrator.');
+          return;
+        }
+
+        window.location.assign(destination);
+      } catch (_err) {
+        showAuthAlert('Authentication service is not connected yet. Connect /api/auth/login to sign in.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // Forgot Password Modal
+    const forgotModal = document.getElementById('forgot-modal');
+    const forgotForm = document.getElementById('forgot-form');
+    const forgotSuccess = document.getElementById('forgot-success');
+    const forgotEmail = document.getElementById('forgot-email');
+
+    function openForgotModal() {
+      forgotEmail.value = emailInput.value.trim();
+      forgotForm.removeAttribute('hidden');
+      forgotSuccess.setAttribute('hidden', '');
+      forgotModal.removeAttribute('hidden');
+      forgotEmail.focus();
+    }
+
+    function closeForgotModal() {
+      forgotModal.setAttribute('hidden', '');
+    }
+
+    async function handleForgotSubmit(event) {
+      event.preventDefault();
+      try {
+        await fetch('/api/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: forgotEmail.value.trim() })
+        });
+      } catch (_err) {
+        // Intentionally show neutral confirmation message without leaking account existence
+      }
+      forgotForm.setAttribute('hidden', '');
+      forgotSuccess.removeAttribute('hidden');
+    }
+
+    forgotModal.addEventListener('click', (e) => {
+      if (e.target === forgotModal) closeForgotModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !forgotModal.hasAttribute('hidden')) {
+        closeForgotModal();
+      }
+    });
+  </script>
+
+
+</body></html>
