@@ -22,7 +22,7 @@ import type {
   UserRole,
 } from './src/types.ts';
 
-dotenv.config();
+dotenv.config({ override: true });
 
 const PORT = Number(process.env.PORT || 3000);
 const SESSION_SECRET =
@@ -1608,6 +1608,9 @@ async function startServer() {
   });
 
   app.post('/api/ai/chat', authMiddleware, async (req, res) => {
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'MY_GEMINI_API_KEY') {
+      dotenv.config({ override: true });
+    }
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
       res.status(503).json({
@@ -1943,9 +1946,16 @@ ${historyText}`,
   // Verify fs imported cleanly
   void fs.existsSync;
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OMRAYA server listening on http://0.0.0.0:${PORT}`);
-  });
+  const HOST = process.env.HOST;
+  const onListen = () => {
+    console.log(`OMRAYA server listening on http://localhost:${PORT}`);
+  };
+
+  if (HOST) {
+    app.listen(PORT, HOST, onListen);
+  } else {
+    app.listen(PORT, onListen);
+  }
 }
 
 startServer().catch((err) => {
