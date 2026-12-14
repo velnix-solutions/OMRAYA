@@ -1,0 +1,845 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-06 — Lead Details — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;AI Chatbot console selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Assignments queue selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Follow-ups schedule selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </button>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <button type="button" onclick="showToast(&#39;Agents directory selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Reports &amp; Analytics selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </button>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="showToast(&#39;Workspace Settings selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs flex-wrap">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="font-body text-body-sm text-slate-gray hover:text-midnight">Workspace</a>
+            <span class="text-slate-gray">/</span>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="font-body text-body-sm text-slate-gray hover:text-midnight">Leads</a>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Lead Details</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue">
+            <option value="AGENCY_ADMIN">Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;All lead updates are synced to audit history.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 4. LEAD PROFILE HEADER -->
+        <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 id="lead-name-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Ahmed Khan</h1>
+              <span id="header-status-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Qualified</span>
+              <span id="header-priority-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-pure-white border border-error text-error font-mono text-label-sm">High Priority</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">PROTOTYPE RECORD</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs text-body-sm text-slate-gray">
+              <span>Lead ID: <strong class="font-mono text-midnight">OMR-LEAD-00124</strong></span>
+              <span>Customer Type: <strong class="text-midnight">Buyer</strong></span>
+              <span>Source: <strong class="text-midnight">Website Chatbot</strong></span>
+              <span>Created: <strong class="text-midnight">13 December 2026</strong></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="openEditCustomerModal()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">Edit Lead</button>
+            <button id="btn-assign-header" type="button" onclick="openAssignModal()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">Assign Agent</button>
+            <button id="btn-status-header" type="button" onclick="openStatusModal()" class="h-11 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Change Status</button>
+          </div>
+        </section>
+
+        <!-- 5. LEAD SUMMARY CARDS -->
+        <section aria-label="Lead Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Lead Score</span>
+              <span id="summary-score" data-design-text-token="headline-md" class="font-headline text-headline-md text-royal-blue tabular-nums">92/100</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-blue-tint text-royal-blue">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+            </span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Priority</span>
+              <span id="summary-priority" data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">High</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-warning-tint text-on-warning-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+            </span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Lead Status</span>
+              <span id="summary-status" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-success-tint">Qualified</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-tint text-on-success-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+            </span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Assigned Agent</span>
+              <span id="summary-agent" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Ahmed Malik</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-cyan-tint text-on-cyan-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- TWO-COLUMN DETAIL WORKSPACE -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT COLUMN (7 cols): Customer Info, Requirements, Conversation, Activity, Notes -->
+          <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- 6. CUSTOMER INFORMATION -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Customer Information</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" onclick="copyContactDetails()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-md text-deep-navy hover:border-royal-blue">Copy Contact Details</button>
+                  <button type="button" onclick="openEditCustomerModal()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-royal-blue hover:bg-cloud-white">Edit Information</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div><span class="text-body-sm text-slate-gray block">Full Name</span><span id="c-name" class="text-label-md text-midnight">Ahmed Khan</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Email Address</span><span id="c-email" class="text-label-md text-midnight">ahmed.khan@dubaiholdings.ae</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Phone Number</span><span id="c-phone" class="font-mono text-mono-md text-midnight tabular-nums">+971 50 742 8810</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Customer Type</span><span id="c-type" class="text-label-md text-midnight">Buyer</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Preferred Contact Method</span><span id="c-method" class="text-label-md text-midnight">WhatsApp</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Lead Source</span><span class="text-label-md text-midnight">Website Chatbot</span></div>
+                <div class="sm:col-span-2"><span class="text-body-sm text-slate-gray block">Communication Consent</span><span class="inline-flex items-center gap-gutter-xs text-label-md text-on-success-tint"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span> Opted in for WhatsApp, Email &amp; Phone</span></div>
+              </div>
+            </section>
+
+            <!-- 7. PROPERTY REQUIREMENTS -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Customer Property Requirements</h2>
+                <button type="button" onclick="openEditReqModal()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-royal-blue hover:bg-cloud-white">Edit Requirements</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div><span class="text-body-sm text-slate-gray block">Property Type</span><span id="r-type" class="text-label-md text-midnight">Apartment</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Preferred Location</span><span id="r-location" class="text-label-md text-midnight">Dubai Marina</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Budget</span><span id="r-budget" class="font-mono text-mono-md text-midnight tabular-nums">AED 1.5M–2M</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Purpose</span><span id="r-purpose" class="text-label-md text-midnight">Personal Use</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Bedrooms</span><span id="r-bedrooms" class="text-label-md text-midnight">2</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Timeline</span><span id="r-timeline" class="text-label-md text-midnight">Within 3 Months</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Financing</span><span id="r-financing" class="text-label-md text-midnight">Mortgage</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Additional Preferences</span><span id="r-prefs" class="text-label-md text-midnight">Balcony, Parking</span></div>
+              </div>
+            </section>
+
+            <!-- 11. CONVERSATION HISTORY -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Customer Conversation</h2>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" onclick="showToast(&#39;Showing full 6-message transcript.&#39;)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-md text-deep-navy">View Full Conversation</button>
+                  <button type="button" onclick="document.getElementById(&#39;note-input&#39;).focus()" class="h-9 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Add Internal Note</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded-md bg-cloud-white border border-border max-w-xl">
+                  <div class="font-mono text-label-sm text-slate-gray mb-gutter-xs">CUSTOMER · 13 DEC 2026, 09:12 GST</div>
+                  <p class="text-body-md text-midnight">Hi, I&#39;m looking for a 2-bedroom apartment in Dubai Marina with a balcony and parking. My budget is around AED 1.5M to 2M.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-deep-navy text-on-deep-navy max-w-xl self-end">
+                  <div class="font-mono text-label-sm text-cyan-glow mb-gutter-xs">OMRAYA AI CHATBOT · 13 DEC 2026, 09:12 GST</div>
+                  <p class="text-body-md text-on-deep-navy">Thank you, Ahmed! Are you planning to purchase for personal use or investment, and are you looking to buy with cash or a mortgage?</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-cloud-white border border-border max-w-xl">
+                  <div class="font-mono text-label-sm text-slate-gray mb-gutter-xs">CUSTOMER · 13 DEC 2026, 09:13 GST</div>
+                  <p class="text-body-md text-midnight">Personal use via mortgage, ideally moving within 3 months.</p>
+                </div>
+
+                <div class="p-gutter-md rounded-md bg-blue-tint border border-border max-w-xl self-end">
+                  <div class="font-mono text-label-sm text-royal-blue mb-gutter-xs">AGENT (AHMED MALIK) · 13 DEC 2026, 09:24 GST</div>
+                  <p class="text-body-md text-on-blue-tint">Called Ahmed to introduce Marina Gate &amp; Emaar Beachfront 2BR options. Requested bank pre-approval confirmation ahead of Thursday viewing.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 12. ACTIVITY TIMELINE -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Lead Activity</h2>
+                <select id="activity-filter" aria-label="Filter activity type" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm">
+                  <option value="ALL">All Activities</option>
+                  <option value="AI">System &amp; AI</option>
+                  <option value="ASSIGNMENT">Assignment</option>
+                  <option value="AGENT">Agent &amp; Follow-up</option>
+                </select>
+              </div>
+
+              <div id="activity-list" class="flex flex-col gap-gutter-sm">
+                <!-- Populated dynamically -->
+              </div>
+            </section>
+
+            <!-- 14. INTERNAL NOTES -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Internal Notes</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm">INTERNAL ONLY · HIDDEN FROM CUSTOMER</span>
+              </div>
+
+              <div id="notes-list" class="flex flex-col gap-gutter-sm">
+                <!-- Populated dynamically -->
+              </div>
+
+              <form onsubmit="handleAddNote(event)" class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+                <input id="note-input" type="text" required placeholder="Add an internal note for your team..." aria-label="Internal note" class="flex-1 h-11 px-gutter-md rounded border border-border text-body-md focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <button type="submit" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Add Note</button>
+              </form>
+            </section>
+
+          </div>
+
+          <!-- RIGHT COLUMN (5 cols): AI Qualification, Score Breakdown, Assignment, Follow-up -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- 8. AI QUALIFICATION PANEL -->
+            <section class="bg-pure-white border border-electric-cyan rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-cyan-tint text-on-cyan-tint">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">AI Lead Qualification</h2>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">AI-GENERATED</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded bg-cloud-white border border-border">
+                <div><span class="text-body-sm text-slate-gray block">Result</span><span id="ai-result" class="text-label-md text-on-success-tint">Qualified</span></div>
+                <div><span class="text-body-sm text-slate-gray block">Score &amp; Priority</span><span class="font-mono text-mono-md text-royal-blue tabular-nums">92/100 · High</span></div>
+                <div class="col-span-2"><span class="text-body-sm text-slate-gray block">Qualification Date</span><span class="text-body-sm text-midnight">13 Dec 2026, 09:13 GST</span></div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-midnight">AI Summary</span>
+                <p class="font-body text-body-sm text-slate-gray">
+                  &#34;Customer is interested in purchasing a two-bedroom apartment in Dubai Marina, with an indicated budget of AED 1.5M–2M and a preferred purchase timeline within three months.&#34;
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-midnight">Identified Requirements</span>
+                <p class="font-body text-body-sm text-slate-gray">2BR Apartment · Dubai Marina · AED 1.5M–2M · Balcony &amp; Parking · Mortgage</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-midnight">Missing Information</span>
+                <p class="font-body text-body-sm text-on-warning-tint">Bank mortgage pre-approval status not yet confirmed.</p>
+              </div>
+
+              <div class="p-gutter-md rounded bg-blue-tint border border-border flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-royal-blue">SUGGESTED NEXT ACTION</span>
+                <p class="font-body text-body-sm text-on-blue-tint">
+                  Contact the customer to confirm financing details and discuss suitable properties.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-border">
+                <span class="font-body text-body-sm text-slate-gray">Decision support only</span>
+                <button id="override-ai-btn" type="button" onclick="openOverrideModal()" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:border-royal-blue">Review &amp; Override</button>
+              </div>
+            </section>
+
+            <!-- 9. LEAD SCORE BREAKDOWN -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Lead Score Breakdown</h2>
+                <span class="font-mono text-mono-md text-royal-blue tabular-nums">92 / 100</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div>
+                  <div class="flex justify-between text-body-sm mb-gutter-xs"><span class="text-midnight">Budget Fit (30)</span><span class="font-mono tabular-nums text-midnight">28 / 30</span></div>
+                  <div class="h-2 rounded-full bg-cloud-white overflow-hidden"><div class="h-full bg-royal-blue rounded-full" style="width: 93%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-gutter-xs"><span class="text-midnight">Purchase Timeline (25)</span><span class="font-mono tabular-nums text-midnight">23 / 25</span></div>
+                  <div class="h-2 rounded-full bg-cloud-white overflow-hidden"><div class="h-full bg-royal-blue rounded-full" style="width: 92%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-gutter-xs"><span class="text-midnight">Property Requirements (20)</span><span class="font-mono tabular-nums text-midnight">19 / 20</span></div>
+                  <div class="h-2 rounded-full bg-cloud-white overflow-hidden"><div class="h-full bg-electric-cyan rounded-full" style="width: 95%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-gutter-xs"><span class="text-midnight">Contact Information (15)</span><span class="font-mono tabular-nums text-midnight">13 / 15</span></div>
+                  <div class="h-2 rounded-full bg-cloud-white overflow-hidden"><div class="h-full bg-electric-cyan rounded-full" style="width: 87%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-body-sm mb-gutter-xs"><span class="text-midnight">Customer Intent (10)</span><span class="font-mono tabular-nums text-midnight">9 / 10</span></div>
+                  <div class="h-2 rounded-full bg-cloud-white overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 90%"></div></div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-slate-gray pt-gutter-xs border-t border-border">
+                Weights are agency-configurable. Last calculated 13 Dec 2026, 09:13 GST.
+              </p>
+            </section>
+
+            <!-- 10. AGENT ASSIGNMENT -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Agent Assignment</h2>
+                <button id="reassign-btn" type="button" onclick="openAssignModal()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-md text-royal-blue">Reassign Agent</button>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Assigned Agent</span><span id="assign-agent-name" class="text-label-md text-midnight">Ahmed Malik</span></div>
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Agent Email</span><span id="assign-agent-email" class="text-body-sm text-midnight">ahmed.malik@omraya.ae</span></div>
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Assignment Date</span><span class="text-body-sm text-midnight">13 Dec 2026, 09:14 GST</span></div>
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Assignment Method</span><span class="text-body-sm text-midnight">AI Area &amp; Language Routing</span></div>
+                <div class="p-gutter-sm rounded bg-cloud-white border border-border text-body-sm text-slate-gray">
+                  Dubai Marina specialist assigned automatically upon qualification.
+                </div>
+              </div>
+            </section>
+
+            <!-- 13. FOLLOW-UP PANEL -->
+            <section class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Follow-up Schedule</h2>
+                <span id="followup-status-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">Scheduled</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Next Follow-up</span><span id="fu-date" class="font-mono text-mono-md text-midnight tabular-nums">15 Dec 2026, 11:00 GST</span></div>
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Type</span><span id="fu-type" class="text-label-md text-midnight">Financing &amp; Viewing Call</span></div>
+                <div class="flex justify-between"><span class="text-body-sm text-slate-gray">Assigned Agent</span><span class="text-label-md text-midnight">Ahmed Malik</span></div>
+                <div class="p-gutter-sm rounded bg-cloud-white border border-border text-body-sm text-slate-gray" id="fu-notes">
+                  Confirm mortgage pre-approval letter and lock Thursday 4 PM Marina Gate viewing.
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <button type="button" onclick="openFollowupModal()" class="flex-1 h-10 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Schedule Follow-up</button>
+                <button type="button" onclick="confirmCompleteFollowup()" class="flex-1 h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Mark Completed</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-overlay" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h3 id="modal-title" class="font-headline text-title-lg text-midnight">Action</h3>
+        <button type="button" onclick="closeModal()" aria-label="Close modal" class="w-9 h-9 rounded border border-border inline-flex items-center justify-center text-slate-gray hover:text-midnight">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="flex flex-col gap-gutter-sm"></div>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded-md bg-deep-navy text-on-deep-navy shadow-xl font-body text-body-sm border border-navy-border"></div>
+
+  <script>
+    const activities = [
+      { type: 'AGENT', title: 'Follow-up Scheduled', desc: 'Financing & Viewing Call set for 15 Dec 2026, 11:00 GST.', by: 'Ahmed Malik', time: '13 Dec 2026, 09:26 GST' },
+      { type: 'AGENT', title: 'Agent Contacted Customer', desc: 'Initial discovery call completed; requested pre-approval details.', by: 'Ahmed Malik', time: '13 Dec 2026, 09:24 GST' },
+      { type: 'ASSIGNMENT', title: 'Lead Assigned', desc: 'Auto-routed to Ahmed Malik (Dubai Marina Specialist).', by: 'OMRAYA Router', time: '13 Dec 2026, 09:14 GST' },
+      { type: 'AI', title: 'Lead Score Calculated', desc: 'Overall score 92/100 (Budget Fit 28, Timeline 23).', by: 'OMRAYA AI Engine', time: '13 Dec 2026, 09:13 GST' },
+      { type: 'AI', title: 'Lead Qualified', desc: 'Meets agency criteria for High-Priority Buyer.', by: 'OMRAYA AI Engine', time: '13 Dec 2026, 09:13 GST' },
+      { type: 'AI', title: 'AI Requirements Extracted', desc: '2BR Apartment · Dubai Marina · AED 1.5M–2M · Mortgage.', by: 'OMRAYA AI Engine', time: '13 Dec 2026, 09:13 GST' },
+      { type: 'AI', title: 'Lead Created', desc: 'Captured from Website Chatbot.', by: 'System', time: '13 Dec 2026, 09:12 GST' }
+    ];
+
+    const notes = [
+      { author: 'Ahmed Malik', time: '13 Dec 2026, 09:25 GST', text: 'Buyer is pre-qualified with Emirates NBD; prefers high-floor Marina Gate 2BR units.' }
+    ];
+
+    function renderActivities() {
+      const filter = document.getElementById('activity-filter').value;
+      const list = filter === 'ALL' ? activities : activities.filter((a) => a.type === filter);
+      document.getElementById('activity-list').innerHTML = list.map((a) => `
+        <div class="p-gutter-sm rounded bg-cloud-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+          <div>
+            <span class="font-body text-label-md text-midnight">${a.title}</span>
+            <p class="font-body text-body-sm text-slate-gray">${a.desc}</p>
+          </div>
+          <div class="sm:text-right shrink-0">
+            <div class="font-body text-body-sm text-midnight">${a.by}</div>
+            <div class="font-mono text-label-sm text-slate-gray">${a.time}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNotes() {
+      document.getElementById('notes-list').innerHTML = notes.map((n) => `
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-body text-label-md text-midnight">${n.author}</span>
+            <span class="font-mono text-label-sm text-slate-gray">${n.time}</span>
+          </div>
+          <p class="font-body text-body-md text-midnight">${n.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleAddNote(e) {
+      e.preventDefault();
+      const input = document.getElementById('note-input');
+      const text = input.value.trim();
+      if (!text) return;
+      notes.unshift({ author: 'Layla Al Mansoori', time: 'Just now', text });
+      input.value = '';
+      renderNotes();
+      showToast('Internal note saved.');
+    }
+
+    document.getElementById('activity-filter').addEventListener('change', renderActivities);
+
+    function copyContactDetails() {
+      const text = `${document.getElementById('c-name').textContent} | ${document.getElementById('c-email').textContent} | ${document.getElementById('c-phone').textContent}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast('Contact details copied to clipboard.');
+    }
+
+    // Modal Helpers
+    const overlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function closeModal() { overlay.setAttribute('hidden', ''); }
+
+    function openEditCustomerModal() {
+      modalTitle.textContent = 'Edit Customer Information';
+      modalBody.innerHTML = `
+        <input id="m-name" type="text" value="${document.getElementById('c-name').textContent}" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <input id="m-email" type="email" value="${document.getElementById('c-email').textContent}" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <input id="m-phone" type="tel" value="${document.getElementById('c-phone').textContent}" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <button type="button" onclick="saveCustomerInfo()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Changes</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveCustomerInfo() {
+      document.getElementById('c-name').textContent = document.getElementById('m-name').value;
+      document.getElementById('lead-name-heading').textContent = document.getElementById('m-name').value;
+      document.getElementById('c-email').textContent = document.getElementById('m-email').value;
+      document.getElementById('c-phone').textContent = document.getElementById('m-phone').value;
+      closeModal();
+      showToast('Customer information updated.');
+    }
+
+    function openEditReqModal() {
+      modalTitle.textContent = 'Edit Property Requirements';
+      modalBody.innerHTML = `
+        <input id="m-loc" type="text" value="${document.getElementById('r-location').textContent}" placeholder="Preferred Location" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <input id="m-bud" type="text" value="${document.getElementById('r-budget').textContent}" placeholder="Budget" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <input id="m-fin" type="text" value="${document.getElementById('r-financing').textContent}" placeholder="Financing" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <button type="button" onclick="saveReq()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Requirements</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveReq() {
+      document.getElementById('r-location').textContent = document.getElementById('m-loc').value || 'Not Provided';
+      document.getElementById('r-budget').textContent = document.getElementById('m-bud').value || 'Not Provided';
+      document.getElementById('r-financing').textContent = document.getElementById('m-fin').value || 'Not Provided';
+      closeModal();
+      showToast('Property requirements updated.');
+    }
+
+    function openAssignModal() {
+      modalTitle.textContent = 'Assign Advisor';
+      modalBody.innerHTML = `
+        <select id="m-agent" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+          <option value="Ahmed Malik|ahmed.malik@omraya.ae">Ahmed Malik — Dubai Marina</option>
+          <option value="Layla Haddad|layla.h@omraya.ae">Layla Haddad — Palm Jumeirah</option>
+          <option value="Karim Nassar|karim.n@omraya.ae">Karim Nassar — Dubai Hills</option>
+        </select>
+        <button type="button" onclick="saveAssignment()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Confirm Assignment</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveAssignment() {
+      const [name, email] = document.getElementById('m-agent').value.split('|');
+      document.getElementById('summary-agent').textContent = name;
+      document.getElementById('assign-agent-name').textContent = name;
+      document.getElementById('assign-agent-email').textContent = email;
+      activities.unshift({ type: 'ASSIGNMENT', title: 'Lead Reassigned', desc: `Assigned to ${name}.`, by: 'Layla Al Mansoori', time: 'Just now' });
+      renderActivities();
+      closeModal();
+      showToast(`Assigned lead to ${name} (audit logged).`);
+    }
+
+    function openStatusModal() {
+      modalTitle.textContent = 'Change Lead Status';
+      modalBody.innerHTML = `
+        <select id="m-status" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+          <option>Qualified</option><option>Assigned</option><option>Follow-up</option><option>Negotiation</option><option>Converted</option><option>Lost</option>
+        </select>
+        <button type="button" onclick="saveStatus()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Update Status</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveStatus() {
+      const st = document.getElementById('m-status').value;
+      document.getElementById('summary-status').textContent = st;
+      document.getElementById('header-status-badge').textContent = st;
+      closeModal();
+      showToast(`Lead status changed to ${st}.`);
+    }
+
+    function openOverrideModal() {
+      modalTitle.textContent = 'Override AI Qualification';
+      modalBody.innerHTML = `
+        <select id="m-ai-res" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+          <option>Qualified</option><option>Unqualified</option><option>Needs Review</option>
+        </select>
+        <textarea id="m-ai-reason" rows="2" required placeholder="Required: reason for overriding AI decision..." class="px-gutter-md py-gutter-sm rounded border border-border text-body-md"></textarea>
+        <button type="button" onclick="saveOverride()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Override &amp; Audit Log</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveOverride() {
+      const res = document.getElementById('m-ai-res').value;
+      const reason = document.getElementById('m-ai-reason').value.trim();
+      if (!reason) { showToast('Please enter a reason for the override.'); return; }
+      document.getElementById('ai-result').textContent = `${res} (Overridden)`;
+      activities.unshift({ type: 'AI', title: 'AI Qualification Overridden', desc: `Set to ${res}: ${reason}`, by: 'Layla Al Mansoori', time: 'Just now' });
+      renderActivities();
+      closeModal();
+      showToast('AI qualification override recorded.');
+    }
+
+    function openFollowupModal() {
+      modalTitle.textContent = 'Schedule Follow-up';
+      modalBody.innerHTML = `
+        <input id="m-fu-date" type="text" value="18 Dec 2026, 15:00 GST" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <input id="m-fu-type" type="text" value="Marina Gate Viewing" class="h-11 px-gutter-md rounded border border-border text-body-md" />
+        <button type="button" onclick="saveFollowup()" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Follow-up</button>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function saveFollowup() {
+      document.getElementById('fu-date').textContent = document.getElementById('m-fu-date').value;
+      document.getElementById('fu-type').textContent = document.getElementById('m-fu-type').value;
+      document.getElementById('followup-status-badge').textContent = 'Scheduled';
+      closeModal();
+      showToast('Follow-up scheduled.');
+    }
+
+    function confirmCompleteFollowup() {
+      modalTitle.textContent = 'Mark Follow-up Completed?';
+      modalBody.innerHTML = `
+        <p class="text-body-sm text-slate-gray">Confirm that the Financing &amp; Viewing Call for Ahmed Khan has been completed.</p>
+        <div class="flex gap-gutter-sm">
+          <button type="button" onclick="closeModal()" class="flex-1 h-10 rounded border border-border text-label-md">Cancel</button>
+          <button type="button" onclick="completeFollowup()" class="flex-1 h-10 rounded bg-royal-blue text-on-royal-blue text-label-md">Confirm</button>
+        </div>
+      `;
+      overlay.removeAttribute('hidden');
+    }
+
+    function completeFollowup() {
+      document.getElementById('followup-status-badge').textContent = 'Completed';
+      document.getElementById('followup-status-badge').className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm';
+      closeModal();
+      showToast('Follow-up marked as completed.');
+    }
+
+    // Role Switcher
+    document.getElementById('role-switcher').addEventListener('change', (e) => {
+      const role = e.target.value;
+      const isAgent = role === 'REAL_ESTATE_AGENT';
+      const isAdmin = role === 'AGENCY_ADMIN';
+      document.getElementById('nav-group-management').toggleAttribute('hidden', isAgent);
+      document.getElementById('nav-group-config').toggleAttribute('hidden', !isAdmin);
+      document.getElementById('btn-assign-header').toggleAttribute('hidden', isAgent);
+      document.getElementById('reassign-btn').toggleAttribute('hidden', isAgent);
+      document.getElementById('override-ai-btn').toggleAttribute('hidden', !isAdmin);
+      document.getElementById('sidebar-role-label').textContent = isAdmin ? 'Agency Admin' : (role === 'SALES_MANAGER' ? 'Sales Manager' : 'Real Estate Agent');
+    });
+
+    // Sidebar helpers
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').removeAttribute('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').setAttribute('hidden', '');
+    }
+    let desktopCollapsed = false;
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('w-[250px]', !desktopCollapsed);
+      sb.classList.toggle('w-[72px]', desktopCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.toggleAttribute('hidden', desktopCollapsed));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.setAttribute('hidden', ''), 3000);
+    }
+
+    renderActivities();
+    renderNotes();
+  </script>
+
+
+</body></html>
