@@ -1,0 +1,1 @@
+export { PlatformAgenciesPage } from './PlatformAgenciesPage';
