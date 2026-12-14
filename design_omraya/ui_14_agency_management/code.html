@@ -1,0 +1,864 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-14 — Agency Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="OmrayaPlatformAgencies.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-users" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-ai-usage" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-ai-usage" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-health" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-activity" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Platform Settings module is accessible from Platform Overview.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Agency Management</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search by agency name, ID, email, or admin..." aria-label="Global search" oninput="currentPage=1; renderAll();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="access-preview" aria-label="Access level preview" onchange="setAccessMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy">
+            <option value="PLATFORM_ADMIN" selected>Auth: Platform Admin</option>
+            <option value="AGENCY_USER">Auth: Agency User (Blocked)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;1 agency registration (Creek Harbor Brokers) is awaiting activation review.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Platform Admin Access Required</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Agency Admins, Sales Managers, and Agents cannot access platform-level agency management. Strict tenant isolation is enforced.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setAccessMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <div id="agency-mgmt-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Agency Management</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Manage registered agencies, review workspace information, and control platform access.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="exportAgenciesCsv()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Agencies</span>
+              </button>
+
+              <button id="add-agency-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAddAgencyDrawer()" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_business</span>
+                <span>Add Agency</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. FIVE SUMMARY CARDS -->
+          <section aria-label="Agency Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Agencies</span>
+              <span id="sum-total" class="font-headline text-headline-md text-midnight tabular-nums">7</span>
+              <span class="font-body text-body-sm text-slate-gray">Registered accounts</span>
+            </div>
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Active Agencies</span>
+              <span id="sum-active" class="font-headline text-headline-md text-midnight tabular-nums">4</span>
+              <span class="font-body text-body-sm text-slate-gray">Workspaces enabled</span>
+            </div>
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Pending Agencies</span>
+              <span id="sum-pending" class="font-headline text-headline-md text-midnight tabular-nums">2</span>
+              <span class="font-body text-body-sm text-on-warning-tint">Awaiting review</span>
+            </div>
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Suspended Agencies</span>
+              <span id="sum-suspended" class="font-headline text-headline-md text-midnight tabular-nums">1</span>
+              <span class="font-body text-body-sm text-error">Access restricted</span>
+            </div>
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Agency Users</span>
+              <span id="sum-users" class="font-headline text-headline-md text-midnight tabular-nums">44</span>
+              <span class="font-body text-body-sm text-slate-gray">Across agencies</span>
+            </div>
+          </section>
+
+          <!-- 11. FILTERS & DATA STATE -->
+          <section class="bg-pure-white border border-border rounded-lg p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-gutter-sm">
+              <div class="relative md:col-span-2">
+                <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="agency-search" type="search" placeholder="Search agency name, ID, email, or admin..." aria-label="Search agencies" class="h-10 w-full pl-10 pr-gutter-md rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              </div>
+
+              <select id="filter-status" aria-label="Filter by status" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+                <option value="all">Status: All</option>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+
+              <select id="filter-country" aria-label="Filter by country" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+                <option value="all">Country: All</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="Saudi Arabia">Saudi Arabia</option>
+                <option value="United Kingdom">United Kingdom</option>
+              </select>
+
+              <select id="sort-agencies" aria-label="Sort agencies" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+                <option value="date-desc">Sort: Registration (Newest)</option>
+                <option value="name">Sort: Agency Name (A–Z)</option>
+                <option value="leads-desc">Sort: Total Leads (High–Low)</option>
+              </select>
+
+              <select id="data-state-select" aria-label="Data state" onchange="setViewState(this.value)" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-deep-navy">
+                <option value="ready" selected>State: Connected</option>
+                <option value="loading">State: Loading</option>
+                <option value="empty">State: Empty</option>
+                <option value="error">State: Error</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- LOADING & ERROR STATES -->
+          <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <div class="w-12 h-12 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center animate-pulse">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Loading Registered Agencies...</h2>
+          </section>
+
+          <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Unable to Load Agencies</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform agency service failed to respond. Retry your request.</p>
+            <button type="button" onclick="retryLoad()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Retry</button>
+          </section>
+
+          <!-- 5. AGENCY LISTING TABLE -->
+          <section id="table-section" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+            <div class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-cloud-white border-b border-border">
+                  <tr>
+                    <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase">Agency</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Agency ID</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Admin Name</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Business Email</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Phone</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Users</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Leads</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Registered</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Status</th>
+                    <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="agencies-table-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div id="agencies-mobile-list" class="lg:hidden divide-y divide-border"></div>
+
+            <!-- Empty State -->
+            <div id="agencies-empty-state" hidden class="p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+              <div class="w-12 h-12 rounded-full bg-cloud-white border border-border text-slate-gray flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain_disabled</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">No Matching Agencies Found</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Adjust your search or filters, or register a new agency workspace.</p>
+              <button type="button" onclick="resetFilters()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Reset Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div id="agencies-pagination" class="px-gutter-md py-gutter-sm bg-cloud-white border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <span id="pagination-info" class="font-body text-body-sm text-slate-gray">Showing 1–6 of 7 agencies</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="prev-page-btn" type="button" onclick="changePage(-1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy disabled:opacity-50">Previous</button>
+                <span id="page-indicator" class="px-gutter-sm font-body text-label-md text-midnight">Page 1 of 2</span>
+                <button id="next-page-btn" type="button" onclick="changePage(1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy disabled:opacity-50">Next</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 6. ADD AGENCY DRAWER -->
+  <div id="add-drawer-backdrop" hidden onclick="closeAddAgencyDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="add-drawer" hidden aria-label="Add Agency Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-royal-blue" aria-hidden="true">add_business</span>
+        <h2 class="font-headline text-title-lg text-midnight">Add New Agency</h2>
+      </div>
+      <button type="button" onclick="closeAddAgencyDrawer()" aria-label="Close panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="add-agency-form" onsubmit="submitAddAgency(event)" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <span class="font-mono text-label-sm text-deep-navy uppercase">Agency Information</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Agency Name <span class="text-error">*</span></label><input id="add-name" type="text" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Email <span class="text-error">*</span></label><input id="add-email" type="email" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Phone <span class="text-error">*</span></label><input id="add-phone" type="tel" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Country <span class="text-error">*</span></label><select id="add-country" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>United Arab Emirates</option><option>Saudi Arabia</option><option>United Kingdom</option></select></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">City <span class="text-error">*</span></label><input id="add-city" type="text" required value="Dubai" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Website (Optional)</label><input id="add-web" type="url" placeholder="https://" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+      </div>
+
+      <span class="font-mono text-label-sm text-deep-navy uppercase pt-gutter-xs border-t border-border">Primary Administrator</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Full Name <span class="text-error">*</span></label><input id="add-admin-name" type="text" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Work Email <span class="text-error">*</span></label><input id="add-admin-email" type="email" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+      </div>
+
+      <span class="font-mono text-label-sm text-deep-navy uppercase pt-gutter-xs border-t border-border">Workspace Settings</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Default Timezone</label><select id="add-tz" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Asia/Dubai (GST)</option><option>Asia/Riyadh (AST)</option></select></div>
+        <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Workspace Status</label><select id="add-status" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option value="Pending">Pending</option><option value="Active">Active</option></select></div>
+      </div>
+
+      <div id="add-error-box" hidden class="p-gutter-sm rounded bg-error text-on-error font-body text-body-sm"></div>
+    </form>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm shrink-0">
+      <button type="button" onclick="closeAddAgencyDrawer()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Cancel</button>
+      <button type="submit" form="add-agency-form" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Create Agency</button>
+    </div>
+  </aside>
+
+  <!-- 7. AGENCY DETAILS DRAWER -->
+  <div id="details-drawer-backdrop" hidden onclick="closeDetailsDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="details-drawer" hidden aria-label="Agency Details Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-2xl bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">apartment</span>
+        <h2 class="font-headline text-title-lg text-midnight">Agency Workspace Details</h2>
+      </div>
+      <button type="button" onclick="closeDetailsDrawer()" aria-label="Close details panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div id="det-logo" class="w-12 h-12 rounded-lg bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-title-md shrink-0">OP</div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="det-name" class="font-headline text-title-lg text-midnight">OMRAYA Prime Properties</span>
+              <span id="det-status"></span>
+            </div>
+            <span id="det-meta" class="font-body text-body-sm text-slate-gray">AG-1001 • Dubai, United Arab Emirates • Registered 2024-06-01</span>
+            <span id="det-contact" class="font-body text-body-sm text-midnight">concierge@omraya.ae • +971 4 512 8900</span>
+          </div>
+        </div>
+        <button type="button" onclick="openEditFromDetails()" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy shrink-0">Edit Agency</button>
+      </section>
+
+      <section class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Total Users</span><span id="det-u-total" class="font-headline text-title-lg text-midnight tabular-nums">8</span></div>
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Active Users</span><span id="det-u-active" class="font-headline text-title-lg text-midnight tabular-nums">6</span></div>
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Total Leads</span><span id="det-l-total" class="font-headline text-title-lg text-midnight tabular-nums">642</span></div>
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Qualified Leads</span><span id="det-l-qual" class="font-headline text-title-lg text-midnight tabular-nums">284</span></div>
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Assigned Leads</span><span id="det-l-assign" class="font-headline text-title-lg text-midnight tabular-nums">590</span></div>
+        <div class="p-gutter-sm rounded-lg border border-border"><span class="font-body text-body-sm text-slate-gray block">Pending Follow-ups</span><span id="det-fu-pend" class="font-headline text-title-lg text-midnight tabular-nums">32</span></div>
+      </section>
+
+      <section class="p-gutter-md rounded-lg border border-border flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-sm text-deep-navy uppercase">Primary Administrator &amp; Tenant Isolation</span>
+        <span id="det-admin" class="font-body text-label-md text-midnight">Layla Al Mansoori (layla.mansoori@omraya.ae) — Active</span>
+        <span class="font-body text-body-sm text-slate-gray">Private customer conversations and operational records remain tenant-isolated.</span>
+      </section>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-md text-midnight">Status History &amp; Recent Activity</span>
+        <div id="det-history" class="flex flex-col gap-gutter-xs"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 9. EDIT AGENCY DRAWER -->
+  <div id="edit-drawer-backdrop" hidden onclick="closeEditDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="edit-drawer" hidden aria-label="Edit Agency Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between shrink-0">
+      <h2 class="font-headline text-title-lg text-midnight">Edit Agency Profile</h2>
+      <button type="button" onclick="closeEditDrawer()" aria-label="Close edit panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <form id="edit-agency-form" onsubmit="saveEditAgency(event)" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Agency Name</label><input id="edit-name" type="text" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+      <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Email</label><input id="edit-email" type="email" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+      <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Phone</label><input id="edit-phone" type="tel" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+      <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">City</label><input id="edit-city" type="text" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></div>
+    </form>
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm shrink-0">
+      <button type="button" onclick="closeEditDrawer()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Cancel</button>
+      <button type="submit" form="edit-agency-form" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Changes</button>
+    </div>
+  </aside>
+
+  <!-- 8. SUSPEND / ACTIVATE CONFIRMATION MODAL (Requires Reason for Suspension) -->
+  <div id="status-modal-backdrop" hidden class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="st-modal-title" class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h3 id="st-modal-title" class="font-headline text-title-md text-midnight">Suspend Agency Workspace</h3>
+      <p id="st-modal-desc" class="font-body text-body-sm text-slate-gray"></p>
+      <div id="st-reason-wrap" class="flex flex-col gap-gutter-xs">
+        <label for="st-reason" class="font-body text-label-md text-midnight">Reason for Suspension <span class="text-error">*</span></label>
+        <textarea id="st-reason" rows="3" placeholder="Enter compliance, billing, or security reason..." class="w-full p-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"></textarea>
+        <span id="st-reason-err" hidden class="font-body text-body-sm text-error">A suspension reason is required for the audit log.</span>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeStatusModal()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Cancel</button>
+        <button type="button" onclick="confirmStatusChange()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Confirm &amp; Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-lg bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+  </div>
+
+  <script>
+    let agencies = [
+      { id: 'AG-1001', name: 'OMRAYA Prime Properties', initials: 'OP', admin: 'Layla Al Mansoori', adminEmail: 'layla.mansoori@omraya.ae', email: 'concierge@omraya.ae', phone: '+971 4 512 8900', country: 'United Arab Emirates', city: 'Dubai', users: 8, activeUsers: 6, leads: 642, qualified: 284, assigned: 590, pendFu: 32, regDate: '2024-06-01', status: 'Active', history: ['2024-06-01 — Agency registered and activated by Platform Admin'] },
+      { id: 'AG-1002', name: 'Marina Skyline Realty', initials: 'MS', admin: 'Hassan Al Zarooni', adminEmail: 'hassan@marinaskyline.ae', email: 'hello@marinaskyline.ae', phone: '+971 4 398 1120', country: 'United Arab Emirates', city: 'Dubai', users: 12, activeUsers: 11, leads: 485, qualified: 210, assigned: 440, pendFu: 19, regDate: '2025-01-15', status: 'Active', history: ['2025-01-15 — Agency workspace activated'] },
+      { id: 'AG-1003', name: 'Palm Estates Group', initials: 'PE', admin: 'Sophia Lind', adminEmail: 'sophia@palmestates.ae', email: 'info@palmestates.ae', phone: '+971 4 441 7700', country: 'United Arab Emirates', city: 'Dubai', users: 6, activeUsers: 5, leads: 293, qualified: 140, assigned: 270, pendFu: 14, regDate: '2025-08-22', status: 'Active', history: ['2025-08-22 — Agency workspace activated'] },
+      { id: 'AG-1004', name: 'Riyadh Prestige Homes', initials: 'RP', admin: 'Faisal Al Saud', adminEmail: 'faisal@riyadhprestige.sa', email: 'contact@riyadhprestige.sa', phone: '+966 11 450 2290', country: 'Saudi Arabia', city: 'Riyadh', users: 9, activeUsers: 8, leads: 184, qualified: 75, assigned: 160, pendFu: 9, regDate: '2025-11-04', status: 'Active', history: ['2025-11-04 — Agency workspace activated'] },
+      { id: 'AG-1005', name: 'Creek Harbor Brokers', initials: 'CH', admin: 'Tariq Saeed', adminEmail: 'tariq@creekharbor.ae', email: 'admin@creekharbor.ae', phone: '+971 4 612 3300', country: 'United Arab Emirates', city: 'Dubai', users: 3, activeUsers: 0, leads: 0, qualified: 0, assigned: 0, pendFu: 0, regDate: '2026-12-12', status: 'Pending', history: ['2026-12-12 — Registration submitted; awaiting verification'] },
+      { id: 'AG-1006', name: 'Mayfair Global Realty', initials: 'MG', admin: 'Oliver Bennett', adminEmail: 'oliver@mayfairglobal.co.uk', email: 'desk@mayfairglobal.co.uk', phone: '+44 20 7946 0192', country: 'United Kingdom', city: 'London', users: 2, activeUsers: 0, leads: 0, qualified: 0, assigned: 0, pendFu: 0, regDate: '2026-12-11', status: 'Pending', history: ['2026-12-11 — Registration submitted; awaiting verification'] },
+      { id: 'AG-1007', name: 'Desert Oasis Homes', initials: 'DO', admin: 'Rami Farouk', adminEmail: 'rami@desertoasis.ae', email: 'support@desertoasis.ae', phone: '+971 4 220 9981', country: 'United Arab Emirates', city: 'Dubai', users: 4, activeUsers: 0, leads: 112, qualified: 34, assigned: 80, pendFu: 0, regDate: '2025-03-10', status: 'Suspended', history: ['2026-12-10 — Suspended by Saeed Al Nuaimi (Compliance review pending)'] }
+    ];
+
+    let currentViewState = 'ready';
+    let currentPage = 1;
+    const pageSize = 6;
+    let activeDetailsId = null;
+    let editingAgencyId = null;
+    let statusTarget = null;
+    let desktopCollapsed = false;
+    let toastTimer = null;
+
+    function openMobileSidebar() { document.getElementById('app-sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').hidden = false; }
+    function closeMobileSidebar() { document.getElementById('app-sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').hidden = true; }
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      if (desktopCollapsed) { sb.classList.remove('w-[260px]'); sb.classList.add('w-[76px]'); labels.forEach(el => el.classList.add('hidden')); }
+      else { sb.classList.add('w-[260px]'); sb.classList.remove('w-[76px]'); labels.forEach(el => el.classList.remove('hidden')); }
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      b.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { b.hidden = true; }, 3500);
+    }
+
+    function setAccessMode(mode) {
+      document.getElementById('access-preview').value = mode;
+      const denied = mode === 'AGENCY_USER';
+      document.getElementById('state-denied').hidden = !denied;
+      document.getElementById('agency-mgmt-workspace').hidden = denied;
+    }
+
+    function setViewState(state) {
+      currentViewState = state;
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('table-section').hidden = state === 'loading' || state === 'error';
+      renderAll();
+    }
+    function retryLoad() { document.getElementById('data-state-select').value = 'ready'; setViewState('ready'); }
+
+    function statusBadge(st) {
+      if (st === 'Active') return '<span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-body text-label-sm">Active</span>';
+      if (st === 'Pending') return '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">Pending</span>';
+      return '<span class="px-gutter-sm py-0.5 rounded-full bg-error text-on-error font-body text-label-sm">Suspended</span>';
+    }
+
+    function getFilteredAgencies() {
+      if (currentViewState === 'empty') return [];
+      const q = (document.getElementById('agency-search').value || document.getElementById('global-search').value || '').trim().toLowerCase();
+      const fSt = document.getElementById('filter-status').value;
+      const fCo = document.getElementById('filter-country').value;
+      const sort = document.getElementById('sort-agencies').value;
+
+      let list = agencies.filter(a => {
+        if (q && !`${a.name} ${a.id} ${a.email} ${a.admin}`.toLowerCase().includes(q)) return false;
+        if (fSt !== 'all' && a.status !== fSt) return false;
+        if (fCo !== 'all' && a.country !== fCo) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sort === 'name') return a.name.localeCompare(b.name);
+        if (sort === 'leads-desc') return b.leads - a.leads;
+        return b.regDate.localeCompare(a.regDate);
+      });
+      return list;
+    }
+
+    function renderSummary() {
+      document.getElementById('sum-total').textContent = agencies.length;
+      document.getElementById('sum-active').textContent = agencies.filter(a => a.status === 'Active').length;
+      document.getElementById('sum-pending').textContent = agencies.filter(a => a.status === 'Pending').length;
+      document.getElementById('sum-suspended').textContent = agencies.filter(a => a.status === 'Suspended').length;
+      document.getElementById('sum-users').textContent = agencies.reduce((s, a) => s + a.users, 0);
+    }
+
+    function renderTable() {
+      const filtered = getFilteredAgencies();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('agencies-table-body');
+      const mobile = document.getElementById('agencies-mobile-list');
+      const empty = document.getElementById('agencies-empty-state');
+      const pag = document.getElementById('agencies-pagination');
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = ''; mobile.innerHTML = '';
+        empty.hidden = false; pag.hidden = true;
+        return;
+      }
+      empty.hidden = true; pag.hidden = false;
+
+      tbody.innerHTML = pageItems.map(a => {
+        const manageBtn = a.status === 'Active'
+          ? `<button type="button" onclick="openStatusModal('${a.id}', 'Suspended')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-error">Suspend</button>`
+          : `<button type="button" onclick="openStatusModal('${a.id}', 'Active')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-royal-blue">${a.status === 'Suspended' ? 'Reactivate' : 'Activate'}</button>`;
+
+        return `
+          <tr class="hover:bg-cloud-white/60">
+            <td class="py-gutter-sm px-gutter-md"><div class="flex items-center gap-gutter-sm"><div class="w-8 h-8 rounded bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm shrink-0">${a.initials}</div><span class="font-body text-label-md text-midnight">${a.name}</span></div></td>
+            <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-deep-navy">${a.id}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${a.admin}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${a.email}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-slate-gray tabular-nums">${a.phone}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.users}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.leads}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-slate-gray tabular-nums">${a.regDate}</td>
+            <td class="py-gutter-sm px-gutter-sm">${statusBadge(a.status)}</td>
+            <td class="py-gutter-sm px-gutter-md text-right"><div class="inline-flex items-center gap-gutter-xs"><button type="button" onclick="openDetailsDrawer('${a.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">View</button><button type="button" onclick="openEditDrawer('${a.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">Edit</button>${manageBtn}</div></td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = pageItems.map(a => `
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div><span class="font-body text-label-md text-midnight block">${a.name}</span><span class="font-mono text-label-sm text-slate-gray">${a.id} • ${a.city}</span></div>
+            ${statusBadge(a.status)}
+          </div>
+          <p class="font-body text-body-sm text-slate-gray">Admin: ${a.admin} • ${a.users} users • ${a.leads} leads</p>
+          <div class="flex items-center justify-end gap-gutter-xs">
+            <button type="button" onclick="openDetailsDrawer('${a.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">View</button>
+            <button type="button" onclick="openEditDrawer('${a.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">Edit</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('pagination-info').textContent = `Showing ${start + 1}–${start + pageItems.length} of ${filtered.length} agencies`;
+      document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+      document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+    }
+
+    function renderAll() { renderSummary(); renderTable(); }
+    function changePage(d) { currentPage += d; renderTable(); }
+    function resetFilters() {
+      document.getElementById('agency-search').value = '';
+      document.getElementById('global-search').value = '';
+      document.getElementById('filter-status').value = 'all';
+      document.getElementById('filter-country').value = 'all';
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+    }
+
+    ['agency-search', 'filter-status', 'filter-country', 'sort-agencies'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { currentPage = 1; renderTable(); });
+      document.getElementById(id).addEventListener('change', () => { currentPage = 1; renderTable(); });
+    });
+
+    function openAddAgencyDrawer() {
+      document.getElementById('add-agency-form').reset();
+      document.getElementById('add-error-box').hidden = true;
+      document.getElementById('add-drawer-backdrop').hidden = false;
+      document.getElementById('add-drawer').hidden = false;
+    }
+    function closeAddAgencyDrawer() { document.getElementById('add-drawer-backdrop').hidden = true; document.getElementById('add-drawer').hidden = true; }
+
+    function submitAddAgency(e) {
+      e.preventDefault();
+      const name = document.getElementById('add-name').value.trim();
+      const email = document.getElementById('add-email').value.trim().toLowerCase();
+      const phone = document.getElementById('add-phone').value.trim();
+      const country = document.getElementById('add-country').value;
+      const city = document.getElementById('add-city').value.trim();
+      const admin = document.getElementById('add-admin-name').value.trim();
+      const adminEmail = document.getElementById('add-admin-email').value.trim();
+      const status = document.getElementById('add-status').value;
+      const err = document.getElementById('add-error-box');
+
+      if (agencies.some(a => a.email.toLowerCase() === email || a.name.toLowerCase() === name.toLowerCase())) {
+        err.textContent = 'An agency with this name or business email already exists.';
+        err.hidden = false;
+        return;
+      }
+      const id = `AG-${1008 + agencies.length}`;
+      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      agencies.unshift({
+        id, name, initials, admin, adminEmail, email, phone, country, city,
+        users: 1, activeUsers: status === 'Active' ? 1 : 0, leads: 0, qualified: 0, assigned: 0, pendFu: 0,
+        regDate: '2026-12-13', status,
+        history: [`2026-12-13 — Created by Saeed Al Nuaimi (${status}) & invited ${admin}`]
+      });
+      closeAddAgencyDrawer();
+      renderAll();
+      showToast(`Created agency ${name} (${id}) and queued admin invitation.`);
+    }
+
+    function openDetailsDrawer(id) {
+      const a = agencies.find(x => x.id === id);
+      if (!a) return;
+      activeDetailsId = id;
+      document.getElementById('det-logo').textContent = a.initials;
+      document.getElementById('det-name').textContent = a.name;
+      document.getElementById('det-status').innerHTML = statusBadge(a.status);
+      document.getElementById('det-meta').textContent = `${a.id} • ${a.city}, ${a.country} • Registered ${a.regDate}`;
+      document.getElementById('det-contact').textContent = `${a.email} • ${a.phone}`;
+      document.getElementById('det-u-total').textContent = a.users;
+      document.getElementById('det-u-active').textContent = a.activeUsers;
+      document.getElementById('det-l-total').textContent = a.leads;
+      document.getElementById('det-l-qual').textContent = a.qualified;
+      document.getElementById('det-l-assign').textContent = a.assigned;
+      document.getElementById('det-fu-pend').textContent = a.pendFu;
+      document.getElementById('det-admin').textContent = `${a.admin} (${a.adminEmail})`;
+      document.getElementById('det-history').innerHTML = a.history.map(h => `<div class="p-gutter-xs px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">${h}</div>`).join('');
+      document.getElementById('details-drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+    function closeDetailsDrawer() { document.getElementById('details-drawer-backdrop').hidden = true; document.getElementById('details-drawer').hidden = true; }
+    function openEditFromDetails() { const id = activeDetailsId; closeDetailsDrawer(); openEditDrawer(id); }
+
+    function openEditDrawer(id) {
+      const a = agencies.find(x => x.id === id);
+      if (!a) return;
+      editingAgencyId = id;
+      document.getElementById('edit-name').value = a.name;
+      document.getElementById('edit-email').value = a.email;
+      document.getElementById('edit-phone').value = a.phone;
+      document.getElementById('edit-city').value = a.city;
+      document.getElementById('edit-drawer-backdrop').hidden = false;
+      document.getElementById('edit-drawer').hidden = false;
+    }
+    function closeEditDrawer() { document.getElementById('edit-drawer-backdrop').hidden = true; document.getElementById('edit-drawer').hidden = true; }
+    function saveEditAgency(e) {
+      e.preventDefault();
+      const a = agencies.find(x => x.id === editingAgencyId);
+      if (!a) return;
+      a.name = document.getElementById('edit-name').value.trim();
+      a.email = document.getElementById('edit-email').value.trim();
+      a.phone = document.getElementById('edit-phone').value.trim();
+      a.city = document.getElementById('edit-city').value.trim();
+      a.history.unshift('2026-12-13 — Profile updated by Saeed Al Nuaimi');
+      closeEditDrawer();
+      renderAll();
+      showToast(`Updated ${a.name}.`);
+    }
+
+    function openStatusModal(id, nextStatus) {
+      const a = agencies.find(x => x.id === id);
+      if (!a) return;
+      statusTarget = { id, nextStatus };
+      const isSusp = nextStatus === 'Suspended';
+      document.getElementById('st-modal-title').textContent = isSusp ? `Suspend ${a.name}` : `${a.status === 'Suspended' ? 'Reactivate' : 'Activate'} ${a.name}`;
+      document.getElementById('st-modal-desc').textContent = isSusp
+        ? 'Suspending restricts all workspace access immediately. Agency data is preserved and never deleted.'
+        : 'Restoring Active status enables workspace login for all active users in this agency.';
+      document.getElementById('st-reason-wrap').hidden = !isSusp;
+      document.getElementById('st-reason').value = '';
+      document.getElementById('st-reason-err').hidden = true;
+      document.getElementById('status-modal-backdrop').hidden = false;
+    }
+    function closeStatusModal() { document.getElementById('status-modal-backdrop').hidden = true; statusTarget = null; }
+    function confirmStatusChange() {
+      if (!statusTarget) return;
+      const a = agencies.find(x => x.id === statusTarget.id);
+      if (!a) return;
+      const reason = document.getElementById('st-reason').value.trim();
+      if (statusTarget.nextStatus === 'Suspended' && !reason) {
+        document.getElementById('st-reason-err').hidden = false;
+        return;
+      }
+      a.status = statusTarget.nextStatus;
+      a.history.unshift(`2026-12-13 — Status changed to ${statusTarget.nextStatus} by Saeed Al Nuaimi${reason ? ` (${reason})` : ''}`);
+      closeStatusModal();
+      renderAll();
+      showToast(`${a.name} status updated to ${a.status} and logged.`);
+    }
+
+    function exportAgenciesCsv() {
+      showToast(`Prepared ${getFilteredAgencies().length} agency record(s) for export.`);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
