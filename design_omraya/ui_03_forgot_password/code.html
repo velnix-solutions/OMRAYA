@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-03 — Forgot Password — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ambient-accent {
+      background-image:
+        radial-gradient(520px circle at 20% 15%, rgba(37, 99, 235, 0.06), transparent 60%),
+        radial-gradient(480px circle at 85% 85%, rgba(6, 182, 212, 0.07), transparent 60%);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="ambient-accent min-h-[1024px] flex flex-col items-center justify-center p-gutter-md sm:p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="w-full max-w-[440px] flex flex-col items-center gap-gutter-lg">
+
+      <!-- OMRAYA Brand Logo at Top -->
+      <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue rounded">
+        <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#102A43"></rect>
+          <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-navy tracking-tight">OMRAYA</span>
+      </a>
+
+      <!-- Centered Recovery Card -->
+      <section class="w-full bg-pure-white border border-border rounded-lg shadow-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Global Error / Expired Token Alert -->
+        <div id="recovery-alert" hidden role="alert" class="p-gutter-md rounded-md border border-error bg-pure-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="recovery-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+        </div>
+
+        <!-- REQUEST VIEW -->
+        <div id="request-view" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-blue-tint text-royal-blue">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock_reset</span>
+            </div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Forgot Your Password?</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray text-pretty">
+              Enter your registered work email address. We&#39;ll send you instructions to reset your password.
+            </p>
+          </div>
+
+          <form id="forgot-form" novalidate class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="email" data-design-text-token="label-md" class="font-body text-label-md text-midnight">
+                Work Email Address
+              </label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="Enter your registered email" aria-describedby="email-error" class="h-12 w-full px-gutter-md rounded-md bg-pure-white border border-border font-body text-body-md text-midnight placeholder:text-slate-gray focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none transition-colors duration-state-change">
+              <span id="email-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+            </div>
+
+            <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full h-12 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change shadow-sm">
+              <svg id="submit-spinner" hidden class="spinner w-4 h-4 text-on-royal-blue" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-opacity="0.25"></circle>
+                <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <span id="submit-label" data-design-text-token="label-lg">Send Reset Link</span>
+            </button>
+          </form>
+
+          <div class="pt-gutter-sm border-t border-border text-center">
+            <a href="../omraya-login/OmrayaLogin.html" class="inline-flex items-center justify-center gap-gutter-xs font-body text-label-md text-deep-navy hover:text-royal-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to Sign In</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SUCCESS STATE VIEW -->
+        <div id="success-view" hidden role="status" aria-live="polite" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded bg-cyan-tint text-on-cyan-tint">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mark_email_read</span>
+            </div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Check Your Email</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray text-pretty">
+              If an account exists for this email address, password reset instructions will be sent.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../omraya-login/OmrayaLogin.html" class="w-full h-12 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-lg inline-flex items-center justify-center hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Back to Sign In</span>
+            </a>
+
+            <button id="resend-btn" type="button" disabled class="w-full h-12 px-gutter-lg rounded-md bg-pure-white text-deep-navy border border-border font-body text-label-md inline-flex items-center justify-center hover:bg-cloud-white disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change">
+              <span id="resend-label" data-design-text-token="label-md">Resend Email (60s)</span>
+            </button>
+          </div>
+
+          <p id="resend-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray text-center">
+            You can request another reset link once the cooldown ends.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Subtle Security Footer -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy text-center">
+        Protected by single-use expiring reset tokens · OMRAYA Security
+      </p>
+
+    </main>
+  </div>
+
+  <script>
+    const forgotForm = document.getElementById('forgot-form');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('email-error');
+    const recoveryAlert = document.getElementById('recovery-alert');
+    const recoveryAlertText = document.getElementById('recovery-alert-text');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const submitLabel = document.getElementById('submit-label');
+    const requestView = document.getElementById('request-view');
+    const successView = document.getElementById('success-view');
+    const resendBtn = document.getElementById('resend-btn');
+    const resendLabel = document.getElementById('resend-label');
+    const resendFeedback = document.getElementById('resend-feedback');
+
+    let submittedEmail = '';
+    let cooldownTimer = null;
+
+    // Handle expired or invalid reset token query params when redirected back from a reset link
+    const params = new URLSearchParams(window.location.search);
+    const tokenError = params.get('error');
+    if (tokenError === 'expired' || tokenError === 'invalid_token') {
+      recoveryAlertText.textContent = 'This password reset link has expired or has already been used. Please request a new reset link below.';
+      recoveryAlert.removeAttribute('hidden');
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+    }
+
+    function setEmailError(msg) {
+      if (msg) {
+        emailError.textContent = msg;
+        emailError.removeAttribute('hidden');
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.classList.add('border-error');
+      } else {
+        emailError.textContent = '';
+        emailError.setAttribute('hidden', '');
+        emailInput.removeAttribute('aria-invalid');
+        emailInput.classList.remove('border-error');
+      }
+    }
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      if (loading) {
+        submitSpinner.removeAttribute('hidden');
+        submitLabel.textContent = 'Sending Reset Link...';
+      } else {
+        submitSpinner.setAttribute('hidden', '');
+        submitLabel.textContent = 'Send Reset Link';
+      }
+    }
+
+    function startResendCooldown(seconds = 60) {
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      let remaining = seconds;
+      resendBtn.disabled = true;
+      resendLabel.textContent = `Resend Email (${remaining}s)`;
+      resendFeedback.textContent = 'You can request another reset link once the cooldown ends.';
+
+      cooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+          resendBtn.disabled = false;
+          resendLabel.textContent = 'Resend Email';
+          resendFeedback.textContent = 'Didn’t receive the email? You can request another reset link now.';
+        } else {
+          resendLabel.textContent = `Resend Email (${remaining}s)`;
+        }
+      }, 1000);
+    }
+
+    async function sendRecoveryRequest(email) {
+      const response = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+
+      if (response.status === 429) {
+        throw { code: 'RATE_LIMIT', message: 'Too many reset requests. Please wait a few minutes before trying again.' };
+      }
+      if (!response.ok) {
+        throw { code: 'SERVER_ERROR', message: 'Unable to process your reset request right now. Please try again.' };
+      }
+    }
+
+    emailInput.addEventListener('input', () => {
+      if (!emailError.hasAttribute('hidden') && isValidEmail(emailInput.value)) {
+        setEmailError('');
+      }
+      recoveryAlert.setAttribute('hidden', '');
+    });
+
+    forgotForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      recoveryAlert.setAttribute('hidden', '');
+
+      const email = emailInput.value.trim();
+      if (!email) {
+        setEmailError('Work email address is required.');
+        return;
+      }
+      if (!isValidEmail(email)) {
+        setEmailError('Please enter a valid work email address.');
+        return;
+      }
+      setEmailError('');
+
+      setLoading(true);
+      try {
+        await sendRecoveryRequest(email);
+        submittedEmail = email;
+        requestView.setAttribute('hidden', '');
+        successView.removeAttribute('hidden');
+        startResendCooldown(60);
+      } catch (err) {
+        recoveryAlertText.textContent = err && err.message
+          ? err.message
+          : 'Unable to reach the password recovery service. Connect /api/auth/forgot-password to send reset emails.';
+        recoveryAlert.removeAttribute('hidden');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    resendBtn.addEventListener('click', async () => {
+      if (!submittedEmail || resendBtn.disabled) return;
+      recoveryAlert.setAttribute('hidden', '');
+      resendBtn.disabled = true;
+      resendLabel.textContent = 'Resending...';
+      try {
+        await sendRecoveryRequest(submittedEmail);
+        startResendCooldown(60);
+      } catch (err) {
+        recoveryAlertText.textContent = err && err.message
+          ? err.message
+          : 'Unable to reach the password recovery service. Please try again later.';
+        recoveryAlert.removeAttribute('hidden');
+        resendBtn.disabled = false;
+        resendLabel.textContent = 'Resend Email';
+      }
+    });
+  </script>
+
+
+</body></html>
