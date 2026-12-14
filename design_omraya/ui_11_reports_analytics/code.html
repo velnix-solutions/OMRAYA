@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-11 — Reports &amp; Analytics — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <a href="../omraya-chatbot/OmrayaChatbot.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </a>
+            <a href="../omraya-assignments/OmrayaLeadAssignment.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </a>
+            <a href="../omraya-followups/OmrayaFollowupManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </a>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <a href="../omraya-agents/OmrayaAgentManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </a>
+            <a href="OmrayaReportsAnalytics.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </a>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="showToast(&#39;Workspace Settings module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-user-avatar" class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span id="sidebar-user-name" data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Workspace</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Reports &amp; Analytics</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN">Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN" selected>Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;Analytics reflect filtered demo records for your agency scope.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;Click any status bar or funnel stage to inspect the underlying lead records.&#39;)" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          </button>
+
+          <div id="topbar-user-avatar" class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 3. PAGE HEADER -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Reports &amp; Analytics</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Understand lead performance, qualification trends, and team activity.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm relative">
+            <select id="date-range-select" aria-label="Date range" onchange="onDateRangeChange()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="today">Today</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d" selected>Last 30 Days</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="custom">Custom Range</option>
+            </select>
+
+            <label class="h-11 px-gutter-md rounded bg-pure-white border border-border inline-flex items-center gap-gutter-xs font-body text-label-md text-deep-navy cursor-pointer">
+              <input id="compare-period-toggle" type="checkbox" checked onchange="renderAll()" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+              <span>Compare Period</span>
+            </label>
+
+            <button id="export-menu-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="toggleExportMenu()" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Report</span>
+            </button>
+
+            <!-- Export Menu Popover -->
+            <div id="export-menu" hidden class="absolute right-0 top-12 w-72 bg-pure-white border border-border rounded-lg shadow-xl z-40 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-border pb-gutter-xs">
+                <span class="font-body text-label-md text-midnight">Export Report</span>
+                <select id="export-format" aria-label="Export format" class="h-7 px-gutter-xs rounded border border-border bg-cloud-white font-mono text-label-sm text-deep-navy">
+                  <option value="CSV">CSV</option>
+                  <option value="PDF">PDF</option>
+                </select>
+              </div>
+              <button type="button" onclick="runExport(&#39;Current Dashboard&#39;)" class="text-left px-gutter-sm py-gutter-xs rounded hover:bg-cloud-white font-body text-body-sm text-midnight">Export Current Dashboard</button>
+              <button type="button" onclick="runExport(&#39;Lead Report&#39;)" class="text-left px-gutter-sm py-gutter-xs rounded hover:bg-cloud-white font-body text-body-sm text-midnight">Export Lead Report</button>
+              <button type="button" onclick="runExport(&#39;Agent Performance&#39;)" class="text-left px-gutter-sm py-gutter-xs rounded hover:bg-cloud-white font-body text-body-sm text-midnight">Export Agent Performance</button>
+              <button type="button" onclick="runExport(&#39;Follow-up Report&#39;)" class="text-left px-gutter-sm py-gutter-xs rounded hover:bg-cloud-white font-body text-body-sm text-midnight">Export Follow-up Report</button>
+              <span class="font-body text-body-sm text-slate-gray pt-gutter-xs border-t border-border">Respects active date range &amp; role scope.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Custom Range Inputs -->
+        <div id="custom-range-bar" hidden class="p-gutter-md rounded-lg bg-pure-white border border-border flex flex-wrap items-center gap-gutter-md">
+          <span class="font-body text-label-md text-midnight">Custom Period:</span>
+          <input id="custom-start" type="date" value="2026-11-13" onchange="renderAll()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+          <span class="font-body text-body-sm text-slate-gray">to</span>
+          <input id="custom-end" type="date" value="2026-12-13" onchange="renderAll()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+        </div>
+
+        <!-- RBAC Scope Notice -->
+        <div id="rbac-banner" hidden class="p-gutter-md rounded-lg bg-blue-tint border border-border flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-blue-tint shrink-0" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Personal Analytics Scope (Real Estate Agent — Nadia Mansour): Showing only your assigned leads, follow-ups, and authorized exports.</span>
+          </div>
+          <button type="button" onclick="setRole(&#39;AGENCY_ADMIN&#39;)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy shrink-0 hover:bg-cloud-white">
+            Switch to Admin
+          </button>
+        </div>
+
+        <!-- 11. GLOBAL FILTERS BAR -->
+        <section class="bg-pure-white border border-border rounded-lg p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-gutter-sm">
+            <select id="gf-agent" aria-label="Filter by agent" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Agent: All</option>
+              <option value="Nadia Mansour">Nadia Mansour</option>
+              <option value="Tariq Al Hashimi">Tariq Al Hashimi</option>
+              <option value="Sanaa Al Khoury">Sanaa Al Khoury</option>
+              <option value="Elena Petrova">Elena Petrova</option>
+            </select>
+
+            <select id="gf-team" aria-label="Filter by team" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Team: All</option>
+              <option value="Prime Waterfront">Prime Waterfront</option>
+              <option value="Downtown &amp; Business Bay">Downtown &amp; Business Bay</option>
+              <option value="Villa Communities">Villa Communities</option>
+            </select>
+
+            <select id="gf-status" aria-label="Filter by status" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Status: All</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Assigned">Assigned</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Converted">Converted</option>
+              <option value="Lost">Lost</option>
+            </select>
+
+            <select id="gf-priority" aria-label="Filter by priority" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Priority: All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="gf-property" aria-label="Filter by property type" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Property: All</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Townhouse">Townhouse</option>
+              <option value="Off-Plan">Off-Plan</option>
+            </select>
+
+            <select id="gf-source" aria-label="Filter by source" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Source: All</option>
+              <option value="AI Chatbot">AI Chatbot</option>
+              <option value="Website Form">Website Form</option>
+              <option value="WhatsApp">WhatsApp</option>
+            </select>
+
+            <select id="gf-location" aria-label="Filter by location" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="all">Location: All</option>
+              <option value="Palm Jumeirah">Palm Jumeirah</option>
+              <option value="Downtown Dubai">Downtown Dubai</option>
+              <option value="Dubai Marina">Dubai Marina</option>
+              <option value="Dubai Hills Estate">Dubai Hills Estate</option>
+              <option value="Business Bay">Business Bay</option>
+            </select>
+
+            <select id="data-state-select" aria-label="Data state" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-deep-navy">
+              <option value="ready" selected>State: Connected</option>
+              <option value="loading">State: Loading</option>
+              <option value="empty">State: Empty</option>
+              <option value="error">State: Error</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- LOADING / ERROR / EMPTY STATES -->
+        <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center animate-pulse">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Aggregating Analytics...</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Querying lead acquisition, qualification logs, and follow-up metrics for the selected period.</p>
+        </section>
+
+        <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Analytics Query Failed</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Unable to retrieve aggregated report data. Retry or narrow your date range.</p>
+          <button type="button" onclick="retryLoad()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Retry</button>
+        </section>
+
+        <section id="state-empty" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-cloud-white border border-border text-slate-gray flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Insufficient Data for Selected Filters</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">No lead or follow-up records match the current filter combination.</p>
+          <button type="button" onclick="resetGlobalFilters()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Reset Filters</button>
+        </section>
+
+        <!-- MAIN ANALYTICS CONTENT -->
+        <div id="analytics-content" class="flex flex-col gap-gutter-lg">
+
+          <!-- 4. SIX KPI SUMMARY CARDS -->
+          <section aria-label="KPI Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Total Leads</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-total" class="font-headline text-headline-md text-midnight tabular-nums">12</span>
+                <span id="kpi-total-delta" class="px-gutter-xs py-0.5 rounded bg-success-tint text-on-success-tint font-mono text-label-sm">+20%</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">Received in period</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Qualified Leads</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-qualified" class="font-headline text-headline-md text-midnight tabular-nums">7</span>
+                <span id="kpi-qual-delta" class="px-gutter-xs py-0.5 rounded bg-success-tint text-on-success-tint font-mono text-label-sm">+16%</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">Human-approved</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Conversion Rate</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-conv" class="font-headline text-headline-md text-midnight tabular-nums">16.7%</span>
+                <span id="kpi-conv-delta" class="px-gutter-xs py-0.5 rounded bg-blue-tint text-on-blue-tint font-mono text-label-sm">2 / 12</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">Converted / Total</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Unassigned Leads</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-unassigned" class="font-headline text-headline-md text-midnight tabular-nums">2</span>
+                <span id="kpi-unassigned-delta" class="px-gutter-xs py-0.5 rounded bg-warning-tint text-on-warning-tint font-mono text-label-sm">Pending</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">No agent assigned</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Completed Follow-ups</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-fu-done" class="font-headline text-headline-md text-midnight tabular-nums">18</span>
+                <span id="kpi-fu-delta" class="px-gutter-xs py-0.5 rounded bg-success-tint text-on-success-tint font-mono text-label-sm">+12%</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">Logged activities</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Avg Response Time</span>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="kpi-resp" class="font-headline text-headline-md text-midnight tabular-nums">14m</span>
+                <span id="kpi-resp-delta" class="px-gutter-xs py-0.5 rounded bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">-3m</span>
+              </div>
+              <span class="font-body text-body-sm text-slate-gray">Creation to 1st reply</span>
+            </div>
+          </section>
+
+          <!-- 5. LEAD PERFORMANCE ANALYTICS (2-Column Grid) -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Lead Acquisition Trend -->
+            <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Lead Acquisition Trend</h2>
+                  <span class="font-body text-body-sm text-slate-gray">Click a bar to inspect matching inquiries</span>
+                </div>
+                <div class="inline-flex rounded border border-border overflow-hidden">
+                  <button id="trend-daily" type="button" onclick="setTrendGranularity(&#39;daily&#39;)" class="h-8 px-gutter-sm bg-deep-navy text-on-deep-navy font-body text-label-sm">Daily</button>
+                  <button id="trend-weekly" type="button" onclick="setTrendGranularity(&#39;weekly&#39;)" class="h-8 px-gutter-sm bg-pure-white text-deep-navy font-body text-label-sm border-l border-border">Weekly</button>
+                  <button id="trend-monthly" type="button" onclick="setTrendGranularity(&#39;monthly&#39;)" class="h-8 px-gutter-sm bg-pure-white text-deep-navy font-body text-label-sm border-l border-border">Monthly</button>
+                </div>
+              </div>
+              <div id="acquisition-chart" class="h-48 flex items-end gap-gutter-sm pt-gutter-md border-b border-border pb-gutter-xs"></div>
+            </div>
+
+            <!-- 9. Lead Conversion Funnel -->
+            <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Lead Conversion Funnel</h2>
+                <span class="font-body text-body-sm text-slate-gray">Reporting view of stage counts; leads may transition across statuses per workflow.</span>
+              </div>
+              <div id="funnel-chart" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </section>
+
+          <!-- Status, Priority, and Source Distributions -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Lead Status Distribution</h2>
+              <div id="status-dist-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+
+            <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Lead Priority Distribution</h2>
+              <div id="priority-dist-list" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Lead Source Performance</h2>
+                <span class="font-body text-body-sm text-slate-gray">Integrated &amp; recorded sources only</span>
+              </div>
+              <div id="source-dist-list" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+          </section>
+
+          <!-- 6. AI QUALIFICATION ANALYTICS -->
+          <section class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">smart_toy</span>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">AI Qualification Analytics</h2>
+                  <span class="font-body text-body-sm text-slate-gray">Distinguishes AI-generated qualification suggestions from final human-approved statuses.</span>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">SUGGESTIONS VS HUMAN APPROVAL</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">Processed by AI</span>
+                <span id="ai-processed" class="font-headline text-title-lg text-midnight tabular-nums">10</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">AI-Suggested Qualified</span>
+                <span id="ai-qual" class="font-headline text-title-lg text-midnight tabular-nums">6</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">AI-Suggested Unqualified</span>
+                <span id="ai-unqual" class="font-headline text-title-lg text-midnight tabular-nums">1</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">Human Review Required</span>
+                <span id="ai-review" class="font-headline text-title-lg text-midnight tabular-nums">2</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">Missing Customer Info</span>
+                <span id="ai-missing" class="font-headline text-title-lg text-midnight tabular-nums">1</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. AGENT PERFORMANCE TABLE -->
+          <section class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+            <div class="p-gutter-md lg:p-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Agent Performance</h2>
+                <span class="font-body text-body-sm text-slate-gray">Consistent metric definitions across assigned leads and follow-up outcomes</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <input id="agent-perf-search" type="search" placeholder="Search agents..." oninput="renderAgentPerformance()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <select id="agent-perf-sort" onchange="renderAgentPerformance()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy">
+                  <option value="assigned">Sort: Assigned Leads</option>
+                  <option value="converted">Sort: Converted Leads</option>
+                  <option value="completedFu">Sort: Completed Follow-ups</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-cloud-white border-b border-border">
+                  <tr>
+                    <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase">Agent Name</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Assigned Leads</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Contacted</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Qualified</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Converted</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase">Completed Follow-ups</th>
+                    <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase">Overdue Follow-ups</th>
+                  </tr>
+                </thead>
+                <tbody id="agent-perf-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 8. FOLLOW-UP ANALYTICS -->
+          <section class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Follow-up Analytics</h2>
+                <span class="font-body text-body-sm text-slate-gray">Scheduled, completed, overdue, and cancelled activities</span>
+              </div>
+              <select id="fu-type-filter" onchange="renderFollowupAnalytics()" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy">
+                <option value="all">Activity Type: All</option>
+                <option value="Phone Call">Phone Call</option>
+                <option value="Email">Email</option>
+                <option value="Meeting">Meeting</option>
+                <option value="Message">Message</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">Scheduled</span>
+                <span id="fu-sched" class="font-headline text-title-lg text-midnight tabular-nums">9</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-success-tint border border-border flex flex-col">
+                <span class="font-body text-body-sm text-on-success-tint">Completed</span>
+                <span id="fu-comp" class="font-headline text-title-lg text-on-success-tint tabular-nums">18</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-warning-tint border border-border flex flex-col">
+                <span class="font-body text-body-sm text-on-warning-tint">Overdue</span>
+                <span id="fu-over" class="font-headline text-title-lg text-on-warning-tint tabular-nums">3</span>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col">
+                <span class="font-body text-body-sm text-slate-gray">Cancelled</span>
+                <span id="fu-canc" class="font-headline text-title-lg text-midnight tabular-nums">1</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- DRILLDOWN RECORD EXPLORER DRAWER -->
+  <div id="drill-backdrop" hidden onclick="closeDrilldown()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="drill-drawer" hidden aria-label="Matching Lead Records" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between shrink-0">
+      <h2 id="drill-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Matching Lead Records</h2>
+      <button type="button" onclick="closeDrilldown()" aria-label="Close explorer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="drill-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-sm"></div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-lg bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+  </div>
+
+  <script>
+    const leadsData = [
+      { id: 'OMR-1042', name: 'Khalid Al Harbi', agent: 'Nadia Mansour', team: 'Prime Waterfront', status: 'Qualified', priority: 'High', property: 'Penthouse', source: 'AI Chatbot', location: 'Palm Jumeirah', aiSuggested: 'Qualified', date: '2026-12-13' },
+      { id: 'OMR-1044', name: 'Sophia Lindqvist', agent: 'Tariq Al Hashimi', team: 'Downtown & Business Bay', status: 'Qualified', priority: 'High', property: 'Apartment', source: 'AI Chatbot', location: 'Downtown Dubai', aiSuggested: 'Qualified', date: '2026-12-13' },
+      { id: 'OMR-1045', name: 'Faisal Al Qasimi', agent: 'Sanaa Al Khoury', team: 'Villa Communities', status: 'Contacted', priority: 'High', property: 'Villa', source: 'Website Form', location: 'Dubai Hills Estate', aiSuggested: 'Qualified', date: '2026-12-13' },
+      { id: 'OMR-1048', name: 'Amina Benali', agent: 'Unassigned', team: 'Prime Waterfront', status: 'New', priority: 'Medium', property: 'Apartment', source: 'WhatsApp', location: 'Dubai Marina', aiSuggested: 'Review', date: '2026-12-12' },
+      { id: 'OMR-1049', name: 'Marcus Sterling', agent: 'Tariq Al Hashimi', team: 'Downtown & Business Bay', status: 'Follow-up', priority: 'Medium', property: 'Off-Plan', source: 'Website Form', location: 'Business Bay', aiSuggested: 'Qualified', date: '2026-12-12' },
+      { id: 'OMR-1051', name: 'Zainab Al Suwaidi', agent: 'Sanaa Al Khoury', team: 'Villa Communities', status: 'Negotiation', priority: 'Medium', property: 'Townhouse', source: 'AI Chatbot', location: 'Dubai Hills Estate', aiSuggested: 'Qualified', date: '2026-12-12' },
+      { id: 'OMR-1053', name: 'Daniel Chen', agent: 'Unassigned', team: 'Downtown & Business Bay', status: 'New', priority: 'Low', property: 'Apartment', source: 'Website Form', location: 'Business Bay', aiSuggested: 'Missing Info', date: '2026-12-11' },
+      { id: 'OMR-1054', name: 'Noora Al Maktoum', agent: 'Elena Petrova', team: 'Downtown & Business Bay', status: 'Converted', priority: 'High', property: 'Penthouse', source: 'AI Chatbot', location: 'Downtown Dubai', aiSuggested: 'Qualified', date: '2026-12-11' },
+      { id: 'OMR-1056', name: 'Vikram Mehta', agent: 'Nadia Mansour', team: 'Prime Waterfront', status: 'Assigned', priority: 'Medium', property: 'Off-Plan', source: 'WhatsApp', location: 'Dubai Marina', aiSuggested: 'Review', date: '2026-12-10' },
+      { id: 'OMR-1059', name: 'Claire Beaumont', agent: 'Nadia Mansour', team: 'Prime Waterfront', status: 'Converted', priority: 'High', property: 'Villa', source: 'AI Chatbot', location: 'Palm Jumeirah', aiSuggested: 'Qualified', date: '2026-12-10' },
+      { id: 'OMR-1060', name: 'Omar Al Mansoor', agent: 'Elena Petrova', team: 'Downtown & Business Bay', status: 'Unqualified', priority: 'Low', property: 'Apartment', source: 'Website Form', location: 'Business Bay', aiSuggested: 'Unqualified', date: '2026-12-09' },
+      { id: 'OMR-1061', name: 'Lina Haddad', agent: 'Sanaa Al Khoury', team: 'Villa Communities', status: 'Lost', priority: 'Low', property: 'Townhouse', source: 'WhatsApp', location: 'Dubai Hills Estate', aiSuggested: 'Review', date: '2026-12-08' }
+    ];
+
+    const agentStats = [
+      { name: 'Nadia Mansour', team: 'Prime Waterfront', assigned: 3, contacted: 3, qualified: 2, converted: 1, completedFu: 6, overdueFu: 1 },
+      { name: 'Tariq Al Hashimi', team: 'Downtown & Business Bay', assigned: 2, contacted: 2, qualified: 2, converted: 0, completedFu: 5, overdueFu: 1 },
+      { name: 'Sanaa Al Khoury', team: 'Villa Communities', assigned: 3, contacted: 2, qualified: 1, converted: 0, completedFu: 4, overdueFu: 0 },
+      { name: 'Elena Petrova', team: 'Downtown & Business Bay', assigned: 2, contacted: 2, qualified: 1, converted: 1, completedFu: 3, overdueFu: 1 }
+    ];
+
+    let currentRole = 'AGENCY_ADMIN';
+    let currentViewState = 'ready';
+    let trendGranularity = 'daily';
+    let desktopCollapsed = false;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      if (desktopCollapsed) {
+        sb.classList.remove('w-[250px]');
+        sb.classList.add('w-[76px]');
+        labels.forEach(el => el.classList.add('hidden'));
+      } else {
+        sb.classList.add('w-[250px]');
+        sb.classList.remove('w-[76px]');
+        labels.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.hidden = true; }, 3500);
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('role-switcher').value = role;
+      const roleLabels = {
+        PLATFORM_ADMIN: 'Platform Admin',
+        AGENCY_ADMIN: 'Agency Admin',
+        SALES_MANAGER: 'Sales Manager',
+        REAL_ESTATE_AGENT: 'Real Estate Agent'
+      };
+      document.getElementById('sidebar-role-label').textContent = roleLabels[role] || 'Agency Admin';
+      const isAgent = role === 'REAL_ESTATE_AGENT';
+      document.getElementById('rbac-banner').hidden = !isAgent;
+      document.getElementById('sidebar-user-name').textContent = isAgent ? 'Nadia Mansour' : 'Layla Al Mansoori';
+      document.getElementById('sidebar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      document.getElementById('topbar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      renderAll();
+    }
+    document.getElementById('role-switcher').addEventListener('change', e => setRole(e.target.value));
+
+    function onDateRangeChange() {
+      const val = document.getElementById('date-range-select').value;
+      document.getElementById('custom-range-bar').hidden = val !== 'custom';
+      renderAll();
+    }
+
+    function setViewState(state) {
+      currentViewState = state;
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      document.getElementById('analytics-content').hidden = state !== 'ready';
+    }
+
+    function retryLoad() {
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+      showToast('Analytics data refreshed.');
+    }
+
+    function resetGlobalFilters() {
+      ['gf-agent', 'gf-team', 'gf-status', 'gf-priority', 'gf-property', 'gf-source', 'gf-location'].forEach(id => {
+        document.getElementById(id).value = 'all';
+      });
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+      renderAll();
+    }
+
+    ['gf-agent', 'gf-team', 'gf-status', 'gf-priority', 'gf-property', 'gf-source', 'gf-location'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderAll);
+    });
+
+    function getFilteredLeads() {
+      const fAg = document.getElementById('gf-agent').value;
+      const fTm = document.getElementById('gf-team').value;
+      const fSt = document.getElementById('gf-status').value;
+      const fPr = document.getElementById('gf-priority').value;
+      const fPp = document.getElementById('gf-property').value;
+      const fSr = document.getElementById('gf-source').value;
+      const fLc = document.getElementById('gf-location').value;
+
+      return leadsData.filter(l => {
+        if (currentRole === 'REAL_ESTATE_AGENT' && l.agent !== 'Nadia Mansour') return false;
+        if (fAg !== 'all' && l.agent !== fAg) return false;
+        if (fTm !== 'all' && l.team !== fTm) return false;
+        if (fSt !== 'all' && l.status !== fSt) return false;
+        if (fPr !== 'all' && l.priority !== fPr) return false;
+        if (fPp !== 'all' && l.property !== fPp) return false;
+        if (fSr !== 'all' && l.source !== fSr) return false;
+        if (fLc !== 'all' && l.location !== fLc) return false;
+        return true;
+      });
+    }
+
+    function renderKPIs(list) {
+      const total = list.length;
+      const qualified = list.filter(l => ['Qualified', 'Assigned', 'Follow-up', 'Negotiation', 'Converted'].includes(l.status)).length;
+      const converted = list.filter(l => l.status === 'Converted').length;
+      const unassigned = list.filter(l => l.agent === 'Unassigned').length;
+      const convRate = total > 0 ? ((converted / total) * 100).toFixed(1) + '%' : '0.0%';
+      const showCompare = document.getElementById('compare-period-toggle').checked;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-qualified').textContent = qualified;
+      document.getElementById('kpi-conv').textContent = convRate;
+      document.getElementById('kpi-unassigned').textContent = unassigned;
+      document.getElementById('kpi-conv-delta').textContent = `${converted} / ${total}`;
+
+      ['kpi-total-delta', 'kpi-qual-delta', 'kpi-fu-delta', 'kpi-resp-delta'].forEach(id => {
+        document.getElementById(id).hidden = !showCompare;
+      });
+
+      // AI section counts
+      document.getElementById('ai-processed').textContent = total;
+      document.getElementById('ai-qual').textContent = list.filter(l => l.aiSuggested === 'Qualified').length;
+      document.getElementById('ai-unqual').textContent = list.filter(l => l.aiSuggested === 'Unqualified').length;
+      document.getElementById('ai-review').textContent = list.filter(l => l.aiSuggested === 'Review').length;
+      document.getElementById('ai-missing').textContent = list.filter(l => l.aiSuggested === 'Missing Info').length;
+    }
+
+    function setTrendGranularity(g) {
+      trendGranularity = g;
+      ['daily', 'weekly', 'monthly'].forEach(mode => {
+        const btn = document.getElementById(`trend-${mode}`);
+        btn.className = mode === g
+          ? 'h-8 px-gutter-sm bg-deep-navy text-on-deep-navy font-body text-label-sm'
+          : 'h-8 px-gutter-sm bg-pure-white text-deep-navy font-body text-label-sm border-l border-border';
+      });
+      renderAcquisitionChart(getFilteredLeads());
+    }
+
+    function renderAcquisitionChart(list) {
+      const buckets = trendGranularity === 'daily'
+        ? [
+            { label: 'Dec 08', count: list.filter(l => l.date === '2026-12-08').length },
+            { label: 'Dec 09', count: list.filter(l => l.date === '2026-12-09').length },
+            { label: 'Dec 10', count: list.filter(l => l.date === '2026-12-10').length },
+            { label: 'Dec 11', count: list.filter(l => l.date === '2026-12-11').length },
+            { label: 'Dec 12', count: list.filter(l => l.date === '2026-12-12').length },
+            { label: 'Dec 13', count: list.filter(l => l.date === '2026-12-13').length }
+          ]
+        : trendGranularity === 'weekly'
+        ? [
+            { label: 'Wk 48', count: Math.max(0, Math.round(list.length * 0.2)) },
+            { label: 'Wk 49', count: Math.max(0, Math.round(list.length * 0.3)) },
+            { label: 'Wk 50', count: list.length }
+          ]
+        : [
+            { label: 'Oct', count: Math.max(0, Math.round(list.length * 0.6)) },
+            { label: 'Nov', count: Math.max(0, Math.round(list.length * 0.8)) },
+            { label: 'Dec', count: list.length }
+          ];
+
+      const max = Math.max(1, ...buckets.map(b => b.count));
+      document.getElementById('acquisition-chart').innerHTML = buckets.map(b => {
+        const hPct = Math.max(12, Math.round((b.count / max) * 100));
+        return `
+          <button type="button" onclick="openDrilldown('Leads — ${b.label}', getFilteredLeads())" class="flex-1 flex flex-col items-center gap-gutter-xs group">
+            <span class="font-mono text-label-sm text-midnight tabular-nums">${b.count}</span>
+            <div class="w-full max-w-[44px] h-28 flex items-end justify-center">
+              <div class="w-full rounded-t bg-royal-blue group-hover:bg-royal-blue-hover transition-colors" style="height: ${hPct}%"></div>
+            </div>
+            <span class="font-mono text-label-sm text-slate-gray">${b.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFunnel(list) {
+      const stages = ['New', 'Contacted', 'Qualified', 'Assigned', 'Follow-up', 'Negotiation', 'Converted'];
+      const total = Math.max(1, list.length);
+      document.getElementById('funnel-chart').innerHTML = stages.map(st => {
+        const matching = list.filter(l => l.status === st);
+        const pct = Math.round((matching.length / total) * 100);
+        return `
+          <button type="button" onclick="openDrilldown('Stage: ${st}', getFilteredLeads().filter(l => l.status === '${st}'))" class="w-full flex items-center gap-gutter-sm hover:bg-cloud-white p-1 rounded transition-colors">
+            <span class="w-24 text-left font-body text-label-sm text-midnight shrink-0">${st}</span>
+            <div class="flex-1 h-5 rounded bg-cloud-white overflow-hidden">
+              <div class="h-full bg-electric-cyan rounded" style="width: ${Math.max(4, pct)}%"></div>
+            </div>
+            <span class="w-16 text-right font-mono text-label-sm text-deep-navy tabular-nums">${matching.length} (${pct}%)</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDistributions(list) {
+      const statuses = ['New', 'Contacted', 'Qualified', 'Unqualified', 'Assigned', 'Follow-up', 'Negotiation', 'Converted', 'Lost'];
+      document.getElementById('status-dist-list').innerHTML = statuses.map(st => {
+        const c = list.filter(l => l.status === st).length;
+        return `
+          <button type="button" onclick="openDrilldown('Status: ${st}', getFilteredLeads().filter(l => l.status === '${st}'))" class="w-full flex items-center justify-between py-1 px-gutter-xs rounded hover:bg-cloud-white">
+            <span class="font-body text-body-sm text-midnight">${st}</span>
+            <span class="font-mono text-label-sm text-deep-navy tabular-nums">${c}</span>
+          </button>
+        `;
+      }).join('');
+
+      const priorities = ['High', 'Medium', 'Low'];
+      const total = Math.max(1, list.length);
+      document.getElementById('priority-dist-list').innerHTML = priorities.map(p => {
+        const c = list.filter(l => l.priority === p).length;
+        const pct = Math.round((c / total) * 100);
+        return `
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-md text-midnight">${p} Priority</span>
+              <span class="font-mono text-label-sm text-slate-gray tabular-nums">${c} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-cloud-white overflow-hidden">
+              <div class="h-full ${p === 'High' ? 'bg-royal-blue' : p === 'Medium' ? 'bg-electric-cyan' : 'bg-slate-gray'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sources = ['AI Chatbot', 'Website Form', 'WhatsApp'];
+      document.getElementById('source-dist-list').innerHTML = sources.map(src => {
+        const c = list.filter(l => l.source === src).length;
+        const pct = Math.round((c / total) * 100);
+        return `
+          <div class="p-gutter-sm rounded bg-cloud-white border border-border flex items-center justify-between">
+            <span class="font-body text-label-md text-midnight">${src}</span>
+            <span class="font-mono text-label-sm text-deep-navy tabular-nums">${c} leads (${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAgentPerformance() {
+      const q = (document.getElementById('agent-perf-search').value || '').trim().toLowerCase();
+      const sort = document.getElementById('agent-perf-sort').value;
+      let rows = agentStats.filter(a => {
+        if (currentRole === 'REAL_ESTATE_AGENT' && a.name !== 'Nadia Mansour') return false;
+        if (q && !a.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rows.sort((a, b) => b[sort] - a[sort]);
+
+      document.getElementById('agent-perf-body').innerHTML = rows.map(a => `
+        <tr class="hover:bg-cloud-white/60">
+          <td class="py-gutter-sm px-gutter-md font-body text-label-md text-midnight">
+            <a href="../omraya-agents/OmrayaAgentManagement.html" class="hover:text-royal-blue hover:underline">${a.name}</a>
+          </td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.assigned}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.contacted}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.qualified}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-label-md text-midnight tabular-nums">${a.converted}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${a.completedFu}</td>
+          <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-on-warning-tint tabular-nums">${a.overdueFu}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderFollowupAnalytics() {
+      const type = document.getElementById('fu-type-filter').value;
+      const mult = type === 'all' ? 1 : 0.35;
+      document.getElementById('fu-sched').textContent = Math.max(1, Math.round(9 * mult));
+      document.getElementById('fu-comp').textContent = Math.max(1, Math.round(18 * mult));
+      document.getElementById('fu-over').textContent = Math.max(0, Math.round(3 * mult));
+      document.getElementById('fu-canc').textContent = Math.max(0, Math.round(1 * mult));
+    }
+
+    function openDrilldown(title, records) {
+      document.getElementById('drill-title').textContent = `${title} (${records.length})`;
+      document.getElementById('drill-list').innerHTML = records.length === 0
+        ? '<p class="font-body text-body-sm text-slate-gray">No matching records.</p>'
+        : records.map(r => `
+          <a href="../omraya-lead-details/OmrayaLeadDetails.html" class="p-gutter-sm rounded-lg border border-border hover:bg-cloud-white flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-label-md text-midnight">${r.name}</span>
+              <span class="font-body text-body-sm text-slate-gray">${r.id} • ${r.property} • ${r.location}</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">${r.status}</span>
+          </a>
+        `).join('');
+      document.getElementById('drill-backdrop').hidden = false;
+      document.getElementById('drill-drawer').hidden = false;
+    }
+
+    function closeDrilldown() {
+      document.getElementById('drill-backdrop').hidden = true;
+      document.getElementById('drill-drawer').hidden = true;
+    }
+
+    function toggleExportMenu() {
+      const m = document.getElementById('export-menu');
+      m.hidden = !m.hidden;
+    }
+
+    function runExport(reportName) {
+      const fmt = document.getElementById('export-format').value;
+      const range = document.getElementById('date-range-select').value;
+      document.getElementById('export-menu').hidden = true;
+      showToast(`Generated ${reportName} (${fmt}) for ${range} under ${currentRole} scope.`);
+    }
+
+    function renderAll() {
+      const list = getFilteredLeads();
+      if (currentViewState === 'ready' && list.length === 0) {
+        document.getElementById('state-empty').hidden = false;
+        document.getElementById('analytics-content').hidden = true;
+        return;
+      }
+      if (currentViewState === 'ready') {
+        document.getElementById('state-empty').hidden = true;
+        document.getElementById('analytics-content').hidden = false;
+      }
+      renderKPIs(list);
+      renderAcquisitionChart(list);
+      renderFunnel(list);
+      renderDistributions(list);
+      renderAgentPerformance();
+      renderFollowupAnalytics();
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
