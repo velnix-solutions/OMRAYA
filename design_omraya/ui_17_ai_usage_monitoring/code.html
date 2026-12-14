@@ -1,0 +1,1305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-17 — AI Usage Monitoring — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="OmrayaAiMonitoring.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-health" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html#sec-activity" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Platform Settings module is accessible from Platform Overview.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">AI Usage Monitoring</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search Request ID or agency..." aria-label="Global search" oninput="agencyPage=1; logPage=1; renderTables();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (Scoped)</option>
+            <option value="AGENT_BLOCKED">Role: Sales Manager / Agent (403)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;1 provider latency alert resolved 14 minutes ago.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Platform AI Monitoring Restricted</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Sales Managers and Real Estate Agents cannot access platform-wide AI usage monitoring or provider telemetry.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="ai-monitoring-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- AGENCY ADMIN SCOPED BANNER -->
+          <div id="agency-scoped-banner" hidden class="bg-blue-tint border border-royal-blue rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-blue-tint" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-sm text-on-blue-tint">Scoped View: Showing permitted AI usage for <strong>Skyline Properties</strong> only. Cross-agency metrics and platform limits are hidden.</span>
+            </div>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="font-body text-label-md text-on-blue-tint underline">Switch to Platform Admin</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">AI Usage Monitoring</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+                <span id="last-refreshed" class="font-mono text-label-sm text-slate-gray">Updated 10:33 UTC</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Monitor AI requests, provider performance, token consumption, and agency-level usage.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Date Range Selector -->
+              <label for="date-range-select" class="sr-only">Date Range</label>
+              <select id="date-range-select" onchange="onDateRangeChange()" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="today">Today</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="90d">Last 90 Days</option>
+                <option value="custom">Custom Range</option>
+              </select>
+
+              <!-- Custom Date Inputs -->
+              <div id="custom-date-inputs" hidden class="flex items-center gap-gutter-xs">
+                <input id="custom-start" type="date" value="2026-11-13" onchange="renderAll()" aria-label="Start date" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-mono text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <span class="text-slate-gray font-body text-body-sm">to</span>
+                <input id="custom-end" type="date" value="2026-12-13" onchange="renderAll()" aria-label="End date" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-mono text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              </div>
+
+              <!-- Provider Filter -->
+              <label for="header-provider-filter" class="sr-only">Provider Filter</label>
+              <select id="header-provider-filter" onchange="agencyPage=1; logPage=1; renderAll();" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Providers</option>
+                <option value="OpenAI">OpenAI</option>
+                <option value="Anthropic">Anthropic</option>
+                <option value="Google Gemini">Google Gemini</option>
+              </select>
+
+              <!-- Export Usage Report Dropdown -->
+              <div class="relative">
+                <button id="export-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" onclick="toggleExportMenu()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Export Usage Report</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="export-menu" hidden class="absolute right-0 mt-2 w-72 bg-pure-white border border-border rounded-lg shadow-lg p-gutter-md z-40 flex flex-col gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="export-report-type" class="font-body text-label-md text-deep-navy">Report Type</label>
+                    <select id="export-report-type" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                      <option value="AI Usage Summary">AI Usage Summary</option>
+                      <option value="Agency Usage Report">Agency Usage Report</option>
+                      <option value="Provider Performance Report">Provider Performance Report</option>
+                      <option value="Request Logs">Request Logs</option>
+                      <option value="Failure Report">Failure Report</option>
+                    </select>
+                  </div>
+                  <p class="font-body text-body-sm text-slate-gray">Respects active filters. Excludes API keys and private conversation payloads.</p>
+                  <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                    <button type="button" onclick="exportReport(&#39;CSV&#39;)" class="flex-1 h-9 rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Export CSV</button>
+                    <button type="button" onclick="exportReport(&#39;PDF&#39;)" class="flex-1 h-9 rounded bg-pure-white border border-border text-deep-navy font-body text-label-md hover:bg-cloud-white transition-colors">Export PDF</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Refresh Data -->
+              <button id="refresh-data-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="refreshMonitoring()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Refresh Data</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- STATE PREVIEW & AGENCY FILTER STRIP -->
+          <section aria-label="Monitoring Scope and State" class="bg-pure-white border border-border rounded-lg px-gutter-md py-gutter-sm shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label for="scope-agency-filter" class="font-body text-label-md text-deep-navy">Agency Scope:</label>
+              <select id="scope-agency-filter" onchange="agencyPage=1; logPage=1; renderAll();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Agencies</option>
+                <option value="Skyline Properties">Skyline Properties</option>
+                <option value="Oasis Realty Group">Oasis Realty Group</option>
+                <option value="Marina Crest Homes">Marina Crest Homes</option>
+                <option value="Desert Rose Estates">Desert Rose Estates</option>
+                <option value="Al Noor Brokerage">Al Noor Brokerage</option>
+                <option value="Pearl Harbor Realty">Pearl Harbor Realty</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label for="view-state-select" class="font-body text-body-sm text-slate-gray">State:</label>
+              <select id="view-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ready" selected>Live Data</option>
+                <option value="loading">Loading</option>
+                <option value="empty">Empty State</option>
+                <option value="error">API Error</option>
+                <option value="provider-unavailable">Provider Unavailable</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- LOADING STATE -->
+          <section id="state-loading" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md" aria-live="polite">
+            <div class="h-32 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse flex flex-col justify-between">
+              <div class="h-4 w-28 bg-border rounded"></div>
+              <div class="h-8 w-20 bg-border rounded"></div>
+            </div>
+            <div class="h-32 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse flex flex-col justify-between">
+              <div class="h-4 w-32 bg-border rounded"></div>
+              <div class="h-8 w-24 bg-border rounded"></div>
+            </div>
+            <div class="h-32 bg-pure-white border border-border rounded-lg p-gutter-md animate-pulse flex flex-col justify-between">
+              <div class="h-4 w-24 bg-border rounded"></div>
+              <div class="h-8 w-28 bg-border rounded"></div>
+            </div>
+          </section>
+
+          <!-- EMPTY STATE -->
+          <section id="state-empty" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <div class="w-12 h-12 rounded-full bg-cloud-white border border-border text-slate-gray flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-midnight">No AI Usage Recorded</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">No AI requests match the selected date range, provider, or agency scope.</p>
+            <button type="button" onclick="resetFilters()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Reset Filters</button>
+          </section>
+
+          <!-- API ERROR STATE -->
+          <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-midnight">Unable to Retrieve AI Telemetry</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">The AI usage instrumentation service failed to respond. Retry to reload provider metrics and request logs.</p>
+            <button type="button" onclick="refreshMonitoring()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Retry</button>
+          </section>
+
+          <!-- READY CONTENT -->
+          <div id="monitoring-ready-content" class="flex flex-col gap-gutter-lg">
+
+            <!-- 4. SIX AI USAGE SUMMARY KPI CARDS -->
+            <section aria-label="AI Usage Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md">
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Total AI Requests</span>
+                  <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">smart_toy</span>
+                </div>
+                <span id="kpi-total-req" class="font-headline text-headline-md text-midnight tabular-nums">48,920</span>
+                <span class="font-body text-body-sm text-slate-gray">Selected period</span>
+              </div>
+
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Successful Requests</span>
+                  <span class="material-symbols-outlined text-title-md text-on-success-tint" aria-hidden="true">check_circle</span>
+                </div>
+                <span id="kpi-success-req" class="font-headline text-headline-md text-on-success-tint tabular-nums">48,186</span>
+                <span id="kpi-success-rate" class="font-mono text-label-sm text-slate-gray">98.5% completion</span>
+              </div>
+
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Failed Requests</span>
+                  <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">error</span>
+                </div>
+                <span id="kpi-failed-req" class="font-headline text-headline-md text-error tabular-nums">734</span>
+                <span id="kpi-failed-rate" class="font-mono text-label-sm text-slate-gray">1.5% error rate</span>
+              </div>
+
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Total Tokens</span>
+                  <span class="material-symbols-outlined text-title-md text-deep-navy" aria-hidden="true">token</span>
+                </div>
+                <span id="kpi-total-tokens" class="font-headline text-headline-md text-midnight tabular-nums">18.4M</span>
+                <span id="kpi-token-split" class="font-mono text-label-sm text-slate-gray">12.6M in / 5.8M out</span>
+              </div>
+
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Avg Response Time</span>
+                  <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">speed</span>
+                </div>
+                <span id="kpi-avg-latency" class="font-headline text-headline-md text-midnight tabular-nums">1.24s</span>
+                <span class="font-body text-body-sm text-slate-gray">Completed requests</span>
+              </div>
+
+              <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-label-md text-slate-gray">Active AI Providers</span>
+                  <span class="material-symbols-outlined text-title-md text-on-cyan-tint" aria-hidden="true">dns</span>
+                </div>
+                <span id="kpi-active-providers" class="font-headline text-headline-md text-midnight tabular-nums">3 / 3</span>
+                <span id="kpi-provider-health" class="font-body text-body-sm text-slate-gray">Passing health checks</span>
+              </div>
+            </section>
+
+            <!-- 5. AI REQUEST ANALYTICS -->
+            <section aria-label="AI Request Analytics" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">AI Request Analytics</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Request volume, outcome status, input/output token consumption, and provider share.</p>
+                </div>
+                <div class="inline-flex rounded border border-border bg-cloud-white p-1 self-start" role="group" aria-label="Chart granularity">
+                  <button type="button" data-gran="daily" onclick="setGranularity(&#39;daily&#39;)" class="gran-btn h-8 px-gutter-sm rounded font-body text-label-md text-slate-gray hover:text-midnight transition-colors">Daily</button>
+                  <button type="button" data-gran="weekly" onclick="setGranularity(&#39;weekly&#39;)" class="gran-btn h-8 px-gutter-sm rounded bg-pure-white text-deep-navy shadow-sm font-body text-label-md transition-colors">Weekly</button>
+                  <button type="button" data-gran="monthly" onclick="setGranularity(&#39;monthly&#39;)" class="gran-btn h-8 px-gutter-sm rounded font-body text-label-md text-slate-gray hover:text-midnight transition-colors">Monthly</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+                <!-- AI Request Trend -->
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-headline text-title-md text-midnight">AI Request Trend</h3>
+                    <span id="chart-req-label" class="font-mono text-label-sm text-royal-blue">48,920 requests</span>
+                  </div>
+                  <div id="chart-ai-req-trend" class="w-full h-44"></div>
+                </div>
+
+                <!-- Token Consumption Trend -->
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-headline text-title-md text-midnight">Token Consumption Trend</h3>
+                    <div class="flex items-center gap-gutter-sm font-mono text-label-sm">
+                      <span class="inline-flex items-center gap-1 text-deep-navy"><span class="w-2.5 h-2.5 rounded-sm bg-royal-blue inline-block"></span>Input</span>
+                      <span class="inline-flex items-center gap-1 text-deep-navy"><span class="w-2.5 h-2.5 rounded-sm bg-electric-cyan inline-block"></span>Output</span>
+                    </div>
+                  </div>
+                  <div id="chart-token-trend" class="w-full h-44"></div>
+                </div>
+
+                <!-- Request Status Distribution -->
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-midnight">Request Status Distribution</h3>
+                  <div id="status-dist-list" class="flex flex-col gap-gutter-xs"></div>
+                </div>
+
+                <!-- Provider Usage Distribution -->
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-midnight">Provider Usage Distribution</h3>
+                  <div id="provider-dist-list" class="flex flex-col gap-gutter-sm"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. AI PROVIDER MANAGEMENT -->
+            <section aria-label="Configured AI Providers" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Configured AI Providers</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Health status and operational telemetry for active OMRAYA providers. API keys and secret credentials are never exposed.</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-cloud-white border border-border font-mono text-label-sm text-slate-gray self-start">3 CONFIGURED</span>
+              </div>
+
+              <div id="provider-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+            </section>
+
+            <!-- 6. AGENCY-LEVEL AI USAGE TABLE -->
+            <section id="sec-agency-usage" aria-label="Agency-Level AI Usage" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+              <div class="p-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Agency-Level AI Usage</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Token counts reflect provider-reported consumption only.</p>
+                </div>
+                <span id="agency-usage-count" class="font-mono text-label-sm text-slate-gray">Showing 6 agencies</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Agency</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">AI Provider</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">
+                        <button type="button" onclick="sortAgencyUsage(&#39;total&#39;)" class="inline-flex items-center gap-1 hover:text-royal-blue">Total Requests <span class="material-symbols-outlined text-body-md" aria-hidden="true">unfold_more</span></button>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Successful</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Failed</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">
+                        <button type="button" onclick="sortAgencyUsage(&#39;inputTokens&#39;)" class="inline-flex items-center gap-1 hover:text-royal-blue">Input Tokens <span class="material-symbols-outlined text-body-md" aria-hidden="true">unfold_more</span></button>
+                      </th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Output Tokens</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Avg Response</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Last Activity</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="agency-usage-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-sm border-t border-border bg-cloud-white/50 flex items-center justify-between gap-gutter-sm">
+                <span id="agency-pagination-info" class="font-body text-body-sm text-slate-gray">Page 1 of 1</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="agency-prev-btn" onclick="changeAgencyPage(-1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Previous</button>
+                  <button type="button" id="agency-next-btn" onclick="changeAgencyPage(1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Next</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. REQUEST LOGS TABLE -->
+            <section aria-label="AI Request Logs" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+              <div class="p-gutter-lg border-b border-border flex flex-col gap-gutter-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Request Logs</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Operational metadata only. Customer prompts, conversations, and personal information are excluded.</p>
+                  </div>
+                  <span id="log-count" class="font-mono text-label-sm text-slate-gray">Showing 6 logs</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+                  <select id="log-model-filter" onchange="logPage=1; renderLogTable();" aria-label="Filter by model" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">All Models</option>
+                    <option value="gpt-4o-mini">gpt-4o-mini</option>
+                    <option value="claude-3-5-sonnet">claude-3-5-sonnet</option>
+                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  </select>
+                  <select id="log-type-filter" onchange="logPage=1; renderLogTable();" aria-label="Filter by request type" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">All Request Types</option>
+                    <option value="Chatbot">Chatbot</option>
+                    <option value="Qualification">Qualification</option>
+                    <option value="Summary">Summary</option>
+                  </select>
+                  <select id="log-status-filter" onchange="logPage=1; renderLogTable();" aria-label="Filter by request status" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Success">Success</option>
+                    <option value="Failed">Failed</option>
+                    <option value="Timeout">Timeout</option>
+                  </select>
+                  <button type="button" onclick="resetLogFilters()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white transition-colors">Clear Log Filters</button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Request ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Agency</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Provider</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Model</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Type</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">In / Out Tokens</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Response Time</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Timestamp</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="request-logs-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-sm border-t border-border bg-cloud-white/50 flex items-center justify-between gap-gutter-sm">
+                <span id="log-pagination-info" class="font-body text-body-sm text-slate-gray">Page 1 of 1</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="log-prev-btn" onclick="changeLogPage(-1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Previous</button>
+                  <button type="button" id="log-next-btn" onclick="changeLogPage(1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Next</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9 & 10. FAILURE MONITORING & USAGE LIMITS -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg">
+
+              <!-- Failure Monitoring Panel -->
+              <section aria-label="Failure Monitoring" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-md">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Failure Monitoring</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Safe error diagnostics and retry status. Internal stack traces and payloads are redacted.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col">
+                    <span class="font-body text-label-sm text-slate-gray">Failed Count</span>
+                    <span id="fm-failed" class="font-headline text-title-lg text-error tabular-nums">734</span>
+                  </div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col">
+                    <span class="font-body text-label-sm text-slate-gray">Failure Rate</span>
+                    <span id="fm-rate" class="font-headline text-title-lg text-midnight tabular-nums">1.50%</span>
+                  </div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col">
+                    <span class="font-body text-label-sm text-slate-gray">Timeouts</span>
+                    <span id="fm-timeouts" class="font-headline text-title-lg text-on-warning-tint tabular-nums">218</span>
+                  </div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col">
+                    <span class="font-body text-label-sm text-slate-gray">Provider Errors</span>
+                    <span id="fm-provider-err" class="font-headline text-title-lg text-midnight tabular-nums">516</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-md text-midnight">Recent Failure Events</h3>
+                  <div id="failure-events-list" class="flex flex-col divide-y divide-border border border-border rounded-lg"></div>
+                </div>
+              </section>
+
+              <!-- Usage Limits & Alerts -->
+              <section id="sec-usage-limits" aria-label="Usage Limits and Alerts" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Usage Limits &amp; Alerts</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Configure platform and agency-level request/token thresholds.</p>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm self-start">82% OF MONTHLY CAP</span>
+                </div>
+
+                <form onsubmit="saveLimits(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="lim-platform" class="font-body text-label-sm text-deep-navy">Platform Monthly Request Limit</label>
+                    <input id="lim-platform" type="number" value="60000" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="lim-agency" class="font-body text-label-sm text-deep-navy">Default Agency Limit (Req/mo)</label>
+                    <input id="lim-agency" type="number" value="15000" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="lim-token" class="font-body text-label-sm text-deep-navy">Token Threshold (M/mo)</label>
+                    <input id="lim-token" type="number" value="25" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="lim-alert" class="font-body text-label-sm text-deep-navy">Alert Threshold (%)</label>
+                    <input id="lim-alert" type="number" min="10" max="100" value="80" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="sm:col-span-2 flex justify-end pt-gutter-xs">
+                    <button type="submit" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Save Thresholds</button>
+                  </div>
+                </form>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-md text-midnight">Configured Alert Rules</h3>
+                  <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+                    <div class="flex items-center justify-between p-gutter-sm rounded border border-border bg-warning-tint/60">
+                      <span class="text-midnight">Usage threshold reached (≥80% of platform cap)</span>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm">TRIGGERED</span>
+                    </div>
+                    <div class="flex items-center justify-between p-gutter-sm rounded border border-border bg-cloud-white/50">
+                      <span class="text-midnight">Repeated provider failures (&gt;5% in 15m)</span>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">ACTIVE · OK</span>
+                    </div>
+                    <div class="flex items-center justify-between p-gutter-sm rounded border border-border bg-cloud-white/50">
+                      <span class="text-midnight">Unusual request volume &amp; high token spike</span>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">ACTIVE · OK</span>
+                    </div>
+                    <div class="flex items-center justify-between p-gutter-sm rounded border border-border bg-cloud-white/50">
+                      <span class="text-midnight">Provider unavailable health check</span>
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">ACTIVE · OK</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- USAGE DETAILS / METADATA DRAWER -->
+  <div id="drawer-backdrop" hidden onclick="closeDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="details-drawer" hidden aria-label="Usage Details" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <span id="drawer-eyebrow" class="font-mono text-label-sm text-slate-gray">USAGE DETAILS</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-midnight">Details</h2>
+      </div>
+      <button type="button" onclick="closeDrawer()" aria-label="Close details drawer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end">
+      <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Close</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const PROVIDERS = [
+      { id: 'OpenAI', name: 'OpenAI', model: 'gpt-4o-mini', status: 'Operational', total: 26420, failed: 318, avgSec: '1.12s', lastCheck: '2026-12-13 10:32 UTC', inputM: 6.8, outputM: 3.1 },
+      { id: 'Anthropic', name: 'Anthropic', model: 'claude-3-5-sonnet', status: 'Operational', total: 15165, failed: 242, avgSec: '1.38s', lastCheck: '2026-12-13 10:32 UTC', inputM: 4.1, outputM: 1.9 },
+      { id: 'Google Gemini', name: 'Google Gemini', model: 'gemini-2.0-flash', status: 'Degraded', total: 7335, failed: 174, avgSec: '1.46s', lastCheck: '2026-12-13 10:31 UTC', inputM: 1.7, outputM: 0.8 }
+    ];
+
+    const AGENCY_USAGE = [
+      { agency: 'Skyline Properties', provider: 'OpenAI', total: 12450, success: 12310, failed: 140, inputTokens: 3420000, outputTokens: 1580000, avgSec: '1.08s', lastActivity: '2026-12-13 10:31' },
+      { agency: 'Oasis Realty Group', provider: 'Anthropic', total: 10200, success: 10040, failed: 160, inputTokens: 2810000, outputTokens: 1320000, avgSec: '1.31s', lastActivity: '2026-12-13 10:29' },
+      { agency: 'Al Noor Brokerage', provider: 'OpenAI', total: 9410, success: 9295, failed: 115, inputTokens: 2590000, outputTokens: 1190000, avgSec: '1.15s', lastActivity: '2026-12-13 10:25' },
+      { agency: 'Marina Crest Homes', provider: 'Google Gemini', total: 8940, success: 8780, failed: 160, inputTokens: 2150000, outputTokens: 980000, avgSec: '1.42s', lastActivity: '2026-12-13 10:22' },
+      { agency: 'Desert Rose Estates', provider: 'Anthropic', total: 4680, success: 4595, failed: 85, inputTokens: 1120000, outputTokens: 510000, avgSec: '1.35s', lastActivity: '2026-12-13 09:54' },
+      { agency: 'Pearl Harbor Realty', provider: 'OpenAI', total: 3240, success: 3166, failed: 74, inputTokens: 510000, outputTokens: 220000, avgSec: '1.21s', lastActivity: '2026-12-12 18:10' }
+    ];
+
+    const REQUEST_LOGS = [
+      { id: 'REQ-94821', agency: 'Skyline Properties', provider: 'OpenAI', model: 'gpt-4o-mini', type: 'Chatbot', inTok: 412, outTok: 184, time: '0.94s', status: 'Success', ts: '2026-12-13 10:31:42' },
+      { id: 'REQ-94820', agency: 'Oasis Realty Group', provider: 'Anthropic', model: 'claude-3-5-sonnet', type: 'Qualification', inTok: 685, outTok: 240, time: '1.28s', status: 'Success', ts: '2026-12-13 10:30:19' },
+      { id: 'REQ-94819', agency: 'Marina Crest Homes', provider: 'Google Gemini', model: 'gemini-2.0-flash', type: 'Summary', inTok: 520, outTok: 0, time: '8.00s', status: 'Timeout', ts: '2026-12-13 10:28:05' },
+      { id: 'REQ-94818', agency: 'Al Noor Brokerage', provider: 'OpenAI', model: 'gpt-4o-mini', type: 'Chatbot', inTok: 390, outTok: 175, time: '1.05s', status: 'Success', ts: '2026-12-13 10:25:44' },
+      { id: 'REQ-94817', agency: 'Desert Rose Estates', provider: 'Anthropic', model: 'claude-3-5-sonnet', type: 'Qualification', inTok: 610, outTok: 0, time: '0.62s', status: 'Failed', ts: '2026-12-13 10:21:11' },
+      { id: 'REQ-94816', agency: 'Skyline Properties', provider: 'OpenAI', model: 'gpt-4o-mini', type: 'Summary', inTok: 890, outTok: 310, time: '1.19s', status: 'Success', ts: '2026-12-13 10:18:03' }
+    ];
+
+    const FAILURES = [
+      { reqId: 'REQ-94819', provider: 'Google Gemini', category: 'Gateway Timeout (504)', ts: '2026-12-13 10:28 UTC', retry: 'Retried · Succeeded', msg: 'Upstream inference exceeded 8000ms deadline.' },
+      { reqId: 'REQ-94817', provider: 'Anthropic', category: 'Rate Limit (429)', ts: '2026-12-13 10:21 UTC', retry: 'Queued for Backoff', msg: 'Provider concurrency quota temporarily reached.' },
+      { reqId: 'REQ-94792', provider: 'OpenAI', category: 'Transient Network Error', ts: '2026-12-13 09:47 UTC', retry: 'Retried · Succeeded', msg: 'Connection reset before response header.' }
+    ];
+
+    const RANGE_SCALE = { today: 0.08, '7d': 0.28, '30d': 1, '90d': 2.75, custom: 0.85 };
+    let roleMode = 'PLATFORM_ADMIN';
+    let granularity = 'weekly';
+    let agencySortKey = 'total';
+    let agencySortDir = 'desc';
+    let agencyPage = 1;
+    let logPage = 1;
+    const pageSize = 5;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function setRoleMode(mode) {
+      roleMode = mode;
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode === 'AGENT_BLOCKED';
+      const scoped = mode === 'AGENCY_ADMIN';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('ai-monitoring-workspace').hidden = blocked;
+      document.getElementById('agency-scoped-banner').hidden = !scoped;
+      document.getElementById('sec-usage-limits').hidden = scoped;
+      if (scoped) {
+        document.getElementById('scope-agency-filter').value = 'Skyline Properties';
+      } else if (mode === 'PLATFORM_ADMIN') {
+        document.getElementById('scope-agency-filter').value = 'ALL';
+      }
+      renderAll();
+    }
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('monitoring-ready-content').hidden = state !== 'ready' && state !== 'provider-unavailable';
+      renderProviderCards(state === 'provider-unavailable');
+    }
+
+    function onDateRangeChange() {
+      document.getElementById('custom-date-inputs').hidden = document.getElementById('date-range-select').value !== 'custom';
+      renderAll();
+    }
+
+    function toggleExportMenu() {
+      const menu = document.getElementById('export-menu');
+      const btn = document.getElementById('export-menu-btn');
+      const nextHidden = !menu.hidden;
+      menu.hidden = nextHidden;
+      btn.setAttribute('aria-expanded', String(!nextHidden));
+    }
+
+    function exportReport(format) {
+      const reportType = document.getElementById('export-report-type').value;
+      document.getElementById('export-menu').hidden = true;
+      document.getElementById('export-menu-btn').setAttribute('aria-expanded', 'false');
+      showToast(`Generated ${reportType} (${format}) with active filters and redacted payloads.`);
+    }
+
+    function refreshMonitoring() {
+      setViewState('loading');
+      document.getElementById('view-state-select').value = 'loading';
+      setTimeout(() => {
+        setViewState('ready');
+        document.getElementById('view-state-select').value = 'ready';
+        const now = new Date();
+        document.getElementById('last-refreshed').textContent = `Updated ${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')} UTC`;
+        renderAll();
+        showToast('AI usage telemetry refreshed.');
+      }, 350);
+    }
+
+    function setGranularity(gran) {
+      granularity = gran;
+      document.querySelectorAll('.gran-btn').forEach(btn => {
+        const active = btn.dataset.gran === gran;
+        btn.classList.toggle('bg-pure-white', active);
+        btn.classList.toggle('text-deep-navy', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-gray', !active);
+      });
+      renderCharts();
+    }
+
+    function resetFilters() {
+      document.getElementById('date-range-select').value = '30d';
+      document.getElementById('custom-date-inputs').hidden = true;
+      document.getElementById('header-provider-filter').value = 'ALL';
+      document.getElementById('scope-agency-filter').value = roleMode === 'AGENCY_ADMIN' ? 'Skyline Properties' : 'ALL';
+      document.getElementById('global-search').value = '';
+      document.getElementById('view-state-select').value = 'ready';
+      setViewState('ready');
+      resetLogFilters();
+      renderAll();
+    }
+
+    function resetLogFilters() {
+      document.getElementById('log-model-filter').value = 'ALL';
+      document.getElementById('log-type-filter').value = 'ALL';
+      document.getElementById('log-status-filter').value = 'ALL';
+      logPage = 1;
+      renderLogTable();
+    }
+
+    function getFilteredAgencyRows() {
+      const prov = document.getElementById('header-provider-filter').value;
+      const agencyScope = document.getElementById('scope-agency-filter').value;
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+
+      return AGENCY_USAGE.filter(r => {
+        if (prov !== 'ALL' && r.provider !== prov) return false;
+        if (agencyScope !== 'ALL' && r.agency !== agencyScope) return false;
+        if (q && !r.agency.toLowerCase().includes(q) && !r.provider.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderKpis(rows, scale) {
+      const total = Math.round(rows.reduce((s, r) => s + r.total, 0) * scale);
+      const success = Math.round(rows.reduce((s, r) => s + r.success, 0) * scale);
+      const failed = Math.max(0, total - success);
+      const inTok = Math.round(rows.reduce((s, r) => s + r.inputTokens, 0) * scale);
+      const outTok = Math.round(rows.reduce((s, r) => s + r.outputTokens, 0) * scale);
+      const totalM = ((inTok + outTok) / 1000000).toFixed(1);
+      const inM = (inTok / 1000000).toFixed(1);
+      const outM = (outTok / 1000000).toFixed(1);
+
+      const sRate = total ? ((success / total) * 100).toFixed(1) : '0.0';
+      const fRate = total ? ((failed / total) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-total-req').textContent = total.toLocaleString();
+      document.getElementById('kpi-success-req').textContent = success.toLocaleString();
+      document.getElementById('kpi-success-rate').textContent = `${sRate}% completion`;
+      document.getElementById('kpi-failed-req').textContent = failed.toLocaleString();
+      document.getElementById('kpi-failed-rate').textContent = `${fRate}% error rate`;
+      document.getElementById('kpi-total-tokens').textContent = `${totalM}M`;
+      document.getElementById('kpi-token-split').textContent = `${inM}M in / ${outM}M out`;
+      document.getElementById('chart-req-label').textContent = `${total.toLocaleString()} requests`;
+      document.getElementById('fm-failed').textContent = failed.toLocaleString();
+      document.getElementById('fm-rate').textContent = `${fRate}%`;
+      document.getElementById('fm-timeouts').textContent = Math.round(failed * 0.3).toLocaleString();
+      document.getElementById('fm-provider-err').textContent = Math.round(failed * 0.7).toLocaleString();
+    }
+
+    function renderCharts() {
+      const labels = granularity === 'daily'
+        ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        : granularity === 'weekly'
+          ? ['W1', 'W2', 'W3', 'W4', 'W5', 'W6']
+          : ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      const scale = RANGE_SCALE[document.getElementById('date-range-select').value] || 1;
+      const pts = labels.map((l, i) => ({ l, v: Math.round((6400 + i * 780) * scale) }));
+
+      const w = 420, h = 140, padX = 24, padY = 18;
+      const maxVal = Math.max(...pts.map(p => p.v), 1);
+      const stepX = (w - padX * 2) / Math.max(pts.length - 1, 1);
+      const coords = pts.map((p, i) => ({
+        x: padX + i * stepX,
+        y: h - padY - ((p.v / maxVal) * (h - padY * 2)),
+        l: p.l
+      }));
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${h - padY} L${coords[0].x.toFixed(1)},${h - padY} Z`;
+
+      document.getElementById('chart-ai-req-trend').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full" role="img" aria-label="AI request trend">
+          <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#E2E8F0" stroke-width="1"/>
+          <path d="${areaPath}" fill="#2563EB" opacity="0.16"/>
+          <path d="${linePath}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+          ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">${c.l}</text>`).join('')}
+        </svg>
+      `;
+
+      const slot = (w - padX * 2) / labels.length;
+      const bw = 14;
+      document.getElementById('chart-token-trend').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full" role="img" aria-label="Token consumption trend">
+          <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#E2E8F0" stroke-width="1"/>
+          ${labels.map((l, i) => {
+            const xBase = padX + i * slot + slot / 2;
+            const inH = 38 + i * 8;
+            const outH = 18 + i * 4;
+            return `
+              <rect x="${(xBase - bw - 1).toFixed(1)}" y="${h - padY - inH}" width="${bw}" height="${inH}" rx="3" fill="#2563EB"/>
+              <rect x="${(xBase + 1).toFixed(1)}" y="${h - padY - outH}" width="${bw}" height="${outH}" rx="3" fill="#06B6D4"/>
+              <text x="${xBase.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">${l}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      document.getElementById('status-dist-list').innerHTML = [
+        { name: 'Successful', pct: 97.6, cls: 'bg-success' },
+        { name: 'Failed', pct: 1.5, cls: 'bg-error' },
+        { name: 'Timed Out', pct: 0.6, cls: 'bg-warning-tint' },
+        { name: 'Cancelled', pct: 0.3, cls: 'bg-slate-gray' }
+      ].map(s => `
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between font-body text-body-sm">
+            <span class="text-midnight">${s.name}</span>
+            <span class="font-mono text-slate-gray tabular-nums">${s.pct}%</span>
+          </div>
+          <div class="h-2 rounded-full bg-pure-white border border-border overflow-hidden">
+            <div class="h-full ${s.cls}" style="width:${Math.max(4, s.pct)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('provider-dist-list').innerHTML = PROVIDERS.map(p => {
+        const share = Math.round((p.total / 48920) * 100);
+        return `
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="text-midnight">${p.name}</span>
+              <span class="font-mono text-slate-gray tabular-nums">${share}% · ${(p.inputM + p.outputM).toFixed(1)}M tok</span>
+            </div>
+            <div class="h-2 rounded-full bg-pure-white border border-border overflow-hidden">
+              <div class="h-full bg-royal-blue" style="width:${share}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProviderCards(simulateUnavailable = false) {
+      const provFilter = document.getElementById('header-provider-filter').value;
+      const list = PROVIDERS.filter(p => provFilter === 'ALL' || p.name === provFilter);
+      let activeCount = 0;
+
+      document.getElementById('provider-cards-grid').innerHTML = list.map((p, idx) => {
+        const status = (simulateUnavailable && idx === 2) ? 'Unavailable' : p.status;
+        if (status === 'Operational' || status === 'Degraded') activeCount++;
+        const badgeCls = status === 'Operational'
+          ? 'bg-success-tint text-on-success-tint'
+          : status === 'Degraded'
+            ? 'bg-warning-tint text-on-warning-tint'
+            : 'bg-error text-on-error';
+        return `
+          <div class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h3 class="font-headline text-title-md text-midnight">${p.name}</h3>
+                <span class="font-mono text-label-sm text-slate-gray">${p.model}</span>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${badgeCls}">${status}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs border-y border-border py-gutter-sm font-body text-body-sm">
+              <div><span class="text-slate-gray">Requests</span><div class="font-mono text-midnight tabular-nums">${p.total.toLocaleString()}</div></div>
+              <div><span class="text-slate-gray">Avg Response</span><div class="font-mono text-midnight tabular-nums">${p.avgSec}</div></div>
+              <div><span class="text-slate-gray">Failed</span><div class="font-mono text-error tabular-nums">${p.failed.toLocaleString()}</div></div>
+              <div><span class="text-slate-gray">Health Check</span><div class="font-mono text-slate-gray text-label-sm">${p.lastCheck.split(' ')[1]} UTC</div></div>
+            </div>
+            <button type="button" onclick="openProviderDrawer('${p.id}')" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-md text-deep-navy hover:bg-pure-white transition-colors">View Provider Details</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('kpi-active-providers').textContent = `${activeCount} / ${list.length}`;
+    }
+
+    function sortAgencyUsage(key) {
+      if (agencySortKey === key) agencySortDir = agencySortDir === 'asc' ? 'desc' : 'asc';
+      else { agencySortKey = key; agencySortDir = 'desc'; }
+      renderTables();
+    }
+
+    function changeAgencyPage(d) { agencyPage += d; renderTables(); }
+    function changeLogPage(d) { logPage += d; renderLogTable(); }
+
+    function renderTables() {
+      const scale = RANGE_SCALE[document.getElementById('date-range-select').value] || 1;
+      const rows = getFilteredAgencyRows().sort((a, b) => agencySortDir === 'asc' ? a[agencySortKey] - b[agencySortKey] : b[agencySortKey] - a[agencySortKey]);
+      const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+      if (agencyPage > totalPages) agencyPage = totalPages;
+      if (agencyPage < 1) agencyPage = 1;
+
+      const slice = rows.slice((agencyPage - 1) * pageSize, agencyPage * pageSize);
+      document.getElementById('agency-usage-count').textContent = `Showing ${rows.length} ${rows.length === 1 ? 'agency' : 'agencies'}`;
+      document.getElementById('agency-pagination-info').textContent = `Page ${agencyPage} of ${totalPages}`;
+      document.getElementById('agency-prev-btn').disabled = agencyPage <= 1;
+      document.getElementById('agency-next-btn').disabled = agencyPage >= totalPages;
+
+      document.getElementById('agency-usage-tbody').innerHTML = slice.map(r => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-md font-label text-midnight">${r.agency}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-deep-navy">${r.provider}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${Math.round(r.total * scale).toLocaleString()}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono text-on-success-tint tabular-nums">${Math.round(r.success * scale).toLocaleString()}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono text-error tabular-nums">${Math.round(r.failed * scale).toLocaleString()}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${Math.round(r.inputTokens * scale).toLocaleString()}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${Math.round(r.outputTokens * scale).toLocaleString()}</td>
+          <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${r.avgSec}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${r.lastActivity}</td>
+          <td class="py-gutter-sm px-gutter-md text-right">
+            <button type="button" onclick="openAgencyDrawer('${r.agency}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white transition-colors">View Details</button>
+          </td>
+        </tr>
+      `).join('');
+
+      renderLogTable();
+    }
+
+    function renderLogTable() {
+      const prov = document.getElementById('header-provider-filter').value;
+      const agencyScope = document.getElementById('scope-agency-filter').value;
+      const model = document.getElementById('log-model-filter').value;
+      const type = document.getElementById('log-type-filter').value;
+      const status = document.getElementById('log-status-filter').value;
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+
+      const filtered = REQUEST_LOGS.filter(l => {
+        if (prov !== 'ALL' && l.provider !== prov) return false;
+        if (agencyScope !== 'ALL' && l.agency !== agencyScope) return false;
+        if (model !== 'ALL' && l.model !== model) return false;
+        if (type !== 'ALL' && l.type !== type) return false;
+        if (status !== 'ALL' && l.status !== status) return false;
+        if (q && !l.id.toLowerCase().includes(q) && !l.agency.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (logPage > totalPages) logPage = totalPages;
+      if (logPage < 1) logPage = 1;
+      const slice = filtered.slice((logPage - 1) * pageSize, logPage * pageSize);
+
+      document.getElementById('log-count').textContent = `Showing ${filtered.length} logs`;
+      document.getElementById('log-pagination-info').textContent = `Page ${logPage} of ${totalPages}`;
+      document.getElementById('log-prev-btn').disabled = logPage <= 1;
+      document.getElementById('log-next-btn').disabled = logPage >= totalPages;
+
+      document.getElementById('request-logs-tbody').innerHTML = slice.length ? slice.map(l => {
+        const sCls = l.status === 'Success'
+          ? 'bg-success-tint text-on-success-tint'
+          : l.status === 'Timeout'
+            ? 'bg-warning-tint text-on-warning-tint'
+            : 'bg-error text-on-error';
+        return `
+          <tr class="hover:bg-cloud-white/60 transition-colors">
+            <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-royal-blue">${l.id}</td>
+            <td class="py-gutter-sm px-gutter-md text-midnight">${l.agency}</td>
+            <td class="py-gutter-sm px-gutter-md text-deep-navy">${l.provider}</td>
+            <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${l.model}</td>
+            <td class="py-gutter-sm px-gutter-md">${l.type}</td>
+            <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${l.inTok} / ${l.outTok}</td>
+            <td class="py-gutter-sm px-gutter-md text-right font-mono tabular-nums">${l.time}</td>
+            <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${sCls}">${l.status}</span></td>
+            <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-slate-gray">${l.ts}</td>
+            <td class="py-gutter-sm px-gutter-md text-right">
+              <button type="button" onclick="openMetadataDrawer('${l.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white transition-colors">View Metadata</button>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="10" class="py-gutter-lg text-center text-slate-gray">No request logs match the active filters.</td></tr>`;
+    }
+
+    function renderFailures() {
+      document.getElementById('failure-events-list').innerHTML = FAILURES.map(f => `
+        <div class="p-gutter-sm flex flex-col gap-1">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-mono text-label-sm text-royal-blue">${f.reqId}</span>
+              <span class="font-body text-label-md text-midnight">${f.provider}</span>
+              <span class="px-gutter-xs py-0.5 rounded bg-warning-tint text-on-warning-tint font-mono text-label-sm">${f.category}</span>
+            </div>
+            <span class="font-mono text-label-sm text-slate-gray">${f.ts}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-slate-gray">${f.msg}</span>
+            <button type="button" onclick="openMetadataDrawer('${f.reqId}')" class="font-body text-label-sm text-royal-blue hover:underline">${f.retry} · Diagnostics</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAgencyDrawer(name) {
+      const a = AGENCY_USAGE.find(x => x.agency === name);
+      if (!a) return;
+      document.getElementById('drawer-eyebrow').textContent = 'AGENCY AI USAGE DETAILS';
+      document.getElementById('drawer-title').textContent = a.agency;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Total Requests</span><div class="font-headline text-title-lg text-midnight tabular-nums">${a.total.toLocaleString()}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Provider</span><div class="font-headline text-title-lg text-royal-blue">${a.provider}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Input Tokens</span><div class="font-headline text-title-md text-midnight tabular-nums">${a.inputTokens.toLocaleString()}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Output Tokens</span><div class="font-headline text-title-md text-midnight tabular-nums">${a.outputTokens.toLocaleString()}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Successful</span><div class="font-headline text-title-md text-on-success-tint tabular-nums">${a.success.toLocaleString()}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Failed</span><div class="font-headline text-title-md text-error tabular-nums">${a.failed.toLocaleString()}</div></div>
+        </div>
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Response Time &amp; Failure History</h3>
+          <p class="font-body text-body-sm text-slate-gray">Average latency: <strong>${a.avgSec}</strong>. Last activity: <strong>${a.lastActivity} UTC</strong>.</p>
+          <p class="font-body text-body-sm text-slate-gray">Private conversation transcripts and customer PII are isolated from Platform Admin telemetry.</p>
+        </div>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+
+    function openProviderDrawer(id) {
+      const p = PROVIDERS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('drawer-eyebrow').textContent = 'PROVIDER PERFORMANCE DETAILS';
+      document.getElementById('drawer-title').textContent = `${p.name} (${p.model})`;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Status</span><div class="font-headline text-title-md text-midnight">${p.status}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Total Requests</span><div class="font-headline text-title-md text-midnight tabular-nums">${p.total.toLocaleString()}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Avg Response</span><div class="font-headline text-title-md text-midnight tabular-nums">${p.avgSec}</div></div>
+          <div class="p-gutter-sm rounded border border-border"><span class="font-body text-label-sm text-slate-gray">Failed Requests</span><div class="font-headline text-title-md text-error tabular-nums">${p.failed.toLocaleString()}</div></div>
+        </div>
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Token Consumption (Reported)</h3>
+          <p class="font-body text-body-sm text-slate-gray">Input: <strong>${p.inputM}M</strong> tokens · Output: <strong>${p.outputM}M</strong> tokens</p>
+          <p class="font-body text-body-sm text-slate-gray">Last health check: ${p.lastCheck}. API keys and secret credentials are stored in vault and never exposed.</p>
+        </div>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+
+    function openMetadataDrawer(reqId) {
+      const log = REQUEST_LOGS.find(x => x.id === reqId) || { id: reqId, agency: 'Marina Crest Homes', provider: 'Google Gemini', model: 'gemini-2.0-flash', type: 'Summary', inTok: 520, outTok: 0, time: '8.00s', status: 'Timeout', ts: '2026-12-13 10:28:05' };
+      document.getElementById('drawer-eyebrow').textContent = 'OPERATIONAL METADATA';
+      document.getElementById('drawer-title').textContent = log.id;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-deep-navy shrink-0" aria-hidden="true">shield_lock</span>
+          <p class="font-body text-body-sm text-slate-gray">Operational metadata only. Prompt text, customer conversation history, and API credentials are excluded.</p>
+        </div>
+        <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Agency</span><span class="text-midnight">${log.agency}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Provider / Model</span><span class="font-mono text-midnight">${log.provider} · ${log.model}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Request Type</span><span class="text-midnight">${log.type}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Tokens (In / Out)</span><span class="font-mono text-midnight">${log.inTok} / ${log.outTok}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Response Time</span><span class="font-mono text-midnight">${log.time}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Status</span><span class="font-mono text-midnight">${log.status}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Timestamp</span><span class="font-mono text-slate-gray">${log.ts} UTC</span></div>
+        </div>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('details-drawer').hidden = true;
+    }
+
+    function saveLimits(e) {
+      e.preventDefault();
+      showToast('Platform and agency AI usage thresholds saved.');
+    }
+
+    function renderAll() {
+      const scale = RANGE_SCALE[document.getElementById('date-range-select').value] || 1;
+      const rows = getFilteredAgencyRows();
+      renderKpis(rows, scale);
+      renderCharts();
+      renderProviderCards(document.getElementById('view-state-select').value === 'provider-unavailable');
+      renderTables();
+      renderFailures();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('export-menu');
+      const btn = document.getElementById('export-menu-btn');
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
