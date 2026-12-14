@@ -1,0 +1,1474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-08 — Lead Assignment — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <a href="../omraya-chatbot/OmrayaChatbot.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </a>
+            <a href="OmrayaLeadAssignment.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Follow-ups schedule module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </button>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <button type="button" onclick="showToast(&#39;Agents directory module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Reports &amp; Analytics module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </button>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="showToast(&#39;Workspace Settings module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Workspace</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Assignments</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search leads by name, phone, email, or OMR ID..." aria-label="Global search" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN">Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN" selected>Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;3 unassigned high-priority leads require routing.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;Select one or more leads to assign manually, or use Auto Assign to preview rule-based matches.&#39;)" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 3. PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Lead Assignment</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Assign property inquiries to agents and manage team workloads.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="rules-btn" type="button" onclick="openRulesModal()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Assignment Rules</span>
+            </button>
+
+            <button id="history-header-btn" type="button" onclick="switchWorkspaceTab(&#39;history&#39;)" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md">Assignment History</span>
+            </button>
+
+            <button id="auto-assign-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openAutoAssignModal()" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md">Auto Assign</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- RBAC Permission Banner (shown when role is Real Estate Agent) -->
+        <div id="rbac-banner" hidden class="p-gutter-md rounded-lg bg-warning-tint border border-border flex items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-warning-tint shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">lock</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-warning-tint">Permission Denied for Assignment Changes</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-tint">Your current role (Real Estate Agent) has read-only access to the assignment queue. Switch to Agency Admin or Sales Manager to assign or reassign leads.</span>
+            </div>
+          </div>
+          <button type="button" onclick="setRole(&#39;AGENCY_ADMIN&#39;)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy shrink-0 hover:bg-cloud-white">
+            Switch to Admin
+          </button>
+        </div>
+
+        <!-- 4. ASSIGNMENT SUMMARY CARDS -->
+        <section aria-label="Assignment Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Unassigned Leads</span>
+              <span class="material-symbols-outlined text-title-md text-on-warning-tint" aria-hidden="true">person_remove</span>
+            </div>
+            <div id="card-unassigned-value" class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="sum-unassigned" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Awaiting agent</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Assigned Today</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">task_alt</span>
+            </div>
+            <div id="card-assigned-value" class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="sum-assigned-today" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">6</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Updated live</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Pending Assignments</span>
+              <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">pending_actions</span>
+            </div>
+            <div id="card-pending-value" class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="sum-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">2</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">SLA review</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Active Agents</span>
+              <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">support_agent</span>
+            </div>
+            <div id="card-agents-value" class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="sum-active-agents" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">5</span>
+              <span id="sum-total-agents" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">of 6 total</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORKSPACE TABS & DATA STATE CONTROLS -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+          <div role="tablist" aria-label="Assignment views" class="flex items-center gap-gutter-sm">
+            <button id="tab-queue" role="tab" aria-selected="true" type="button" onclick="switchWorkspaceTab(&#39;queue&#39;)" class="h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-deep-navy text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+              <span>Assignment Queue</span>
+              <span id="tab-queue-count" class="px-gutter-sm py-0.5 rounded-full bg-navy-surface text-cyan-glow font-mono text-label-sm">10</span>
+            </button>
+
+            <button id="tab-history" role="tab" aria-selected="false" type="button" onclick="switchWorkspaceTab(&#39;history&#39;)" class="h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span>Assignment History</span>
+              <span id="tab-history-count" class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-deep-navy font-mono text-label-sm">5</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="data-state-select" data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">DATA STATE</label>
+            <select id="data-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="ready" selected>Connected (Demo Records)</option>
+              <option value="loading">Loading State</option>
+              <option value="empty">Empty Queue State</option>
+              <option value="error">API Error State</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <section id="state-loading" hidden aria-live="polite" class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center animate-pulse">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Loading Lead Assignment Queue...</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Fetching unassigned inquiries, agent availability, and active routing rules for your agency.</p>
+          </div>
+        </section>
+
+        <!-- ERROR STATE -->
+        <section id="state-error" hidden aria-live="assertive" class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Unable to Load Assignment Data</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">The assignment service timed out while retrieving team workloads. Check your connection and retry.</p>
+          </div>
+          <button type="button" onclick="retryDataLoad()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+            Retry Connection
+          </button>
+        </section>
+
+        <!-- QUEUE VIEW -->
+        <div id="view-queue" class="flex flex-col gap-gutter-md">
+
+          <!-- FILTER & SEARCH TOOLBAR -->
+          <section class="bg-pure-white border border-border rounded-lg p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-gutter-sm">
+              <div class="relative md:col-span-2">
+                <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="queue-search" type="search" placeholder="Search name, phone, email, or Lead ID..." aria-label="Search leads" class="h-10 w-full pl-10 pr-gutter-md rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              </div>
+
+              <select id="filter-assignment" aria-label="Filter by assignment status" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="all">Assignment: All</option>
+                <option value="unassigned">Unassigned Only</option>
+                <option value="assigned">Assigned Only</option>
+                <option value="pending">Pending SLA</option>
+              </select>
+
+              <select id="filter-priority" aria-label="Filter by priority" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="all">Priority: All</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+
+              <select id="filter-location" aria-label="Filter by location" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="all">Location: All Dubai</option>
+                <option value="Dubai Marina">Dubai Marina</option>
+                <option value="Downtown Dubai">Downtown Dubai</option>
+                <option value="Palm Jumeirah">Palm Jumeirah</option>
+                <option value="Business Bay">Business Bay</option>
+                <option value="Dubai Hills Estate">Dubai Hills Estate</option>
+                <option value="JVC">JVC</option>
+              </select>
+
+              <select id="filter-property-type" aria-label="Filter by property type" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="all">Property: All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Off-Plan">Off-Plan</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Sort by:</span>
+                <select id="sort-select" aria-label="Sort leads" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="priority">Priority (High to Low)</option>
+                  <option value="score">Lead Score (Highest)</option>
+                  <option value="budget">Budget (Highest AED)</option>
+                  <option value="date">Created Date (Newest)</option>
+                </select>
+                <button type="button" onclick="resetFilters()" class="h-9 px-gutter-sm rounded text-royal-blue font-body text-label-md hover:bg-blue-tint transition-colors">
+                  Reset Filters
+                </button>
+              </div>
+
+              <!-- Bulk Action Bar -->
+              <div id="bulk-bar" hidden class="flex flex-wrap items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-blue-tint border border-border">
+                <span id="bulk-count-label" data-design-text-token="label-md" class="font-body text-label-md text-on-blue-tint">0 selected</span>
+                <button id="bulk-assign-btn" type="button" onclick="openBulkAssignDrawer()" class="h-8 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+                  Assign Selected
+                </button>
+                <button type="button" onclick="clearSelection()" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- LEAD ASSIGNMENT TABLE (Desktop) -->
+          <section class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+            <div class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-cloud-white border-b border-border">
+                  <tr>
+                    <th class="py-gutter-sm px-gutter-md w-10">
+                      <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible leads" onchange="toggleSelectAll(this.checked)" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+                    </th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Lead ID</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Customer</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Property Type</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Location</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Budget</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Priority</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Lead Score</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Current Agent</th>
+                    <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Created</th>
+                    <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase tracking-wider text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-table-body" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+
+            <!-- MOBILE / TABLET CARD LIST -->
+            <div id="leads-mobile-list" class="lg:hidden divide-y divide-border"></div>
+
+            <!-- EMPTY STATE -->
+            <div id="queue-empty-state" hidden class="p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+              <div class="w-12 h-12 rounded-full bg-cloud-white border border-border text-slate-gray flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inbox</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">No Matching Leads in Queue</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Adjust your search or filter criteria to view leads, or switch back to connected demo records.</p>
+              </div>
+              <button type="button" onclick="resetFilters(); setViewState(&#39;ready&#39;); document.getElementById(&#39;data-state-select&#39;).value=&#39;ready&#39;;" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+                Reset Filters
+              </button>
+            </div>
+
+            <!-- PAGINATION -->
+            <div id="queue-pagination" class="px-gutter-md py-gutter-sm bg-cloud-white border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <span id="pagination-info" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Showing 1–6 of 10 leads</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="prev-page-btn" type="button" onclick="changePage(-1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">
+                  Previous
+                </button>
+                <span id="page-indicator" data-design-text-token="label-md" class="px-gutter-sm font-body text-label-md text-midnight">Page 1 of 2</span>
+                <button id="next-page-btn" type="button" onclick="changePage(1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">
+                  Next
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ASSIGNMENT HISTORY VIEW -->
+        <section id="view-history" hidden class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+          <div class="p-gutter-md lg:p-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Assignment Audit History</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Complete log of manual, bulk, and automatic lead routing across your agency.</p>
+            </div>
+            <button type="button" onclick="switchWorkspaceTab(&#39;queue&#39;)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+              Back to Queue
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-cloud-white border-b border-border">
+                <tr>
+                  <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase tracking-wider">Lead ID</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Customer</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Previous Agent</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">New Agent</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Assigned By</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Date &amp; Time</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Type</th>
+                  <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase tracking-wider">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- RIGHT-SIDE ASSIGN / REASSIGN AGENT DRAWER -->
+  <div id="assign-drawer-backdrop" hidden onclick="closeAssignDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="assign-drawer" hidden aria-label="Assign Agent Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-royal-blue" aria-hidden="true">assignment_ind</span>
+        <h2 id="drawer-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Assign Lead to Agent</h2>
+      </div>
+      <button type="button" onclick="closeAssignDrawer()" aria-label="Close panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Selected Lead Summary -->
+      <section class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-deep-navy uppercase">Selected Inquiry</span>
+          <span id="drawer-lead-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-royal-blue">OMR-1042</span>
+        </div>
+        <div id="drawer-single-summary" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="drawer-customer-name" data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Khalid Al Harbi</span>
+            <span id="drawer-lead-score" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">AI Score 94</span>
+          </div>
+          <p id="drawer-requirements" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">3BR Penthouse • Palm Jumeirah • AED 14.5M</p>
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+            <span id="drawer-priority-badge" class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">High Priority</span>
+            <span id="drawer-current-agent-badge" class="px-gutter-sm py-0.5 rounded-full bg-pure-white border border-border text-deep-navy font-body text-label-sm">Unassigned</span>
+          </div>
+        </div>
+        <div id="drawer-bulk-summary" hidden class="flex flex-col gap-gutter-xs">
+          <span id="drawer-bulk-count" data-design-text-token="title-md" class="font-headline text-title-md text-midnight">3 Leads Selected</span>
+          <p id="drawer-bulk-ids" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">OMR-1042, OMR-1044, OMR-1048</p>
+        </div>
+      </section>
+
+      <!-- Agent Search & List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <label for="agent-search-input" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Select Real Estate Agent</label>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Sorted by availability</span>
+        </div>
+
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="agent-search-input" type="search" placeholder="Filter agents by name, specialty, or email..." oninput="renderAgentList()" class="h-10 w-full pl-10 pr-gutter-md rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+        </div>
+
+        <div id="agent-list-container" class="flex flex-col gap-gutter-sm max-h-72 overflow-y-auto pr-1"></div>
+
+        <div id="agent-empty-state" hidden class="p-gutter-md rounded-lg border border-border bg-cloud-white text-center">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">No matching agents found. Try another search term.</span>
+        </div>
+
+        <div id="agent-unavailable-warning" hidden class="p-gutter-sm rounded bg-warning-tint border border-border flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-on-warning-tint shrink-0" aria-hidden="true">warning</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-tint">This agent is currently unavailable / on leave. Please select an active agent.</span>
+        </div>
+      </section>
+
+      <!-- Optional Assignment Notes -->
+      <section class="flex flex-col gap-gutter-xs">
+        <label for="assignment-notes" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Assignment Notes (Optional)</label>
+        <textarea id="assignment-notes" rows="3" placeholder="Add context for the receiving agent (e.g., preferred viewing window, financing status)..." class="w-full p-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></textarea>
+      </section>
+
+      <!-- Validation Error -->
+      <div id="drawer-validation-error" hidden class="p-gutter-sm rounded bg-error text-on-error flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+        <span id="drawer-validation-text" data-design-text-token="body-sm" class="font-body text-body-sm">Please select an active agent before confirming.</span>
+      </div>
+    </div>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm shrink-0">
+      <button type="button" onclick="closeAssignDrawer()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+        Cancel
+      </button>
+      <button id="confirm-assign-btn" type="button" onclick="requestAssignmentConfirmation()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+        Confirm Assignment
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div id="confirm-dialog-backdrop" hidden class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="confirm-dialog-title" data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Confirm Lead Assignment</h3>
+          <p id="confirm-dialog-message" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Are you sure you want to assign this lead?</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="closeConfirmDialog()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+          Go Back
+        </button>
+        <button type="button" onclick="executeConfirmedAssignment()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+          Confirm &amp; Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO ASSIGN MODAL (With Rule Matching + Preview Before Confirmation) -->
+  <div id="auto-assign-backdrop" hidden class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="auto-assign-title" class="w-full max-w-2xl bg-pure-white border border-border rounded-lg shadow-xl flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">auto_awesome</span>
+          <h2 id="auto-assign-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Auto Assign Preview</h2>
+        </div>
+        <button type="button" onclick="closeAutoAssignModal()" aria-label="Close Auto Assign modal" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-wrap items-center gap-gutter-md">
+          <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-midnight">
+            <input id="rule-match-location" type="checkbox" checked onchange="renderAutoAssignPreview()" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+            <span>Match Location Specialty</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-midnight">
+            <input id="rule-match-property" type="checkbox" checked onchange="renderAutoAssignPreview()" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+            <span>Match Property Type</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-midnight">
+            <input id="rule-balance-load" type="checkbox" checked onchange="renderAutoAssignPreview()" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+            <span>Balance Workload (Max 14 leads)</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Proposed Assignments (Review Before Confirming)</span>
+          <div id="auto-assign-preview-list" class="divide-y divide-border border border-border rounded-lg overflow-hidden"></div>
+        </div>
+      </div>
+
+      <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-between gap-gutter-sm shrink-0">
+        <span id="auto-assign-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">4 unassigned leads matched</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="closeAutoAssignModal()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+            Cancel
+          </button>
+          <button id="confirm-auto-assign-btn" type="button" onclick="confirmAutoAssign()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+            Confirm Auto-Assign
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSIGNMENT RULES MODAL -->
+  <div id="rules-backdrop" hidden class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="rules-modal-title" class="w-full max-w-lg bg-pure-white border border-border rounded-lg shadow-xl flex flex-col">
+      <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-royal-blue" aria-hidden="true">tune</span>
+          <h2 id="rules-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Assignment Routing Rules</h2>
+        </div>
+        <button type="button" onclick="closeRulesModal()" aria-label="Close rules modal" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">District &amp; Community Matching</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Route Palm Jumeirah, Downtown, and Marina inquiries to area specialists.</span>
+          </div>
+          <input type="checkbox" checked aria-label="District matching" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+        </div>
+
+        <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">High-Budget Luxury Priority (&gt; AED 10M)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Escalate luxury inquiries directly to Senior Private Client Advisors.</span>
+          </div>
+          <input type="checkbox" checked aria-label="High budget priority" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+        </div>
+
+        <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Workload Cap &amp; Availability Guard</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Exclude agents marked On Leave or at 14+ active leads from auto-routing.</span>
+          </div>
+          <input type="checkbox" checked aria-label="Workload cap" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20">
+        </div>
+      </div>
+
+      <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeRulesModal()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+          Close
+        </button>
+        <button type="button" onclick="closeRulesModal(); showToast(&#39;Assignment routing rules saved.&#39;);" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+          Save Rules
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-lg bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+  </div>
+
+  <script>
+    const agents = [
+      { id: 'ag-1', name: 'Nadia Mansour', initials: 'NM', email: 'nadia.mansour@omraya.ae', specialties: ['Palm Jumeirah', 'Dubai Marina', 'Penthouse', 'Apartment'], activeLeads: 8, maxLeads: 14, status: 'Available' },
+      { id: 'ag-2', name: 'Tariq Al Hashimi', initials: 'TH', email: 'tariq.hashimi@omraya.ae', specialties: ['Downtown Dubai', 'Business Bay', 'Apartment', 'Off-Plan'], activeLeads: 10, maxLeads: 14, status: 'Available' },
+      { id: 'ag-3', name: 'Sanaa Al Khoury', initials: 'SK', email: 'sanaa.khoury@omraya.ae', specialties: ['Dubai Hills Estate', 'Palm Jumeirah', 'Villa', 'Townhouse'], activeLeads: 6, maxLeads: 14, status: 'Available' },
+      { id: 'ag-4', name: 'Omar Farooq', initials: 'OF', email: 'omar.farooq@omraya.ae', specialties: ['JVC', 'Business Bay', 'Apartment', 'Off-Plan'], activeLeads: 13, maxLeads: 14, status: 'Busy' },
+      { id: 'ag-5', name: 'Elena Petrova', initials: 'EP', email: 'elena.petrova@omraya.ae', specialties: ['Dubai Marina', 'Downtown Dubai', 'Penthouse', 'Apartment'], activeLeads: 7, maxLeads: 14, status: 'Available' },
+      { id: 'ag-6', name: 'Rami Haddad', initials: 'RH', email: 'rami.haddad@omraya.ae', specialties: ['Dubai Hills Estate', 'Villa', 'Townhouse'], activeLeads: 5, maxLeads: 14, status: 'Unavailable' }
+    ];
+
+    let leads = [
+      { id: 'OMR-1042', name: 'Khalid Al Harbi', phone: '+971 50 482 1903', email: 'khalid.harbi@emirates.ae', propertyType: 'Penthouse', location: 'Palm Jumeirah', budgetAed: 14500000, budgetLabel: 'AED 14.5M', priority: 'High', score: 94, agentId: null, status: 'Qualified', pending: true, createdDate: '2026-12-13' },
+      { id: 'OMR-1044', name: 'Sophia Lindqvist', phone: '+971 52 910 3381', email: 's.lindqvist@nordiccap.se', propertyType: 'Apartment', location: 'Downtown Dubai', budgetAed: 5200000, budgetLabel: 'AED 5.2M', priority: 'High', score: 91, agentId: null, status: 'Qualified', pending: true, createdDate: '2026-12-13' },
+      { id: 'OMR-1045', name: 'Faisal Al Qasimi', phone: '+971 55 318 7740', email: 'faisal.q@sharjahinv.ae', propertyType: 'Villa', location: 'Dubai Hills Estate', budgetAed: 11800000, budgetLabel: 'AED 11.8M', priority: 'High', score: 89, agentId: 'ag-3', status: 'Contacted', pending: false, createdDate: '2026-12-13' },
+      { id: 'OMR-1048', name: 'Amina Benali', phone: '+971 58 640 2219', email: 'amina.benali@casagroup.ma', propertyType: 'Apartment', location: 'Dubai Marina', budgetAed: 3400000, budgetLabel: 'AED 3.4M', priority: 'Medium', score: 82, agentId: null, status: 'New', pending: false, createdDate: '2026-12-12' },
+      { id: 'OMR-1049', name: 'Marcus Sterling', phone: '+971 50 773 8842', email: 'm.sterling@sterlinguk.co.uk', propertyType: 'Off-Plan', location: 'Business Bay', budgetAed: 2650000, budgetLabel: 'AED 2.65M', priority: 'Medium', score: 78, agentId: 'ag-2', status: 'Viewing Scheduled', pending: false, createdDate: '2026-12-12' },
+      { id: 'OMR-1051', name: 'Zainab Al Suwaidi', phone: '+971 56 204 9180', email: 'zainab.suwaidi@adventures.ae', propertyType: 'Townhouse', location: 'Dubai Hills Estate', budgetAed: 4900000, budgetLabel: 'AED 4.9M', priority: 'Medium', score: 80, agentId: 'ag-3', status: 'Qualified', pending: false, createdDate: '2026-12-12' },
+      { id: 'OMR-1053', name: 'Daniel Chen', phone: '+971 54 391 0045', email: 'd.chen@pacificventures.sg', propertyType: 'Apartment', location: 'JVC', budgetAed: 1450000, budgetLabel: 'AED 1.45M', priority: 'Low', score: 65, agentId: null, status: 'New', pending: false, createdDate: '2026-12-11' },
+      { id: 'OMR-1054', name: 'Noora Al Maktoum', phone: '+971 50 119 4520', email: 'noora.m@dubaifamilyoffice.ae', propertyType: 'Penthouse', location: 'Downtown Dubai', budgetAed: 19000000, budgetLabel: 'AED 19.0M', priority: 'High', score: 96, agentId: 'ag-5', status: 'Viewing Scheduled', pending: false, createdDate: '2026-12-11' },
+      { id: 'OMR-1056', name: 'Vikram Mehta', phone: '+971 52 845 6123', email: 'vikram@mehtaholdings.in', propertyType: 'Off-Plan', location: 'Dubai Marina', budgetAed: 2900000, budgetLabel: 'AED 2.9M', priority: 'Medium', score: 74, agentId: 'ag-1', status: 'Contacted', pending: false, createdDate: '2026-12-10' },
+      { id: 'OMR-1059', name: 'Claire Beaumont', phone: '+971 55 602 3398', email: 'claire.b@parisestate.fr', propertyType: 'Villa', location: 'Palm Jumeirah', budgetAed: 22500000, budgetLabel: 'AED 22.5M', priority: 'High', score: 93, agentId: 'ag-1', status: 'Qualified', pending: false, createdDate: '2026-12-10' }
+    ];
+
+    let assignmentHistory = [
+      { leadId: 'OMR-1059', customer: 'Claire Beaumont', prevAgent: 'Unassigned', newAgent: 'Nadia Mansour', assignedBy: 'Layla Al Mansoori', date: '2026-12-13 09:40', type: 'Manual', notes: 'Ultra-prime Palm villa specialist.' },
+      { leadId: 'OMR-1054', customer: 'Noora Al Maktoum', prevAgent: 'Tariq Al Hashimi', newAgent: 'Elena Petrova', assignedBy: 'Layla Al Mansoori', date: '2026-12-13 09:15', type: 'Reassign', notes: 'Downtown penthouse viewing confirmed.' },
+      { leadId: 'OMR-1045', customer: 'Faisal Al Qasimi', prevAgent: 'Unassigned', newAgent: 'Sanaa Al Khoury', assignedBy: 'OMRAYA Auto-Assign', date: '2026-12-13 08:50', type: 'Auto-Assign', notes: 'Matched Dubai Hills Villa rule.' },
+      { leadId: 'OMR-1051', customer: 'Zainab Al Suwaidi', prevAgent: 'Unassigned', newAgent: 'Sanaa Al Khoury', assignedBy: 'OMRAYA Auto-Assign', date: '2026-12-12 17:22', type: 'Auto-Assign', notes: 'Matched Dubai Hills Townhouse rule.' },
+      { leadId: 'OMR-1049', customer: 'Marcus Sterling', prevAgent: 'Unassigned', newAgent: 'Tariq Al Hashimi', assignedBy: 'Layla Al Mansoori', date: '2026-12-12 15:05', type: 'Manual', notes: 'Business Bay off-plan investor.' }
+    ];
+
+    let assignedTodayCount = 6;
+    let currentRole = 'AGENCY_ADMIN';
+    let currentViewState = 'ready';
+    let currentTab = 'queue';
+    let currentPage = 1;
+    const pageSize = 6;
+    let selectedLeadIds = new Set();
+    let drawerLeadIds = [];
+    let selectedAgentId = null;
+    let desktopCollapsed = false;
+    let toastTimer = null;
+
+    function getAgentById(id) {
+      return agents.find(a => a.id === id) || null;
+    }
+
+    function openMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.remove('-translate-x-full');
+      bd.hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.add('-translate-x-full');
+      bd.hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      if (desktopCollapsed) {
+        sb.classList.remove('w-[250px]');
+        sb.classList.add('w-[76px]');
+        labels.forEach(el => el.classList.add('hidden'));
+      } else {
+        sb.classList.add('w-[250px]');
+        sb.classList.remove('w-[76px]');
+        labels.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.hidden = true; }, 3500);
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('role-switcher').value = role;
+      const roleLabels = {
+        PLATFORM_ADMIN: 'Platform Admin',
+        AGENCY_ADMIN: 'Agency Admin',
+        SALES_MANAGER: 'Sales Manager',
+        REAL_ESTATE_AGENT: 'Real Estate Agent'
+      };
+      document.getElementById('sidebar-role-label').textContent = roleLabels[role] || 'Agency Admin';
+      const isAgent = role === 'REAL_ESTATE_AGENT';
+      document.getElementById('rbac-banner').hidden = !isAgent;
+      document.getElementById('auto-assign-btn').disabled = isAgent;
+      document.getElementById('auto-assign-btn').classList.toggle('opacity-50', isAgent);
+      renderAll();
+    }
+
+    document.getElementById('role-switcher').addEventListener('change', (e) => setRole(e.target.value));
+
+    function setViewState(state) {
+      currentViewState = state;
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-error').hidden = state !== 'error';
+
+      if (state === 'loading' || state === 'error') {
+        document.getElementById('view-queue').hidden = true;
+        document.getElementById('view-history').hidden = true;
+      } else {
+        switchWorkspaceTab(currentTab);
+      }
+    }
+
+    function retryDataLoad() {
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+      showToast('Assignment queue reconnected.');
+    }
+
+    function switchWorkspaceTab(tab) {
+      currentTab = tab;
+      if (currentViewState === 'loading' || currentViewState === 'error') return;
+
+      const isQueue = tab === 'queue';
+      document.getElementById('view-queue').hidden = !isQueue;
+      document.getElementById('view-history').hidden = isQueue;
+
+      const tabQ = document.getElementById('tab-queue');
+      const tabH = document.getElementById('tab-history');
+      tabQ.setAttribute('aria-selected', String(isQueue));
+      tabH.setAttribute('aria-selected', String(!isQueue));
+
+      if (isQueue) {
+        tabQ.className = 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-deep-navy text-on-deep-navy transition-colors';
+        tabH.className = 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors';
+      } else {
+        tabH.className = 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-deep-navy text-on-deep-navy transition-colors';
+        tabQ.className = 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors';
+      }
+    }
+
+    function getFilteredLeads() {
+      if (currentViewState === 'empty') return [];
+      const q = (document.getElementById('queue-search').value || document.getElementById('global-search').value || '').trim().toLowerCase();
+      const fAssign = document.getElementById('filter-assignment').value;
+      const fPrio = document.getElementById('filter-priority').value;
+      const fLoc = document.getElementById('filter-location').value;
+      const fType = document.getElementById('filter-property-type').value;
+      const sortBy = document.getElementById('sort-select').value;
+
+      let list = leads.filter(l => {
+        if (q) {
+          const hay = `${l.id} ${l.name} ${l.phone} ${l.email} ${l.location}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (fAssign === 'unassigned' && l.agentId !== null) return false;
+        if (fAssign === 'assigned' && l.agentId === null) return false;
+        if (fAssign === 'pending' && !l.pending) return false;
+        if (fPrio !== 'all' && l.priority !== fPrio) return false;
+        if (fLoc !== 'all' && l.location !== fLoc) return false;
+        if (fType !== 'all' && l.propertyType !== fType) return false;
+        return true;
+      });
+
+      const prioRank = { High: 3, Medium: 2, Low: 1 };
+      list.sort((a, b) => {
+        if (sortBy === 'priority') return prioRank[b.priority] - prioRank[a.priority] || b.score - a.score;
+        if (sortBy === 'score') return b.score - a.score;
+        if (sortBy === 'budget') return b.budgetAed - a.budgetAed;
+        return b.createdDate.localeCompare(a.createdDate);
+      });
+      return list;
+    }
+
+    function priorityBadge(priority) {
+      if (priority === 'High') return '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">High</span>';
+      if (priority === 'Medium') return '<span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">Medium</span>';
+      return '<span class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-slate-gray font-body text-label-sm">Low</span>';
+    }
+
+    function renderSummaryCards() {
+      const unassigned = leads.filter(l => l.agentId === null).length;
+      const pending = leads.filter(l => l.pending).length;
+      const activeAg = agents.filter(a => a.status !== 'Unavailable').length;
+      document.getElementById('sum-unassigned').textContent = unassigned;
+      document.getElementById('sum-assigned-today').textContent = assignedTodayCount;
+      document.getElementById('sum-pending').textContent = pending;
+      document.getElementById('sum-active-agents').textContent = activeAg;
+      document.getElementById('sum-total-agents').textContent = `of ${agents.length} total`;
+      document.getElementById('tab-queue-count').textContent = leads.length;
+      document.getElementById('tab-history-count').textContent = assignmentHistory.length;
+    }
+
+    function renderQueue() {
+      const filtered = getFilteredLeads();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('leads-table-body');
+      const mobileList = document.getElementById('leads-mobile-list');
+      const emptyEl = document.getElementById('queue-empty-state');
+      const pagEl = document.getElementById('queue-pagination');
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyEl.hidden = false;
+        pagEl.hidden = true;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      pagEl.hidden = false;
+      const isAgentRole = currentRole === 'REAL_ESTATE_AGENT';
+
+      tbody.innerHTML = pageItems.map(lead => {
+        const agent = getAgentById(lead.agentId);
+        const checked = selectedLeadIds.has(lead.id) ? 'checked' : '';
+        const agentCell = agent
+          ? `<div class="flex items-center gap-gutter-xs"><span class="w-7 h-7 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm shrink-0">${agent.initials}</span><span class="font-body text-body-sm text-midnight">${agent.name}</span></div>`
+          : `<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">Unassigned</span>`;
+
+        const actionBtn = isAgentRole
+          ? `<span class="font-body text-body-sm text-slate-gray">Read-only</span>`
+          : (agent
+            ? `<button type="button" onclick="openSingleAssignDrawer('${lead.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">Reassign</button>`
+            : `<button type="button" onclick="openSingleAssignDrawer('${lead.id}')" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Assign</button>`);
+
+        return `
+          <tr class="hover:bg-cloud-white/60 transition-colors">
+            <td class="py-gutter-sm px-gutter-md">
+              <input type="checkbox" ${checked} aria-label="Select ${lead.id}" onchange="toggleLeadSelection('${lead.id}', this.checked)" class="w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20" />
+            </td>
+            <td class="py-gutter-sm px-gutter-sm">
+              <a href="../omraya-lead-details/OmrayaLeadDetails.html" class="font-mono text-mono-md text-royal-blue hover:underline">${lead.id}</a>
+            </td>
+            <td class="py-gutter-sm px-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-midnight">${lead.name}</span>
+                <span class="font-body text-body-sm text-slate-gray">${lead.phone}</span>
+              </div>
+            </td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${lead.propertyType}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${lead.location}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-label-md text-midnight tabular-nums">${lead.budgetLabel}</td>
+            <td class="py-gutter-sm px-gutter-sm">${priorityBadge(lead.priority)}</td>
+            <td class="py-gutter-sm px-gutter-sm">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm tabular-nums">${lead.score}/100</span>
+            </td>
+            <td class="py-gutter-sm px-gutter-sm">${agentCell}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-slate-gray tabular-nums">${lead.createdDate}</td>
+            <td class="py-gutter-sm px-gutter-md text-right">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = pageItems.map(lead => {
+        const agent = getAgentById(lead.agentId);
+        const checked = selectedLeadIds.has(lead.id) ? 'checked' : '';
+        const actionBtn = isAgentRole
+          ? `<span class="font-body text-body-sm text-slate-gray">Read-only</span>`
+          : (agent
+            ? `<button type="button" onclick="openSingleAssignDrawer('${lead.id}')" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Reassign</button>`
+            : `<button type="button" onclick="openSingleAssignDrawer('${lead.id}')" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Assign</button>`);
+
+        return `
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <input type="checkbox" ${checked} aria-label="Select ${lead.id}" onchange="toggleLeadSelection('${lead.id}', this.checked)" class="mt-1 w-4 h-4 rounded border-border text-royal-blue focus:ring-royal-blue/20" />
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-midnight">${lead.name}</span>
+                  <a href="../omraya-lead-details/OmrayaLeadDetails.html" class="font-mono text-label-sm text-royal-blue">${lead.id}</a>
+                </div>
+              </div>
+              ${priorityBadge(lead.priority)}
+            </div>
+            <p class="font-body text-body-sm text-slate-gray">${lead.propertyType} • ${lead.location} • ${lead.budgetLabel}</p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="font-body text-body-sm text-midnight">${agent ? `Agent: ${agent.name}` : 'Unassigned'}</span>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('pagination-info').textContent = `Showing ${start + 1}–${start + pageItems.length} of ${filtered.length} leads`;
+      document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+      document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+      updateBulkBar();
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById('history-table-body');
+      tbody.innerHTML = assignmentHistory.map(item => `
+        <tr class="hover:bg-cloud-white/60">
+          <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-royal-blue">${item.leadId}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-label-md text-midnight">${item.customer}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-slate-gray">${item.prevAgent}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-label-md text-midnight">${item.newAgent}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${item.assignedBy}</td>
+          <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-slate-gray tabular-nums">${item.date}</td>
+          <td class="py-gutter-sm px-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">${item.type}</span>
+          </td>
+          <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-slate-gray">${item.notes || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderSummaryCards();
+      renderQueue();
+      renderHistory();
+    }
+
+    function toggleLeadSelection(id, checked) {
+      if (checked) selectedLeadIds.add(id);
+      else selectedLeadIds.delete(id);
+      updateBulkBar();
+    }
+
+    function toggleSelectAll(checked) {
+      const filtered = getFilteredLeads();
+      const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+      pageItems.forEach(l => {
+        if (checked) selectedLeadIds.add(l.id);
+        else selectedLeadIds.delete(l.id);
+      });
+      renderQueue();
+    }
+
+    function clearSelection() {
+      selectedLeadIds.clear();
+      document.getElementById('select-all-checkbox').checked = false;
+      renderQueue();
+    }
+
+    function updateBulkBar() {
+      const bar = document.getElementById('bulk-bar');
+      const count = selectedLeadIds.size;
+      bar.hidden = count === 0;
+      document.getElementById('bulk-count-label').textContent = `${count} selected`;
+      const btn = document.getElementById('bulk-assign-btn');
+      btn.disabled = currentRole === 'REAL_ESTATE_AGENT';
+      btn.classList.toggle('opacity-50', currentRole === 'REAL_ESTATE_AGENT');
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderQueue();
+    }
+
+    function resetFilters() {
+      document.getElementById('queue-search').value = '';
+      document.getElementById('global-search').value = '';
+      document.getElementById('filter-assignment').value = 'all';
+      document.getElementById('filter-priority').value = 'all';
+      document.getElementById('filter-location').value = 'all';
+      document.getElementById('filter-property-type').value = 'all';
+      document.getElementById('sort-select').value = 'priority';
+      currentPage = 1;
+      renderQueue();
+    }
+
+    ['queue-search', 'global-search', 'filter-assignment', 'filter-priority', 'filter-location', 'filter-property-type', 'sort-select'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { currentPage = 1; renderQueue(); });
+      document.getElementById(id).addEventListener('change', () => { currentPage = 1; renderQueue(); });
+    });
+
+    function openSingleAssignDrawer(leadId) {
+      if (currentRole === 'REAL_ESTATE_AGENT') {
+        showToast('Permission denied: Only Agency Admins or Sales Managers can assign leads.');
+        return;
+      }
+      const lead = leads.find(l => l.id === leadId);
+      if (!lead) return;
+      drawerLeadIds = [leadId];
+      selectedAgentId = lead.agentId;
+
+      document.getElementById('drawer-title').textContent = lead.agentId ? 'Reassign Lead to Agent' : 'Assign Lead to Agent';
+      document.getElementById('drawer-lead-id').textContent = lead.id;
+      document.getElementById('drawer-single-summary').hidden = false;
+      document.getElementById('drawer-bulk-summary').hidden = true;
+      document.getElementById('drawer-customer-name').textContent = lead.name;
+      document.getElementById('drawer-lead-score').textContent = `AI Score ${lead.score}`;
+      document.getElementById('drawer-requirements').textContent = `${lead.propertyType} • ${lead.location} • ${lead.budgetLabel}`;
+      document.getElementById('drawer-priority-badge').textContent = `${lead.priority} Priority`;
+      const curAg = getAgentById(lead.agentId);
+      document.getElementById('drawer-current-agent-badge').textContent = curAg ? `Current: ${curAg.name}` : 'Unassigned';
+
+      openAssignDrawerCommon();
+    }
+
+    function openBulkAssignDrawer() {
+      if (currentRole === 'REAL_ESTATE_AGENT') {
+        showToast('Permission denied: Only Agency Admins or Sales Managers can assign leads.');
+        return;
+      }
+      if (selectedLeadIds.size === 0) {
+        showToast('Select at least one lead to assign.');
+        return;
+      }
+      drawerLeadIds = Array.from(selectedLeadIds);
+      selectedAgentId = null;
+
+      document.getElementById('drawer-title').textContent = 'Bulk Assign Leads';
+      document.getElementById('drawer-lead-id').textContent = `${drawerLeadIds.length} LEADS`;
+      document.getElementById('drawer-single-summary').hidden = true;
+      document.getElementById('drawer-bulk-summary').hidden = false;
+      document.getElementById('drawer-bulk-count').textContent = `${drawerLeadIds.length} Leads Selected`;
+      document.getElementById('drawer-bulk-ids').textContent = drawerLeadIds.join(', ');
+
+      openAssignDrawerCommon();
+    }
+
+    function openAssignDrawerCommon() {
+      document.getElementById('agent-search-input').value = '';
+      document.getElementById('assignment-notes').value = '';
+      document.getElementById('drawer-validation-error').hidden = true;
+      document.getElementById('agent-unavailable-warning').hidden = true;
+      renderAgentList();
+      document.getElementById('assign-drawer-backdrop').hidden = false;
+      document.getElementById('assign-drawer').hidden = false;
+    }
+
+    function closeAssignDrawer() {
+      document.getElementById('assign-drawer-backdrop').hidden = true;
+      document.getElementById('assign-drawer').hidden = true;
+    }
+
+    function renderAgentList() {
+      const q = (document.getElementById('agent-search-input').value || '').trim().toLowerCase();
+      const filtered = agents.filter(a => {
+        if (!q) return true;
+        return `${a.name} ${a.email} ${a.specialties.join(' ')}`.toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('agent-list-container');
+      const empty = document.getElementById('agent-empty-state');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+
+      container.innerHTML = filtered.map(ag => {
+        const isSelected = selectedAgentId === ag.id;
+        const pct = Math.min(100, Math.round((ag.activeLeads / ag.maxLeads) * 100));
+        const statusBadge = ag.status === 'Available'
+          ? '<span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-body text-label-sm">Available</span>'
+          : ag.status === 'Busy'
+          ? '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">Busy</span>'
+          : '<span class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-slate-gray font-body text-label-sm">Unavailable</span>';
+
+        return `
+          <button
+            type="button"
+            onclick="selectAgent('${ag.id}')"
+            class="w-full text-left p-gutter-sm rounded-lg border ${isSelected ? 'border-royal-blue bg-blue-tint/40 ring-2 ring-royal-blue/20' : 'border-border bg-pure-white hover:bg-cloud-white'} flex flex-col gap-gutter-xs transition-colors"
+          >
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm shrink-0">${ag.initials}</div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-label-md text-midnight truncate">${ag.name}</span>
+                  <span class="font-body text-body-sm text-slate-gray truncate">${ag.email}</span>
+                </div>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="font-body text-body-sm text-slate-gray">${ag.specialties.slice(0, 2).join(', ')}</span>
+              <span class="font-mono text-label-sm text-deep-navy tabular-nums">${ag.activeLeads}/${ag.maxLeads} leads</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-cloud-white overflow-hidden">
+              <div class="h-full ${pct >= 90 ? 'bg-warning-tint' : 'bg-electric-cyan'}" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAgent(id) {
+      selectedAgentId = id;
+      const ag = getAgentById(id);
+      const isUnavail = ag && ag.status === 'Unavailable';
+      document.getElementById('agent-unavailable-warning').hidden = !isUnavail;
+      document.getElementById('drawer-validation-error').hidden = true;
+      renderAgentList();
+    }
+
+    function requestAssignmentConfirmation() {
+      const errEl = document.getElementById('drawer-validation-error');
+      const errText = document.getElementById('drawer-validation-text');
+      const ag = getAgentById(selectedAgentId);
+
+      if (!ag) {
+        errText.textContent = 'Please select an agent from the list before confirming.';
+        errEl.hidden = false;
+        return;
+      }
+      if (ag.status === 'Unavailable') {
+        errText.textContent = `${ag.name} is currently unavailable. Choose an active agent.`;
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+
+      const msgEl = document.getElementById('confirm-dialog-message');
+      if (drawerLeadIds.length === 1) {
+        const lead = leads.find(l => l.id === drawerLeadIds[0]);
+        const prev = getAgentById(lead.agentId);
+        msgEl.textContent = prev
+          ? `Reassign ${lead.id} (${lead.name}) from ${prev.name} to ${ag.name}?`
+          : `Assign ${lead.id} (${lead.name}) to ${ag.name}?`;
+      } else {
+        msgEl.textContent = `Assign ${drawerLeadIds.length} selected leads to ${ag.name}?`;
+      }
+      document.getElementById('confirm-dialog-backdrop').hidden = false;
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirm-dialog-backdrop').hidden = true;
+    }
+
+    function executeConfirmedAssignment() {
+      const ag = getAgentById(selectedAgentId);
+      const notes = document.getElementById('assignment-notes').value.trim();
+      const now = '2026-12-13 10:15';
+
+      drawerLeadIds.forEach(id => {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+        const prev = getAgentById(lead.agentId);
+        if (prev && prev.id !== ag.id) prev.activeLeads = Math.max(0, prev.activeLeads - 1);
+        if (!prev || prev.id !== ag.id) ag.activeLeads += 1;
+
+        assignmentHistory.unshift({
+          leadId: lead.id,
+          customer: lead.name,
+          prevAgent: prev ? prev.name : 'Unassigned',
+          newAgent: ag.name,
+          assignedBy: 'Layla Al Mansoori',
+          date: now,
+          type: drawerLeadIds.length > 1 ? 'Bulk' : (prev ? 'Reassign' : 'Manual'),
+          notes: notes || 'Assigned via Lead Assignment workspace.'
+        });
+
+        lead.agentId = ag.id;
+        lead.pending = false;
+        assignedTodayCount += 1;
+      });
+
+      selectedLeadIds.clear();
+      closeConfirmDialog();
+      closeAssignDrawer();
+      renderAll();
+      showToast(`Assigned ${drawerLeadIds.length} lead(s) to ${ag.name}.`);
+    }
+
+    function computeAutoAssignProposals() {
+      const matchLoc = document.getElementById('rule-match-location').checked;
+      const matchProp = document.getElementById('rule-match-property').checked;
+      const balanceLoad = document.getElementById('rule-balance-load').checked;
+
+      const unassignedLeads = leads.filter(l => l.agentId === null);
+      const virtualLoad = {};
+      agents.forEach(a => virtualLoad[a.id] = a.activeLeads);
+
+      return unassignedLeads.map(lead => {
+        const candidates = agents.filter(a => a.status !== 'Unavailable' && (!balanceLoad || virtualLoad[a.id] < a.maxLeads));
+        let best = candidates[0] || agents[0];
+        let bestScore = -1;
+        let reason = 'Workload balance';
+
+        candidates.forEach(a => {
+          let s = 0;
+          const r = [];
+          if (matchLoc && a.specialties.includes(lead.location)) { s += 3; r.push(lead.location); }
+          if (matchProp && a.specialties.includes(lead.propertyType)) { s += 2; r.push(lead.propertyType); }
+          if (balanceLoad) s += (a.maxLeads - virtualLoad[a.id]) * 0.2;
+          if (s > bestScore) {
+            bestScore = s;
+            best = a;
+            reason = r.length ? `Matched: ${r.join(' + ')}` : 'Lowest active workload';
+          }
+        });
+        if (best) virtualLoad[best.id] += 1;
+        return { lead, agent: best, reason };
+      });
+    }
+
+    function openAutoAssignModal() {
+      if (currentRole === 'REAL_ESTATE_AGENT') {
+        showToast('Permission denied: Only Agency Admins or Sales Managers can run Auto Assign.');
+        return;
+      }
+      renderAutoAssignPreview();
+      document.getElementById('auto-assign-backdrop').hidden = false;
+    }
+
+    function closeAutoAssignModal() {
+      document.getElementById('auto-assign-backdrop').hidden = true;
+    }
+
+    function renderAutoAssignPreview() {
+      const proposals = computeAutoAssignProposals();
+      const list = document.getElementById('auto-assign-preview-list');
+      const summary = document.getElementById('auto-assign-summary-text');
+      const btn = document.getElementById('confirm-auto-assign-btn');
+
+      if (proposals.length === 0) {
+        list.innerHTML = '<div class="p-gutter-md text-center font-body text-body-sm text-slate-gray">All leads are currently assigned.</div>';
+        summary.textContent = '0 unassigned leads remaining';
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+        return;
+      }
+
+      btn.disabled = false;
+      btn.classList.remove('opacity-50');
+      summary.textContent = `${proposals.length} unassigned lead(s) ready for confirmation`;
+
+      list.innerHTML = proposals.map(p => `
+        <div class="p-gutter-sm px-gutter-md bg-pure-white flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-midnight">${p.lead.id} — ${p.lead.name}</span>
+            <span class="font-body text-body-sm text-slate-gray">${p.lead.propertyType} • ${p.lead.location} • ${p.lead.budgetLabel}</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-cyan-tint text-on-cyan-tint font-body text-label-sm">${p.reason}</span>
+            <span class="font-body text-label-md text-royal-blue">→ ${p.agent.name}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function confirmAutoAssign() {
+      const proposals = computeAutoAssignProposals();
+      const now = '2026-12-13 10:15';
+      proposals.forEach(p => {
+        p.lead.agentId = p.agent.id;
+        p.lead.pending = false;
+        p.agent.activeLeads += 1;
+        assignedTodayCount += 1;
+        assignmentHistory.unshift({
+          leadId: p.lead.id,
+          customer: p.lead.name,
+          prevAgent: 'Unassigned',
+          newAgent: p.agent.name,
+          assignedBy: 'OMRAYA Auto-Assign',
+          date: now,
+          type: 'Auto-Assign',
+          notes: p.reason
+        });
+      });
+      closeAutoAssignModal();
+      renderAll();
+      showToast(`Auto-assigned ${proposals.length} lead(s) and recorded in Assignment History.`);
+    }
+
+    function openRulesModal() {
+      document.getElementById('rules-backdrop').hidden = false;
+    }
+
+    function closeRulesModal() {
+      document.getElementById('rules-backdrop').hidden = true;
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
