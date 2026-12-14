@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Surface Colors */
+  --color-deep-navy: #102A43;
+  --color-on-deep-navy: #FFFFFF;
+  --color-royal-blue: #2563EB;
+  --color-on-royal-blue: #FFFFFF;
+  --color-royal-blue-hover: #1D4ED8;
+  --color-electric-cyan: #06B6D4;
+  --color-on-electric-cyan: #001F26;
+  --color-cyan-glow: #4CD7F6;
+  --color-cyan-tint: #D8F6FF;
+  --color-on-cyan-tint: #001F26;
+  --color-midnight: #0F172A;
+  --color-on-midnight: #FFFFFF;
+  --color-cloud-white: #F8FAFC;
+  --color-on-cloud-white: #0F172A;
+  --color-pure-white: #FFFFFF;
+  --color-on-pure-white: #0F172A;
+  --color-border: #E2E8F0;
+  --color-slate-gray: #64748B;
+  --color-navy-surface: #19324B;
+  --color-on-navy-surface: #FFFFFF;
+  --color-navy-border: #314863;
+  --color-navy-muted: #B0C9E8;
+  --color-blue-tint: #EEF0FF;
+  --color-on-blue-tint: #00174B;
+  --color-success: #059669;
+  --color-on-success: #1C1C1C;
+  --color-success-tint: #ECFDF5;
+  --color-on-success-tint: #065F46;
+  --color-warning-tint: #FFFBEB;
+  --color-on-warning-tint: #92400E;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 64px;
+  --spacing-section-md: 80px;
+  --spacing-section-lg: 96px;
+  --spacing-section-xl: 112px;
+  --spacing-container-pad: 24px;
+
+  /* Font Families */
+  --font-display: "Albert Sans", sans-serif;
+  --font-headline: "Albert Sans", sans-serif;
+  --font-title: "Albert Sans", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Font Sizes & Type Scale */
+  --text-display-xl: 52px;
+  --text-display-xl--line-height: 58px;
+  --text-display-xl--letter-spacing: -1.2px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 38px;
+  --text-display-xl-mobile--letter-spacing: -0.6px;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-headline-lg: 38px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 250ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility rounded {
+  border-radius: 8px;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+details[open] summary .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.hero-lighting {
+  background-image:
+    radial-gradient(640px circle at 78% 28%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(560px circle at 22% 72%, rgba(37, 99, 235, 0.18), transparent 65%);
+}
+
+.cta-lighting {
+  background-image:
+    radial-gradient(520px circle at 50% 0%, rgba(6, 182, 212, 0.14), transparent 70%);
+}
+
+.brand-lighting {
+  background-image:
+    radial-gradient(520px circle at 85% 20%, rgba(6, 182, 212, 0.16), transparent 60%),
+    radial-gradient(460px circle at 15% 85%, rgba(37, 99, 235, 0.2), transparent 65%);
+}
+
+.sidebar-transition {
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes omraya-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.omraya-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e2e8f0 0%,
+    #f1f5f9 45%,
+    #e2e8f0 90%
+  );
+  background-size: 200% 100%;
+  animation: omraya-shimmer 1.6s ease-in-out infinite;
+}
+
+@layer base {
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-transition {
+    transition: none;
+  }
+  .omraya-shimmer {
+    animation: none;
+    background: #e2e8f0;
+  }
+  button:not(:disabled):active {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
