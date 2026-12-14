@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-05 — Lead Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell from UI-04) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="OmrayaLeadListing.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;AI Chatbot console selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Assignments queue selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Follow-ups schedule selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </button>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <button type="button" onclick="showToast(&#39;Agents directory selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Reports &amp; Analytics selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </button>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="showToast(&#39;Workspace Settings selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Workspace</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Leads</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Quick jump by name, phone, or OMR ID..." aria-label="Global search" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue">
+            <option value="AGENCY_ADMIN">Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;2 new high-intent inquiries arrived in the last hour.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;Use advanced filters or click any lead row to open UI-06 Lead Details.&#39;)" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 4. PAGE HEADER -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Lead Management</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO RECORDS</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              View, organize, and manage your agency&#39;s property inquiries.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="export-leads-btn" type="button" onclick="exportLeadsCsv(false)" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Leads</span>
+            </button>
+
+            <button id="add-lead-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openLeadModal(null)" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add New Lead</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. LEAD SUMMARY CARDS -->
+        <section aria-label="Lead Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Total Leads</span>
+              <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">group</span>
+            </div>
+            <span id="sum-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">12</span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">New Leads</span>
+              <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">person_add</span>
+            </div>
+            <span id="sum-new" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">3</span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Qualified Leads</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+            </div>
+            <span id="sum-qualified" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">3</span>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Unassigned Leads</span>
+              <span class="material-symbols-outlined text-title-md text-on-warning-tint" aria-hidden="true">person_remove</span>
+            </div>
+            <span id="sum-unassigned" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">2</span>
+          </div>
+        </section>
+
+        <!-- 6. SEARCH & FILTER TOOLBAR -->
+        <section class="bg-pure-white border border-border rounded-lg p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-gutter-sm">
+            <!-- Search Input -->
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="lead-search" type="search" placeholder="Search by customer name, email, phone, or lead ID." aria-label="Search leads" class="h-11 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            </div>
+
+            <!-- Primary Visible Filters -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="filter-status" aria-label="Lead Status" class="h-11 px-gutter-sm rounded-md border border-border bg-pure-white font-body text-body-sm text-midnight focus:border-royal-blue">
+                <option value="ALL">Status: All</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Unqualified">Unqualified</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Negotiation">Negotiation</option>
+                <option value="Converted">Converted</option>
+                <option value="Lost">Lost</option>
+              </select>
+
+              <select id="filter-priority" aria-label="Lead Priority" class="h-11 px-gutter-sm rounded-md border border-border bg-pure-white font-body text-body-sm text-midnight focus:border-royal-blue">
+                <option value="ALL">Priority: All</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+
+              <select id="sort-by" aria-label="Sort By" class="h-11 px-gutter-sm rounded-md border border-border bg-pure-white font-body text-body-sm text-midnight focus:border-royal-blue">
+                <option value="score_desc">Sort: Highest Score</option>
+                <option value="date_desc">Sort: Newest First</option>
+                <option value="budget_desc">Sort: Highest Budget</option>
+                <option value="name_asc">Sort: Name (A–Z)</option>
+              </select>
+
+              <button id="adv-filter-toggle" type="button" onclick="toggleAdvancedFilters()" aria-expanded="false" aria-controls="advanced-filters-panel" class="h-11 px-gutter-md rounded-md bg-cloud-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:border-royal-blue">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span>Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Advanced Filter Panel -->
+          <div id="advanced-filters-panel" hidden class="pt-gutter-md border-t border-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-end">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-property" class="font-body text-label-md text-midnight">Property Type</label>
+              <select id="filter-property" class="h-10 px-gutter-sm rounded border border-border bg-pure-white text-body-sm">
+                <option value="ALL">All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-location" class="font-body text-label-md text-midnight">Preferred Location</label>
+              <select id="filter-location" class="h-10 px-gutter-sm rounded border border-border bg-pure-white text-body-sm">
+                <option value="ALL">All Dubai Areas</option>
+                <option value="Palm Jumeirah">Palm Jumeirah</option>
+                <option value="Downtown Dubai">Downtown Dubai</option>
+                <option value="Dubai Hills Estate">Dubai Hills Estate</option>
+                <option value="Dubai Marina">Dubai Marina</option>
+                <option value="Business Bay">Business Bay</option>
+                <option value="Emirates Hills">Emirates Hills</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-agent" class="font-body text-label-md text-midnight">Assigned Agent</label>
+              <select id="filter-agent" class="h-10 px-gutter-sm rounded border border-border bg-pure-white text-body-sm">
+                <option value="ALL">All Agents</option>
+                <option value="Unassigned">Unassigned</option>
+                <option value="Layla Haddad">Layla Haddad</option>
+                <option value="Karim Nassar">Karim Nassar</option>
+                <option value="Omar Farooq">Omar Farooq</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-source" class="font-body text-label-md text-midnight">Lead Source</label>
+              <select id="filter-source" class="h-10 px-gutter-sm rounded border border-border bg-pure-white text-body-sm">
+                <option value="ALL">All Sources</option>
+                <option value="Property Finder">Property Finder</option>
+                <option value="Bayut">Bayut</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Meta Ads">Meta Ads</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" onclick="clearAllFilters()" class="flex-1 h-10 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Clear</button>
+              <button type="button" onclick="applyAllFilters()" class="flex-1 h-10 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Apply</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. BULK ACTIONS TOOLBAR (visible when 1+ rows selected) -->
+        <section id="bulk-toolbar" hidden aria-label="Bulk Actions" class="bg-deep-navy text-on-deep-navy rounded-lg px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md shadow-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="bulk-count" data-design-text-token="label-md" class="font-body text-label-md text-cyan-glow tabular-nums">0 selected</span>
+            <button type="button" onclick="clearSelection()" class="font-body text-body-sm text-navy-muted hover:text-on-deep-navy underline">Deselect</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="bulk-assign-btn" type="button" onclick="openBulkModal(&#39;assign&#39;)" class="h-9 px-gutter-md rounded bg-navy-surface border border-navy-border font-body text-label-md text-on-deep-navy hover:border-electric-cyan">Assign to Agent</button>
+            <button id="bulk-status-btn" type="button" onclick="openBulkModal(&#39;status&#39;)" class="h-9 px-gutter-md rounded bg-navy-surface border border-navy-border font-body text-label-md text-on-deep-navy hover:border-electric-cyan">Change Status</button>
+            <button id="bulk-export-btn" type="button" onclick="exportLeadsCsv(true)" class="h-9 px-gutter-md rounded bg-royal-blue font-body text-label-md text-on-royal-blue hover:bg-royal-blue-hover">Export Selected</button>
+            <button id="bulk-archive-btn" type="button" onclick="openBulkModal(&#39;archive&#39;)" class="h-9 px-gutter-md rounded bg-error text-on-error font-body text-label-md">Archive</button>
+          </div>
+        </section>
+
+        <!-- 7. LEAD LISTING TABLE (Desktop/Tablet) + CARD VIEW (Mobile) -->
+        <section class="bg-pure-white border border-border rounded-lg overflow-hidden flex flex-col">
+
+          <!-- Desktop / Tablet Table -->
+          <div class="hidden md:block w-full overflow-x-auto max-h-[640px]">
+            <table class="w-full text-left border-collapse min-w-[1080px]">
+              <thead class="bg-cloud-white border-b border-border sticky top-0 z-10">
+                <tr>
+                  <th scope="col" class="py-gutter-sm px-gutter-md w-10">
+                    <input id="select-all-cb" type="checkbox" aria-label="Select all visible leads" class="rounded-sm border-border text-royal-blue focus:ring-royal-blue">
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Lead ID</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Customer</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Property Type</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Location</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Budget</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Lead Score</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Priority</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Status</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Assigned Agent</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md font-body text-label-md text-deep-navy">Created Date</th>
+                  <th scope="col" class="py-gutter-sm px-gutter-md text-right font-body text-label-md text-deep-navy">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody" class="divide-y divide-border">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card Listing -->
+          <div id="mobile-leads-cards" class="md:hidden divide-y divide-border">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Pagination & Page Size -->
+          <div class="px-gutter-md lg:px-gutter-lg py-gutter-md bg-cloud-white border-t border-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="pagination-info" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray tabular-nums">Showing 1–6 of 12</span>
+              <select id="page-size-select" aria-label="Rows per page" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-body-sm text-midnight">
+                <option value="6" selected>6 / page</option>
+                <option value="10">10 / page</option>
+                <option value="20">20 / page</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="prev-btn" type="button" onclick="changePage(-1)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+              <button id="next-btn" type="button" onclick="changePage(1)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 10. ADD / EDIT LEAD MODAL -->
+  <div id="lead-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-xl bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h3 id="lead-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Add New Lead</h3>
+        <button type="button" onclick="closeLeadModal()" aria-label="Close modal" class="w-9 h-9 rounded border border-border inline-flex items-center justify-center text-slate-gray hover:text-midnight">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="lead-modal-error" hidden role="alert" class="p-gutter-sm rounded border border-error text-body-sm text-error"></div>
+
+      <form id="lead-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" onsubmit="handleSaveLead(event)">
+        <input id="edit-lead-id" type="hidden">
+        <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+          <label for="f-name" class="font-body text-label-md text-midnight">Customer Name</label>
+          <input id="f-name" type="text" required placeholder="e.g., Rashid Al Maktoum" class="h-11 px-gutter-md rounded border border-border text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-phone" class="font-body text-label-md text-midnight">Phone Number</label>
+          <input id="f-phone" type="tel" required placeholder="+971 50 123 4567" class="h-11 px-gutter-md rounded border border-border text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-email" class="font-body text-label-md text-midnight">Email Address</label>
+          <input id="f-email" type="email" required placeholder="buyer@domain.ae" class="h-11 px-gutter-md rounded border border-border text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-cust-type" class="font-body text-label-md text-midnight">Customer Type</label>
+          <select id="f-cust-type" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+            <option>Buyer</option>
+            <option>Seller</option>
+            <option>Tenant</option>
+            <option>Landlord</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-prop-type" class="font-body text-label-md text-midnight">Property Type</label>
+          <select id="f-prop-type" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Townhouse</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-location" class="font-body text-label-md text-midnight">Preferred Location</label>
+          <input id="f-location" type="text" required placeholder="e.g., Palm Jumeirah" class="h-11 px-gutter-md rounded border border-border text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-budget" class="font-body text-label-md text-midnight">Budget Range (AED)</label>
+          <input id="f-budget" type="number" min="300000" step="100000" required placeholder="4500000" class="h-11 px-gutter-md rounded border border-border text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-purpose" class="font-body text-label-md text-midnight">Purpose</label>
+          <select id="f-purpose" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+            <option>Primary Residence</option>
+            <option>Investment / Yield</option>
+            <option>Holiday Home</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="f-timeline" class="font-body text-label-md text-midnight">Timeline</label>
+          <select id="f-timeline" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+            <option>Immediate (0–30 days)</option>
+            <option>1–3 Months</option>
+            <option>3–6 Months</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+          <label for="f-source" class="font-body text-label-md text-midnight">Lead Source</label>
+          <select id="f-source" class="h-11 px-gutter-sm rounded border border-border text-body-md">
+            <option>Property Finder</option>
+            <option>Bayut</option>
+            <option>WhatsApp</option>
+            <option>Meta Ads</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+          <label for="f-notes" class="font-body text-label-md text-midnight">Additional Notes</label>
+          <textarea id="f-notes" rows="2" placeholder="Financing preference, unit requirements..." class="px-gutter-md py-gutter-sm rounded border border-border text-body-md"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+          <button type="button" onclick="closeLeadModal()" class="h-11 px-gutter-lg rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Cancel</button>
+          <button type="submit" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BULK CONFIRMATION MODAL -->
+  <div id="bulk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-sm bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h3 id="bulk-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Confirm Bulk Action</h3>
+      <p id="bulk-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray"></p>
+      <select id="bulk-modal-select" hidden class="h-11 px-gutter-sm rounded border border-border text-body-md"></select>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="closeBulkModal()" class="h-10 px-gutter-md rounded border border-border bg-pure-white text-label-md text-deep-navy">Cancel</button>
+        <button type="button" onclick="confirmBulkAction()" class="h-10 px-gutter-md rounded bg-royal-blue text-on-royal-blue text-label-md hover:bg-royal-blue-hover">Confirm &amp; Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI-06 LEAD DETAILS PREVIEW DRAWER -->
+  <div id="detail-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title" class="fixed inset-0 z-50 flex justify-end bg-midnight/60">
+    <div class="w-full max-w-md bg-pure-white h-full border-l border-border shadow-2xl p-gutter-lg flex flex-col justify-between overflow-y-auto">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between border-b border-border pb-gutter-md">
+          <div>
+            <span id="detail-id" class="font-mono text-label-sm text-royal-blue">OMR-1001</span>
+            <h3 id="detail-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Lead Details</h3>
+            <p id="detail-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray"></p>
+          </div>
+          <button type="button" onclick="closeDetailDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded border border-border inline-flex items-center justify-center text-slate-gray hover:text-midnight">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="detail-content" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+      <button type="button" onclick="closeDetailDrawer()" class="h-11 w-full rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Close Profile</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded-md bg-deep-navy text-on-deep-navy shadow-xl font-body text-body-sm border border-navy-border"></div>
+
+  <script>
+    const leads = [
+      { id: 'OMR-1042', name: 'Tariq Al Mansoori', email: 'tariq.m@palmholdings.ae', phone: '+971 50 482 1190', customerType: 'Buyer', propertyType: 'Villa', location: 'Palm Jumeirah', budgetNum: 14500000, score: 94, priority: 'High', status: 'Qualified', agent: 'Layla Haddad', source: 'Property Finder', created: '2026-12-12', notes: 'Cash buyer seeking vacant-on-transfer signature villa.' },
+      { id: 'OMR-1041', name: 'Elena Petrova', email: 'elena.p@invest.ae', phone: '+971 55 882 1044', customerType: 'Buyer', propertyType: 'Villa', location: 'Dubai Hills Estate', budgetNum: 6200000, score: 89, priority: 'High', status: 'Assigned', agent: 'Karim Nassar', source: 'Bayut', created: '2026-12-12', notes: 'Off-plan or handover Q1 2027.' },
+      { id: 'OMR-1040', name: 'Vikram Mehta', email: 'v.mehta@mumbaiholdings.in', phone: '+971 52 910 3341', customerType: 'Buyer', propertyType: 'Apartment', location: 'Downtown Dubai', budgetNum: 3800000, score: 82, priority: 'High', status: 'Qualified', agent: 'Unassigned', source: 'Meta Ads', created: '2026-12-11', notes: 'Mortgage pre-approved, 2BR Burj view.' },
+      { id: 'OMR-1039', name: 'Claire Dubois', email: 'claire.dubois@mail.fr', phone: '+971 58 119 4021', customerType: 'Tenant', propertyType: 'Apartment', location: 'Dubai Marina', budgetNum: 2900000, score: 68, priority: 'Medium', status: 'Follow-up', agent: 'Omar Farooq', source: 'WhatsApp', created: '2026-12-11', notes: 'Relocating Q1, prefers Marina Gate.' },
+      { id: 'OMR-1038', name: 'Mansoor Al Qasimi', email: 'm.qasimi@emiratescap.ae', phone: '+971 55 771 0042', customerType: 'Buyer', propertyType: 'Commercial', location: 'Business Bay', budgetNum: 11000000, score: 91, priority: 'High', status: 'Negotiation', agent: 'Layla Haddad', source: 'Property Finder', created: '2026-12-10', notes: 'Full floor Grade-A office.' },
+      { id: 'OMR-1037', name: 'James Thornton', email: 'j.thornton@ukcap.co.uk', phone: '+44 7700 900412', customerType: 'Buyer', propertyType: 'Townhouse', location: 'Dubai Hills Estate', budgetNum: 4400000, score: 76, priority: 'Medium', status: 'Contacted', agent: 'Karim Nassar', source: 'Bayut', created: '2026-12-10', notes: '4BR corner unit.' },
+      { id: 'OMR-1036', name: 'Nadia Al Zahra', email: 'nadia.z@gulfmail.ae', phone: '+971 50 319 8821', customerType: 'Buyer', propertyType: 'Apartment', location: 'Dubai Marina', budgetNum: 3100000, score: 85, priority: 'High', status: 'New', agent: 'Unassigned', source: 'WhatsApp', created: '2026-12-10', notes: 'Golden Visa eligible investment.' },
+      { id: 'OMR-1035', name: 'Chen Wei', email: 'wei.chen@pacific.hk', phone: '+852 9123 4410', customerType: 'Buyer', propertyType: 'Villa', location: 'Emirates Hills', budgetNum: 22000000, score: 96, priority: 'High', status: 'Converted', agent: 'Layla Haddad', source: 'Property Finder', created: '2026-12-09', notes: 'Signed MOU.' },
+      { id: 'OMR-1034', name: 'Sofia Rossi', email: 'sofia.r@milano.it', phone: '+39 340 551 9820', customerType: 'Buyer', propertyType: 'Apartment', location: 'Downtown Dubai', budgetNum: 5100000, score: 79, priority: 'Medium', status: 'Qualified', agent: 'Omar Farooq', source: 'Meta Ads', created: '2026-12-09', notes: 'Cash investor.' },
+      { id: 'OMR-1033', name: 'David Alverez', email: 'd.alverez@madrid.es', phone: '+971 58 204 5519', customerType: 'Buyer', propertyType: 'Townhouse', location: 'Dubai Hills Estate', budgetNum: 3600000, score: 64, priority: 'Low', status: 'New', agent: 'Karim Nassar', source: 'Bayut', created: '2026-12-08', notes: 'Browsing Q2 options.' },
+      { id: 'OMR-1032', name: 'Amina Hassan', email: 'amina.h@gulfgroup.ae', phone: '+971 50 998 1122', customerType: 'Seller', propertyType: 'Apartment', location: 'Business Bay', budgetNum: 2400000, score: 34, priority: 'Low', status: 'Unqualified', agent: 'Omar Farooq', source: 'WhatsApp', created: '2026-12-08', notes: 'Below minimum listing threshold.' },
+      { id: 'OMR-1031', name: 'Henrik Lindqvist', email: 'henrik@nordic.se', phone: '+46 70 123 4567', customerType: 'Buyer', propertyType: 'Villa', location: 'Palm Jumeirah', budgetNum: 9800000, score: 88, priority: 'High', status: 'New', agent: 'Layla Haddad', source: 'Property Finder', created: '2026-12-07', notes: 'Viewing next week.' }
+    ];
+
+    let state = {
+      role: 'AGENCY_ADMIN',
+      search: '',
+      status: 'ALL',
+      priority: 'ALL',
+      propertyType: 'ALL',
+      location: 'ALL',
+      agent: 'ALL',
+      source: 'ALL',
+      sort: 'score_desc',
+      page: 1,
+      pageSize: 6,
+      selectedIds: new Set()
+    };
+
+    let bulkActionType = null;
+    let searchTimer = null;
+
+    function formatBudget(num) {
+      return `AED ${(num / 1000000).toFixed(1)}M`;
+    }
+
+    function getRoleLeads() {
+      if (state.role === 'REAL_ESTATE_AGENT') {
+        return leads.filter((l) => l.agent === 'Layla Haddad');
+      }
+      return leads;
+    }
+
+    function getFilteredLeads() {
+      return getRoleLeads().filter((l) => {
+        if (state.status !== 'ALL' && l.status !== state.status) return false;
+        if (state.priority !== 'ALL' && l.priority !== state.priority) return false;
+        if (state.propertyType !== 'ALL' && l.propertyType !== state.propertyType) return false;
+        if (state.location !== 'ALL' && l.location !== state.location) return false;
+        if (state.agent !== 'ALL' && l.agent !== state.agent) return false;
+        if (state.source !== 'ALL' && l.source !== state.source) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          if (!l.name.toLowerCase().includes(q) && !l.email.toLowerCase().includes(q) && !l.phone.toLowerCase().includes(q) && !l.id.toLowerCase().includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      }).sort((a, b) => {
+        if (state.sort === 'score_desc') return b.score - a.score;
+        if (state.sort === 'budget_desc') return b.budgetNum - a.budgetNum;
+        if (state.sort === 'date_desc') return b.created.localeCompare(a.created);
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function getPriorityBadge(p) {
+      if (p === 'High') return 'bg-pure-white border border-error text-error';
+      if (p === 'Medium') return 'bg-warning-tint text-on-warning-tint';
+      return 'bg-cloud-white border border-border text-slate-gray';
+    }
+
+    function getStatusBadge(s) {
+      if (s === 'Qualified' || s === 'Converted') return 'bg-success-tint text-on-success-tint';
+      if (s === 'Follow-up') return 'bg-warning-tint text-on-warning-tint';
+      if (s === 'New') return 'bg-cyan-tint text-on-cyan-tint';
+      if (s === 'Lost' || s === 'Unqualified') return 'bg-pure-white border border-error text-error';
+      return 'bg-blue-tint text-on-blue-tint';
+    }
+
+    function renderSummary() {
+      const base = getRoleLeads();
+      document.getElementById('sum-total').textContent = base.length;
+      document.getElementById('sum-new').textContent = base.filter((l) => l.status === 'New').length;
+      document.getElementById('sum-qualified').textContent = base.filter((l) => l.status === 'Qualified').length;
+      document.getElementById('sum-unassigned').textContent = base.filter((l) => l.agent === 'Unassigned').length;
+    }
+
+    function renderBulkToolbar() {
+      const bar = document.getElementById('bulk-toolbar');
+      const count = state.selectedIds.size;
+      if (count === 0) {
+        bar.setAttribute('hidden', '');
+        return;
+      }
+      bar.removeAttribute('hidden');
+      document.getElementById('bulk-count').textContent = `${count} selected`;
+      const isAgent = state.role === 'REAL_ESTATE_AGENT';
+      const isAdmin = state.role === 'AGENCY_ADMIN';
+      document.getElementById('bulk-assign-btn').toggleAttribute('hidden', isAgent);
+      document.getElementById('bulk-export-btn').toggleAttribute('hidden', isAgent);
+      document.getElementById('bulk-archive-btn').toggleAttribute('hidden', !isAdmin);
+    }
+
+    function renderListing() {
+      const filtered = getFilteredLeads();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const start = (state.page - 1) * state.pageSize;
+      const slice = filtered.slice(start, start + state.pageSize);
+
+      document.getElementById('pagination-info').textContent = total === 0 ? 'No matching leads' : `Showing ${start + 1}–${Math.min(start + state.pageSize, total)} of ${total}`;
+      document.getElementById('prev-btn').disabled = state.page <= 1;
+      document.getElementById('next-btn').disabled = state.page >= totalPages;
+
+      const tbody = document.getElementById('leads-tbody');
+      const mobile = document.getElementById('mobile-leads-cards');
+
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="py-gutter-xl text-center font-body text-body-md text-slate-gray">No leads match your filters. Try clearing filters or adding a new lead.</td></tr>`;
+        mobile.innerHTML = `<div class="p-gutter-lg text-center font-body text-body-md text-slate-gray">No leads match your filters.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = slice.map((l) => `
+        <tr class="hover:bg-cloud-white transition-colors">
+          <td class="py-gutter-sm px-gutter-md">
+            <input type="checkbox" ${state.selectedIds.has(l.id) ? 'checked' : ''} onchange="toggleRow('${l.id}', this.checked)" aria-label="Select ${l.name}" class="rounded-sm border-border text-royal-blue focus:ring-royal-blue" />
+          </td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-label-sm text-royal-blue">${l.id}</td>
+          <td class="py-gutter-sm px-gutter-md">
+            <button type="button" onclick="openDetailDrawer('${l.id}')" class="text-left font-body text-label-md text-midnight hover:text-royal-blue hover:underline">${l.name}</button>
+            <div class="font-body text-body-sm text-slate-gray">${l.phone}</div>
+          </td>
+          <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-midnight">${l.propertyType}</td>
+          <td class="py-gutter-sm px-gutter-md font-body text-body-sm text-midnight">${l.location}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-midnight tabular-nums">${formatBudget(l.budgetNum)}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-royal-blue tabular-nums">${l.score}</td>
+          <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm ${getPriorityBadge(l.priority)}">${l.priority}</span></td>
+          <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm ${getStatusBadge(l.status)}">${l.status}</span></td>
+          <td class="py-gutter-sm px-gutter-md font-body text-body-sm ${l.agent === 'Unassigned' ? 'text-on-warning-tint font-medium' : 'text-slate-gray'}">${l.agent}</td>
+          <td class="py-gutter-sm px-gutter-md font-mono text-body-sm text-slate-gray tabular-nums">${l.created}</td>
+          <td class="py-gutter-sm px-gutter-md text-right">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <button type="button" onclick="openDetailDrawer('${l.id}')" class="px-gutter-xs py-gutter-xs rounded text-label-md text-royal-blue hover:bg-blue-tint">View</button>
+              <button type="button" onclick="openLeadModal('${l.id}')" class="px-gutter-xs py-gutter-xs rounded text-label-md text-deep-navy hover:bg-cloud-white">Edit</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = slice.map((l) => `
+        <article class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <input type="checkbox" ${state.selectedIds.has(l.id) ? 'checked' : ''} onchange="toggleRow('${l.id}', this.checked)" aria-label="Select ${l.name}" class="mt-1 rounded-sm border-border text-royal-blue" />
+              <div>
+                <span class="font-mono text-label-sm text-royal-blue">${l.id}</span>
+                <h3 class="font-body text-label-lg text-midnight">${l.name}</h3>
+                <p class="font-body text-body-sm text-slate-gray">${l.location} · ${l.propertyType}</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm ${getStatusBadge(l.status)}">${l.status}</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-mono text-mono-md text-midnight tabular-nums">${formatBudget(l.budgetNum)}</span>
+            <span class="font-mono text-label-sm text-royal-blue">Score ${l.score} — ${l.priority}</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+            <span class="font-body text-body-sm text-slate-gray">${l.agent}</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="openLeadModal('${l.id}')" class="font-body text-label-md text-deep-navy">Edit</button>
+              <button type="button" onclick="openDetailDrawer('${l.id}')" class="font-body text-label-md text-royal-blue">View Details</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const allChecked = slice.length > 0 && slice.every((l) => state.selectedIds.has(l.id));
+      document.getElementById('select-all-cb').checked = allChecked;
+      renderBulkToolbar();
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderListing();
+    }
+
+    // Selection & Bulk Actions
+    function toggleRow(id, checked) {
+      if (checked) state.selectedIds.add(id);
+      else state.selectedIds.delete(id);
+      renderListing();
+    }
+
+    document.getElementById('select-all-cb').addEventListener('change', (e) => {
+      const slice = getFilteredLeads().slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
+      slice.forEach((l) => {
+        if (e.target.checked) state.selectedIds.add(l.id);
+        else state.selectedIds.delete(l.id);
+      });
+      renderListing();
+    });
+
+    function clearSelection() {
+      state.selectedIds.clear();
+      renderListing();
+    }
+
+    function openBulkModal(type) {
+      bulkActionType = type;
+      const modal = document.getElementById('bulk-modal');
+      const title = document.getElementById('bulk-modal-title');
+      const desc = document.getElementById('bulk-modal-desc');
+      const sel = document.getElementById('bulk-modal-select');
+
+      if (type === 'assign') {
+        title.textContent = 'Assign Selected Leads';
+        desc.textContent = `Assign ${state.selectedIds.size} selected leads to an advisor. Logged in audit history.`;
+        sel.innerHTML = '<option>Layla Haddad</option><option>Karim Nassar</option><option>Omar Farooq</option>';
+        sel.removeAttribute('hidden');
+      } else if (type === 'status') {
+        title.textContent = 'Change Lead Status';
+        desc.textContent = `Update status for ${state.selectedIds.size} selected leads.`;
+        sel.innerHTML = '<option>Qualified</option><option>Contacted</option><option>Follow-up</option><option>Negotiation</option><option>Lost</option>';
+        sel.removeAttribute('hidden');
+      } else {
+        title.textContent = 'Archive Selected Leads';
+        desc.textContent = `Archive ${state.selectedIds.size} selected leads? This action is recorded in the audit log.`;
+        sel.setAttribute('hidden', '');
+      }
+      modal.removeAttribute('hidden');
+    }
+
+    function closeBulkModal() {
+      document.getElementById('bulk-modal').setAttribute('hidden', '');
+    }
+
+    function confirmBulkAction() {
+      const val = document.getElementById('bulk-modal-select').value;
+      if (bulkActionType === 'assign') {
+        leads.forEach((l) => { if (state.selectedIds.has(l.id)) l.agent = val; });
+        showToast(`Assigned ${state.selectedIds.size} leads to ${val} (audit logged).`);
+      } else if (bulkActionType === 'status') {
+        leads.forEach((l) => { if (state.selectedIds.has(l.id)) l.status = val; });
+        showToast(`Updated status to ${val} for ${state.selectedIds.size} leads.`);
+      } else if (bulkActionType === 'archive') {
+        for (let i = leads.length - 1; i >= 0; i--) {
+          if (state.selectedIds.has(leads[i].id)) leads.splice(i, 1);
+        }
+        showToast(`Archived ${state.selectedIds.size} leads (audit logged).`);
+      }
+      state.selectedIds.clear();
+      closeBulkModal();
+      renderAll();
+    }
+
+    // Search & Filters
+    function onSearchInput(val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = val;
+        state.page = 1;
+        renderListing();
+      }, 200);
+    }
+    document.getElementById('lead-search').addEventListener('input', (e) => onSearchInput(e.target.value));
+    document.getElementById('global-search').addEventListener('input', (e) => {
+      document.getElementById('lead-search').value = e.target.value;
+      onSearchInput(e.target.value);
+    });
+    document.getElementById('filter-status').addEventListener('change', (e) => { state.status = e.target.value; state.page = 1; renderListing(); });
+    document.getElementById('filter-priority').addEventListener('change', (e) => { state.priority = e.target.value; state.page = 1; renderListing(); });
+    document.getElementById('sort-by').addEventListener('change', (e) => { state.sort = e.target.value; renderListing(); });
+    document.getElementById('page-size-select').addEventListener('change', (e) => { state.pageSize = Number(e.target.value); state.page = 1; renderListing(); });
+
+    function toggleAdvancedFilters() {
+      const panel = document.getElementById('advanced-filters-panel');
+      const btn = document.getElementById('adv-filter-toggle');
+      const hidden = panel.hasAttribute('hidden');
+      panel.toggleAttribute('hidden', !hidden);
+      btn.setAttribute('aria-expanded', String(hidden));
+    }
+
+    function applyAllFilters() {
+      state.propertyType = document.getElementById('filter-property').value;
+      state.location = document.getElementById('filter-location').value;
+      state.agent = document.getElementById('filter-agent').value;
+      state.source = document.getElementById('filter-source').value;
+      state.page = 1;
+      renderListing();
+    }
+
+    function clearAllFilters() {
+      state.search = '';
+      state.status = 'ALL';
+      state.priority = 'ALL';
+      state.propertyType = 'ALL';
+      state.location = 'ALL';
+      state.agent = 'ALL';
+      state.source = 'ALL';
+      state.page = 1;
+      ['lead-search', 'global-search'].forEach((id) => document.getElementById(id).value = '');
+      ['filter-status', 'filter-priority', 'filter-property', 'filter-location', 'filter-agent', 'filter-source'].forEach((id) => document.getElementById(id).value = 'ALL');
+      renderListing();
+    }
+
+    function changePage(delta) {
+      state.page += delta;
+      renderListing();
+    }
+
+    // Add / Edit Lead Modal
+    function openLeadModal(editId) {
+      const err = document.getElementById('lead-modal-error');
+      err.setAttribute('hidden', '');
+      document.getElementById('edit-lead-id').value = editId || '';
+      document.getElementById('lead-modal-title').textContent = editId ? 'Edit Lead' : 'Add New Lead';
+
+      if (editId) {
+        const l = leads.find((item) => item.id === editId);
+        if (l) {
+          document.getElementById('f-name').value = l.name;
+          document.getElementById('f-phone').value = l.phone;
+          document.getElementById('f-email').value = l.email;
+          document.getElementById('f-cust-type').value = l.customerType;
+          document.getElementById('f-prop-type').value = l.propertyType;
+          document.getElementById('f-location').value = l.location;
+          document.getElementById('f-budget').value = l.budgetNum;
+          document.getElementById('f-source').value = l.source;
+          document.getElementById('f-notes').value = l.notes || '';
+        }
+      } else {
+        document.getElementById('lead-form').reset();
+      }
+      document.getElementById('lead-modal').removeAttribute('hidden');
+    }
+
+    function closeLeadModal() {
+      document.getElementById('lead-modal').setAttribute('hidden', '');
+    }
+
+    function handleSaveLead(e) {
+      e.preventDefault();
+      const err = document.getElementById('lead-modal-error');
+      const editId = document.getElementById('edit-lead-id').value;
+      const email = document.getElementById('f-email').value.trim().toLowerCase();
+      const phone = document.getElementById('f-phone').value.trim();
+
+      const duplicate = leads.find((l) => l.id !== editId && (l.email.toLowerCase() === email || l.phone === phone));
+      if (duplicate) {
+        err.textContent = `Duplicate lead detected (${duplicate.id} — ${duplicate.name}). Please update the existing record instead.`;
+        err.removeAttribute('hidden');
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('f-name').value.trim(),
+        phone,
+        email,
+        customerType: document.getElementById('f-cust-type').value,
+        propertyType: document.getElementById('f-prop-type').value,
+        location: document.getElementById('f-location').value.trim(),
+        budgetNum: Number(document.getElementById('f-budget').value),
+        source: document.getElementById('f-source').value,
+        notes: document.getElementById('f-notes').value.trim()
+      };
+
+      if (editId) {
+        const target = leads.find((l) => l.id === editId);
+        Object.assign(target, payload);
+        showToast(`Updated ${editId} successfully.`);
+      } else {
+        const newId = `OMR-${1043 + leads.length}`;
+        leads.unshift({
+          id: newId,
+          ...payload,
+          score: 78,
+          priority: payload.budgetNum >= 5000000 ? 'High' : 'Medium',
+          status: 'New',
+          agent: 'Unassigned',
+          created: '2026-12-13'
+        });
+        showToast(`Created lead ${newId}.`);
+      }
+      closeLeadModal();
+      renderAll();
+    }
+
+    // Detail Drawer (UI-06 Preview)
+    function openDetailDrawer(id) {
+      const l = leads.find((item) => item.id === id);
+      if (!l) return;
+      document.getElementById('detail-id').textContent = `${l.id} · UI-06 LEAD DETAILS`;
+      document.getElementById('detail-title').textContent = l.name;
+      document.getElementById('detail-sub').textContent = `${l.customerType} · ${l.location} · ${l.propertyType}`;
+      document.getElementById('detail-content').innerHTML = `
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">Email</span><span class="text-label-md text-midnight">${l.email}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">Phone</span><span class="text-label-md text-midnight">${l.phone}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">Budget</span><span class="font-mono text-mono-md text-midnight tabular-nums">${formatBudget(l.budgetNum)}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">AI Score &amp; Priority</span><span class="font-mono text-mono-md text-royal-blue tabular-nums">Score ${l.score} — ${l.priority}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">Status</span><span class="text-label-md text-midnight">${l.status}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex justify-between"><span class="text-body-sm text-slate-gray">Assigned Advisor</span><span class="text-label-md text-midnight">${l.agent}</span></div>
+        <div class="p-gutter-md rounded bg-cloud-white border border-border flex flex-col gap-gutter-xs"><span class="text-body-sm text-slate-gray">AI &amp; Activity Notes</span><span class="text-body-sm text-midnight">${l.notes || 'No notes recorded yet.'}</span></div>
+      `;
+      document.getElementById('detail-drawer').removeAttribute('hidden');
+    }
+    function closeDetailDrawer() {
+      document.getElementById('detail-drawer').setAttribute('hidden', '');
+    }
+
+    // Export
+    function exportLeadsCsv(selectedOnly) {
+      if (state.role === 'REAL_ESTATE_AGENT') {
+        showToast('Export is restricted to Sales Managers and Agency Admins.');
+        return;
+      }
+      const rows = selectedOnly ? leads.filter((l) => state.selectedIds.has(l.id)) : getFilteredLeads();
+      showToast(`Exported ${rows.length} leads to CSV.`);
+    }
+
+    // Role Switcher
+    document.getElementById('role-switcher').addEventListener('change', (e) => {
+      state.role = e.target.value;
+      const isAgent = state.role === 'REAL_ESTATE_AGENT';
+      const isAdmin = state.role === 'AGENCY_ADMIN';
+      document.getElementById('nav-group-management').toggleAttribute('hidden', isAgent);
+      document.getElementById('nav-group-config').toggleAttribute('hidden', !isAdmin);
+      document.getElementById('export-leads-btn').toggleAttribute('hidden', isAgent);
+      document.getElementById('sidebar-role-label').textContent = isAdmin ? 'Agency Admin' : (state.role === 'SALES_MANAGER' ? 'Sales Manager' : 'Real Estate Agent');
+      state.selectedIds.clear();
+      state.page = 1;
+      renderAll();
+    });
+
+    // Sidebar helpers
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').removeAttribute('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').setAttribute('hidden', '');
+    }
+    let desktopCollapsed = false;
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('w-[250px]', !desktopCollapsed);
+      sb.classList.toggle('w-[72px]', desktopCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.toggleAttribute('hidden', desktopCollapsed));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.setAttribute('hidden', ''), 3000);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
