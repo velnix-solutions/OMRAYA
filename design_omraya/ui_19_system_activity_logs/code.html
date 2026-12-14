@@ -1,0 +1,911 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-19 — System Activity Logs — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-integrations/OmrayaIntegrations.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="OmrayaActivityLogs.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Platform Settings module is accessible from Platform Overview.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">System Activity Logs</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search Event ID, user, email, activity, or agency..." aria-label="Global search" oninput="currentPage=1; renderLogs();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (Scoped)</option>
+            <option value="SALES_MANAGER">Role: Sales Manager (Team)</option>
+            <option value="AGENT_BLOCKED">Role: Real Estate Agent (403)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;2 high-severity security events recorded in the last 24 hours.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Insufficient Permissions</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Real Estate Agents do not have permission to access platform-wide audit logs or security event trails.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="audit-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- SCOPED ROLE BANNER -->
+          <div id="role-scoped-banner" hidden class="bg-blue-tint border border-royal-blue rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-blue-tint" aria-hidden="true">verified_user</span>
+              <span id="role-scoped-text" class="font-body text-body-sm text-on-blue-tint">Scoped audit view active.</span>
+            </div>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="font-body text-label-md text-on-blue-tint underline">Switch to Platform Admin</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">System Activity Logs</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-cloud-white border border-border font-mono text-label-sm text-deep-navy">APPEND-ONLY AUDIT TRAIL</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Monitor platform activities, review administrative actions, and investigate important system events.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="toggleFiltersPanel()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span>Configure Log Filters</span>
+              </button>
+
+              <button type="button" onclick="refreshLogs()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Refresh</span>
+              </button>
+
+              <!-- Export Logs Dropdown -->
+              <div class="relative">
+                <button id="export-menu-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-expanded="false" aria-haspopup="true" onclick="toggleExportMenu()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>Export Logs</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="export-menu" hidden class="absolute right-0 mt-2 w-72 bg-pure-white border border-border rounded-lg shadow-lg p-gutter-md z-40 flex flex-col gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="export-scope" class="font-body text-label-md text-deep-navy">Export Scope</label>
+                    <select id="export-scope" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                      <option value="Current Filters">Current Filters</option>
+                      <option value="Selected Date Range">Selected Date Range</option>
+                      <option value="All Authorized Results">All Authorized Results</option>
+                    </select>
+                  </div>
+                  <p class="font-body text-body-sm text-slate-gray">Includes export timestamp, active filters, and redacted metadata. Log exports are recorded in the audit trail.</p>
+                  <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                    <button type="button" onclick="exportLogs(&#39;CSV&#39;)" class="flex-1 h-9 rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Export CSV</button>
+                    <button type="button" onclick="exportLogs(&#39;PDF&#39;)" class="flex-1 h-9 rounded bg-pure-white border border-border text-deep-navy font-body text-label-md hover:bg-cloud-white transition-colors">Export PDF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. FIVE ACTIVITY SUMMARY CARDS -->
+          <section aria-label="Activity Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Events</span>
+              <span id="sum-total" class="font-headline text-headline-md text-midnight tabular-nums">12</span>
+              <span class="font-body text-body-sm text-slate-gray">Selected period</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">User Activities</span>
+              <span id="sum-user" class="font-headline text-headline-md text-royal-blue tabular-nums">5</span>
+              <span class="font-body text-body-sm text-slate-gray">Auth &amp; lead actions</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Security Events</span>
+              <span id="sum-security" class="font-headline text-headline-md text-on-warning-tint tabular-nums">3</span>
+              <span class="font-body text-body-sm text-slate-gray">Auth failures &amp; blocks</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Admin Actions</span>
+              <span id="sum-admin" class="font-headline text-headline-md text-deep-navy tabular-nums">4</span>
+              <span class="font-body text-body-sm text-slate-gray">Platform &amp; agency ops</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Failed Events</span>
+              <span id="sum-failed" class="font-headline text-headline-md text-error tabular-nums">3</span>
+              <span class="font-body text-body-sm text-slate-gray">Failed or blocked</span>
+            </div>
+          </section>
+
+          <!-- 10. SECURITY MONITORING TABS + 6. FILTER TOOLBAR -->
+          <section id="filters-panel" aria-label="Audit Filters" class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Event view mode">
+                <button type="button" data-mode="ALL" onclick="setAuditMode(&#39;ALL&#39;)" class="mode-tab h-9 px-gutter-md rounded bg-deep-navy text-on-deep-navy font-body text-label-md transition-colors">All Activity Events</button>
+                <button type="button" data-mode="SECURITY" onclick="setAuditMode(&#39;SECURITY&#39;)" class="mode-tab h-9 px-gutter-md rounded text-slate-gray hover:bg-cloud-white font-body text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">security</span>
+                  <span>Security Event Monitoring</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <label for="view-state-select" class="font-body text-body-sm text-slate-gray">State:</label>
+                <select id="view-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ready" selected>Live Data</option>
+                  <option value="loading">Loading</option>
+                  <option value="empty-system">No Activity Recorded</option>
+                  <option value="error">Failed Log Retrieval</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-range" class="font-body text-label-sm text-slate-gray">Date Range</label>
+                <select id="f-range" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="30d" selected>Last 30 Days</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="today">Today</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-role" class="font-body text-label-sm text-slate-gray">Role</label>
+                <select id="f-role" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ALL">All Roles</option>
+                  <option value="Platform Admin">Platform Admin</option>
+                  <option value="Agency Admin">Agency Admin</option>
+                  <option value="Manager">Manager</option>
+                  <option value="Agent">Agent</option>
+                  <option value="System">System</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-agency" class="font-body text-label-sm text-slate-gray">Agency</label>
+                <select id="f-agency" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ALL">All Agencies</option>
+                  <option value="Platform">Platform</option>
+                  <option value="Skyline Properties">Skyline Properties</option>
+                  <option value="Oasis Realty Group">Oasis Realty Group</option>
+                  <option value="Marina Crest Homes">Marina Crest Homes</option>
+                  <option value="Desert Rose Estates">Desert Rose Estates</option>
+                  <option value="Al Noor Brokerage">Al Noor Brokerage</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-category" class="font-body text-label-sm text-slate-gray">Category</label>
+                <select id="f-category" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ALL">All Categories</option>
+                  <option value="Authentication">Authentication</option>
+                  <option value="User Management">User Management</option>
+                  <option value="Agency Management">Agency Management</option>
+                  <option value="Lead Management">Lead Management</option>
+                  <option value="AI Management">AI Management</option>
+                  <option value="Integration Management">Integration Management</option>
+                  <option value="Security">Security</option>
+                  <option value="System Operations">System Operations</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-status" class="font-body text-label-sm text-slate-gray">Event Status</label>
+                <select id="f-status" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Success">Success</option>
+                  <option value="Failed">Failed</option>
+                  <option value="Blocked">Blocked</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-severity" class="font-body text-label-sm text-slate-gray">Severity</label>
+                <select id="f-severity" onchange="currentPage=1; renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ALL">All Severities</option>
+                  <option value="Info">Info</option>
+                  <option value="Warning">Warning</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="f-sort" class="font-body text-label-sm text-slate-gray">Sort Order</label>
+                <select id="f-sort" onchange="renderLogs();" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div id="active-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="clearFilters()" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">Clear Filters</button>
+                <button type="button" onclick="currentPage=1; renderLogs(); showToast(&#39;Filters applied.&#39;);" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-sm hover:bg-royal-blue-hover">Apply Filters</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- LOADING / EMPTY / ERROR STATES -->
+          <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm animate-pulse" aria-live="polite">
+            <div class="h-6 w-48 bg-border rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+          </section>
+
+          <section id="state-empty-system" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-slate-gray" aria-hidden="true">receipt_long</span>
+            <h2 class="font-headline text-title-lg text-midnight">No Activity Recorded</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">No audit events have been recorded in this workspace for the configured retention window.</p>
+          </section>
+
+          <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-error" aria-hidden="true">cloud_off</span>
+            <h2 class="font-headline text-title-lg text-midnight">Failed Log Retrieval</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">The audit log store could not be queried. Retry to fetch the latest tamper-resistant event stream.</p>
+            <button type="button" onclick="refreshLogs()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Retry Query</button>
+          </section>
+
+          <!-- READY CONTENT -->
+          <div id="logs-ready-content" class="flex flex-col gap-gutter-md">
+
+            <!-- 5. ACTIVITY LOG TABLE (Desktop & Tablet) -->
+            <section aria-label="System Activity Table" class="hidden md:flex bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex-col">
+              <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+                <span id="table-count" class="font-body text-label-md text-deep-navy">Showing 12 events</span>
+                <span class="font-mono text-label-sm text-slate-gray">Tamper-resistant append-only store · UTC</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Event ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">User</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Role</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Agency</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Activity</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Module</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">IP Address</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Timestamp</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Severity</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logs-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-sm border-t border-border bg-cloud-white/50 flex items-center justify-between gap-gutter-sm">
+                <span id="pagination-info" class="font-body text-body-sm text-slate-gray">Page 1 of 2</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="prev-btn" onclick="changePage(-1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Previous</button>
+                  <button type="button" id="next-btn" onclick="changePage(1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Next</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- MOBILE STACKED CARDS -->
+            <section id="mobile-logs-cards" aria-label="Activity Log Cards" class="md:hidden flex flex-col gap-gutter-sm"></section>
+
+            <!-- NO MATCHING FILTER RESULTS -->
+            <section id="state-no-match" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+              <span class="material-symbols-outlined text-headline-lg text-slate-gray" aria-hidden="true">filter_alt_off</span>
+              <h2 class="font-headline text-title-lg text-midnight">No Matching Filter Results</h2>
+              <p class="font-body text-body-md text-slate-gray max-w-md">No audit events match your current search or filter criteria.</p>
+              <button type="button" onclick="clearFilters()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Clear Filters</button>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 8. ACTIVITY DETAILS DRAWER (Right-side on desktop, full-screen on mobile) -->
+  <div id="drawer-backdrop" hidden onclick="closeDetailsDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="details-drawer" hidden aria-label="Activity Details" class="fixed inset-0 md:inset-y-0 md:left-auto md:right-0 z-50 w-full md:max-w-lg bg-pure-white md:border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <span id="drawer-eyebrow" class="font-mono text-label-sm text-slate-gray">AUDIT EVENT</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-midnight">Event Details</h2>
+      </div>
+      <button type="button" onclick="closeDetailsDrawer()" aria-label="Close details drawer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-between gap-gutter-sm">
+      <span class="font-mono text-label-sm text-slate-gray">Immutable Record</span>
+      <button type="button" onclick="closeDetailsDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Close</button>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const AUDIT_EVENTS = [
+      { id: 'AUD-88412', userId: 'USR-001', user: 'Saeed Al Nuaimi', email: 'saeed@omraya.io', role: 'Platform Admin', agency: 'Platform', activity: 'Security Policy Updated', category: 'Security', module: 'Security', ip: '185.44.12.9', ts: '2026-12-13 10:34:18', severity: 'High', status: 'Success', targetType: 'Policy', targetId: 'POL-SESSION-TTL', ua: 'Chrome 131 · macOS', corrId: 'req_9f2a8c', prev: 'Session TTL: 24h', next: 'Session TTL: 12h', reason: 'Enforce stricter platform admin session rotation' },
+      { id: 'AUD-88411', userId: 'USR-109', user: 'Unknown Actor', email: 'admin-ops@oasisrealty.ae', role: 'Agency Admin', agency: 'Oasis Realty Group', activity: 'Failed Login', category: 'Authentication', module: 'Authentication', ip: '91.204.88.14', ts: '2026-12-13 10:29:04', severity: 'High', status: 'Failed', targetType: 'AuthSession', targetId: 'SESS-ERR-401', ua: 'Firefox 133 · Windows', corrId: 'req_7b11e0', prev: null, next: null, reason: 'Invalid MFA verification code (3rd attempt)' },
+      { id: 'AUD-88410', userId: 'USR-044', user: 'Nadia Al Mansoor', email: 'nadia@skyline.ae', role: 'Agent', agency: 'Skyline Properties', activity: 'Permission Denied', category: 'Security', module: 'Security', ip: '192.168.14.22', ts: '2026-12-13 10:21:55', severity: 'Warning', status: 'Blocked', targetType: 'PlatformAuditLog', targetId: 'AUD-ALL', ua: 'Safari 18 · iOS', corrId: 'req_6c90a1', prev: null, next: null, reason: 'Agent role attempted to access platform-wide audit endpoint' },
+      { id: 'AUD-88409', userId: 'USR-001', user: 'Saeed Al Nuaimi', email: 'saeed@omraya.io', role: 'Platform Admin', agency: 'Platform', activity: 'AI Provider Configuration Updated', category: 'AI Management', module: 'AI Management', ip: '185.44.12.9', ts: '2026-12-13 10:15:30', severity: 'Warning', status: 'Success', targetType: 'AIProvider', targetId: 'PROV-OPENAI', ua: 'Chrome 131 · macOS', corrId: 'req_5a44b2', prev: 'Timeout: 8000ms', next: 'Timeout: 10000ms', reason: 'Mitigate peak-hour gateway timeouts' },
+      { id: 'AUD-88408', userId: 'USR-021', user: 'Tariq Hassan', email: 'tariq@skyline.ae', role: 'Agency Admin', agency: 'Skyline Properties', activity: 'User Role Changed', category: 'User Management', module: 'User Management', ip: '86.98.41.102', ts: '2026-12-13 09:58:12', severity: 'High', status: 'Success', targetType: 'UserAccount', targetId: 'USR-214', ua: 'Chrome 131 · Windows', corrId: 'req_4d21f8', prev: 'Role: Agent', next: 'Role: Manager', reason: 'Promoted to Dubai Marina team lead' },
+      { id: 'AUD-88407', userId: 'SYS-000', user: 'OMRAYA Scheduler', email: 'system@omraya.io', role: 'System', agency: 'Platform', activity: 'Background Job Failed', category: 'System Operations', module: 'System Operations', ip: '10.0.4.18', ts: '2026-12-13 09:45:00', severity: 'Critical', status: 'Failed', targetType: 'Integration', targetId: 'INT-104', ua: 'Worker/Node20', corrId: 'job_33901a', prev: 'Token: Active', next: 'Token: Expired', reason: 'WhatsApp Business OAuth refresh returned HTTP 401' },
+      { id: 'AUD-88406', userId: 'USR-001', user: 'Saeed Al Nuaimi', email: 'saeed@omraya.io', role: 'Platform Admin', agency: 'Desert Rose Estates', activity: 'Agency Activated', category: 'Agency Management', module: 'Agency Management', ip: '185.44.12.9', ts: '2026-12-13 09:30:41', severity: 'Info', status: 'Success', targetType: 'Agency', targetId: 'AG-042', ua: 'Chrome 131 · macOS', corrId: 'req_2c88d4', prev: 'Status: Pending', next: 'Status: Active', reason: 'Onboarding verification completed' },
+      { id: 'AUD-88405', userId: 'USR-033', user: 'Lina Farooq', email: 'lina@marinacrest.ae', role: 'Manager', agency: 'Marina Crest Homes', activity: 'Lead Assigned', category: 'Lead Management', module: 'Lead Management', ip: '94.200.19.77', ts: '2026-12-13 09:12:09', severity: 'Info', status: 'Success', targetType: 'Lead', targetId: 'LD-4491', ua: 'Edge 131 · Windows', corrId: 'req_1e77c9', prev: 'Assignee: Unassigned', next: 'Assignee: Omar Zayed', reason: 'Round-robin assignment rule' },
+      { id: 'AUD-88404', userId: 'USR-021', user: 'Tariq Hassan', email: 'tariq@skyline.ae', role: 'Agency Admin', agency: 'Skyline Properties', activity: 'User Login', category: 'Authentication', module: 'Authentication', ip: '86.98.41.102', ts: '2026-12-13 08:55:02', severity: 'Info', status: 'Success', targetType: 'AuthSession', targetId: 'SESS-8812', ua: 'Chrome 131 · Windows', corrId: 'req_0b12a3', prev: null, next: null, reason: null },
+      { id: 'AUD-88403', userId: 'USR-001', user: 'Saeed Al Nuaimi', email: 'saeed@omraya.io', role: 'Platform Admin', agency: 'Platform', activity: 'Webhook Updated', category: 'Integration Management', module: 'Integration Management', ip: '185.44.12.9', ts: '2026-12-12 18:40:22', severity: 'Warning', status: 'Success', targetType: 'Webhook', targetId: 'WH-02', ua: 'Chrome 131 · macOS', corrId: 'req_9a00e1', prev: 'Replay Window: 600s', next: 'Replay Window: 300s', reason: 'Hardened webhook replay protection' }
+    ];
+
+    let roleMode = 'PLATFORM_ADMIN';
+    let auditMode = 'ALL';
+    let currentPage = 1;
+    const pageSize = 6;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function toggleFiltersPanel() {
+      const panel = document.getElementById('filters-panel');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setRoleMode(mode) {
+      roleMode = mode;
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode === 'AGENT_BLOCKED';
+      const scoped = mode === 'AGENCY_ADMIN' || mode === 'SALES_MANAGER';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('audit-workspace').hidden = blocked;
+      document.getElementById('role-scoped-banner').hidden = !scoped;
+      if (mode === 'AGENCY_ADMIN') {
+        document.getElementById('role-scoped-text').textContent = 'Scoped Audit View (Agency Admin): Showing authorized activity for Skyline Properties only.';
+      } else if (mode === 'SALES_MANAGER') {
+        document.getElementById('role-scoped-text').textContent = 'Scoped Audit View (Sales Manager): Showing team-level lead and login activity only.';
+      }
+      currentPage = 1;
+      renderLogs();
+    }
+
+    function setAuditMode(mode) {
+      auditMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('bg-deep-navy', active);
+        btn.classList.toggle('text-on-deep-navy', active);
+        btn.classList.toggle('text-slate-gray', !active);
+        btn.classList.toggle('hover:bg-cloud-white', !active);
+      });
+      currentPage = 1;
+      renderLogs();
+    }
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-empty-system').hidden = state !== 'empty-system';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('logs-ready-content').hidden = state !== 'ready';
+    }
+
+    function toggleExportMenu() {
+      const menu = document.getElementById('export-menu');
+      const btn = document.getElementById('export-menu-btn');
+      const nextHidden = !menu.hidden;
+      menu.hidden = nextHidden;
+      btn.setAttribute('aria-expanded', String(!nextHidden));
+    }
+
+    function exportLogs(format) {
+      const scope = document.getElementById('export-scope').value;
+      document.getElementById('export-menu').hidden = true;
+      document.getElementById('export-menu-btn').setAttribute('aria-expanded', 'false');
+      showToast(`Exporting audit logs (${format} · ${scope})...`);
+      setTimeout(() => {
+        showToast(`Audit export completed (${format}). Access recorded in audit trail.`);
+      }, 650);
+    }
+
+    function refreshLogs() {
+      setViewState('loading');
+      document.getElementById('view-state-select').value = 'loading';
+      setTimeout(() => {
+        setViewState('ready');
+        document.getElementById('view-state-select').value = 'ready';
+        renderLogs();
+        showToast('Activity logs refreshed.');
+      }, 350);
+    }
+
+    function clearFilters() {
+      ['f-role', 'f-agency', 'f-category', 'f-status', 'f-severity'].forEach(id => {
+        document.getElementById(id).value = 'ALL';
+      });
+      document.getElementById('f-range').value = '30d';
+      document.getElementById('f-sort').value = 'newest';
+      document.getElementById('global-search').value = '';
+      setAuditMode('ALL');
+      currentPage = 1;
+      renderLogs();
+    }
+
+    function severityBadge(sev) {
+      if (sev === 'Critical') return 'bg-error text-on-error';
+      if (sev === 'High') return 'bg-warning-tint text-on-warning-tint';
+      if (sev === 'Warning') return 'bg-blue-tint text-on-blue-tint';
+      return 'bg-cloud-white text-deep-navy border border-border';
+    }
+
+    function statusBadge(st) {
+      if (st === 'Success') return 'bg-success-tint text-on-success-tint';
+      if (st === 'Blocked') return 'bg-warning-tint text-on-warning-tint';
+      return 'bg-error text-on-error';
+    }
+
+    function getFilteredLogs() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      const range = document.getElementById('f-range').value;
+      const role = document.getElementById('f-role').value;
+      const agency = document.getElementById('f-agency').value;
+      const cat = document.getElementById('f-category').value;
+      const status = document.getElementById('f-status').value;
+      const sev = document.getElementById('f-severity').value;
+      const sort = document.getElementById('f-sort').value;
+
+      let list = AUDIT_EVENTS.filter(e => {
+        if (roleMode === 'AGENCY_ADMIN' && e.agency !== 'Skyline Properties') return false;
+        if (roleMode === 'SALES_MANAGER' && e.category !== 'Lead Management' && e.category !== 'Authentication') return false;
+        if (auditMode === 'SECURITY' && e.category !== 'Security' && e.activity !== 'Failed Login' && e.activity !== 'User Role Changed') return false;
+        if (range === 'today' && !e.ts.startsWith('2026-12-13')) return false;
+        if (role !== 'ALL' && e.role !== role) return false;
+        if (agency !== 'ALL' && e.agency !== agency) return false;
+        if (cat !== 'ALL' && e.category !== cat) return false;
+        if (status !== 'ALL' && e.status !== status) return false;
+        if (sev !== 'ALL' && e.severity !== sev) return false;
+        if (q && !e.id.toLowerCase().includes(q) && !e.user.toLowerCase().includes(q) && !e.email.toLowerCase().includes(q) && !e.activity.toLowerCase().includes(q) && !e.agency.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => sort === 'newest' ? b.ts.localeCompare(a.ts) : a.ts.localeCompare(b.ts));
+      return list;
+    }
+
+    function renderActiveChips() {
+      const pairs = [
+        { id: 'f-role', label: 'Role' },
+        { id: 'f-agency', label: 'Agency' },
+        { id: 'f-category', label: 'Category' },
+        { id: 'f-status', label: 'Status' },
+        { id: 'f-severity', label: 'Severity' }
+      ];
+      const chips = pairs.filter(p => document.getElementById(p.id).value !== 'ALL').map(p => {
+        const val = document.getElementById(p.id).value;
+        return `<button type="button" onclick="document.getElementById('${p.id}').value='ALL'; currentPage=1; renderLogs();" class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-mono text-label-sm inline-flex items-center gap-1">${p.label}: ${val} <span aria-hidden="true">×</span></button>`;
+      });
+      document.getElementById('active-chips').innerHTML = chips.join('');
+    }
+
+    function changePage(d) { currentPage += d; renderLogs(); }
+
+    function renderLogs() {
+      renderActiveChips();
+      const filtered = getFilteredLogs();
+
+      document.getElementById('sum-total').textContent = filtered.length;
+      document.getElementById('sum-user').textContent = filtered.filter(e => e.category === 'Authentication' || e.category === 'Lead Management').length;
+      document.getElementById('sum-security').textContent = filtered.filter(e => e.category === 'Security' || e.activity === 'Failed Login').length;
+      document.getElementById('sum-admin').textContent = filtered.filter(e => e.role === 'Platform Admin' || e.role === 'Agency Admin').length;
+      document.getElementById('sum-failed').textContent = filtered.filter(e => e.status === 'Failed' || e.status === 'Blocked').length;
+
+      const noMatch = filtered.length === 0;
+      document.getElementById('state-no-match').hidden = !noMatch;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      const slice = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+      document.getElementById('table-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`;
+      document.getElementById('pagination-info').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-btn').disabled = currentPage <= 1;
+      document.getElementById('next-btn').disabled = currentPage >= totalPages;
+
+      document.getElementById('logs-tbody').innerHTML = slice.map(e => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-royal-blue">${e.id}</td>
+          <td class="py-gutter-sm px-gutter-sm font-label text-midnight">${e.user}</td>
+          <td class="py-gutter-sm px-gutter-sm text-slate-gray">${e.role}</td>
+          <td class="py-gutter-sm px-gutter-sm text-deep-navy">${e.agency}</td>
+          <td class="py-gutter-sm px-gutter-sm text-midnight">${e.activity}</td>
+          <td class="py-gutter-sm px-gutter-sm text-slate-gray">${e.module}</td>
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-slate-gray">${e.ip}</td>
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-slate-gray">${e.ts}</td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${severityBadge(e.severity)}">${e.severity}</span></td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(e.status)}">${e.status}</span></td>
+          <td class="py-gutter-sm px-gutter-sm text-right">
+            <button type="button" onclick="openDetailsDrawer('${e.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white transition-colors">View Details</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mobile-logs-cards').innerHTML = slice.map(e => `
+        <article class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-label-sm text-royal-blue">${e.id}</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${severityBadge(e.severity)}">${e.severity}</span>
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(e.status)}">${e.status}</span>
+            </div>
+          </div>
+          <h3 class="font-headline text-title-md text-midnight">${e.activity}</h3>
+          <p class="font-body text-body-sm text-slate-gray">${e.user} (${e.role}) · ${e.agency}</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+            <span class="font-mono text-label-sm text-slate-gray">${e.ts}</span>
+            <button type="button" onclick="openDetailsDrawer('${e.id}')" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy">View Details</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openDetailsDrawer(id) {
+      const e = AUDIT_EVENTS.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('drawer-eyebrow').textContent = `${e.id} · ${e.category.toUpperCase()}`;
+      document.getElementById('drawer-title').textContent = e.activity;
+
+      const changeHtml = (e.prev || e.next || e.reason) ? `
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Change Details</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+            ${e.prev ? `<div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Previous Value</span><span class="font-mono text-midnight">${e.prev}</span></div>` : ''}
+            ${e.next ? `<div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Updated Value</span><span class="font-mono text-on-success-tint">${e.next}</span></div>` : ''}
+            ${e.reason ? `<div class="p-gutter-sm flex flex-col gap-1"><span class="text-slate-gray">Recorded Reason</span><span class="text-midnight">${e.reason}</span></div>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-deep-navy shrink-0" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-slate-gray">Append-only audit record. Passwords, API keys, and private customer payloads are redacted.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Event Information</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Event ID</span><span class="font-mono text-midnight">${e.id}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Category</span><span class="text-midnight">${e.category}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Severity / Status</span><span class="font-mono text-midnight">${e.severity} · ${e.status}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Timestamp (UTC)</span><span class="font-mono text-slate-gray">${e.ts}</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">User Information</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">User ID</span><span class="font-mono text-midnight">${e.userId}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">User Name</span><span class="text-midnight">${e.user}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Email</span><span class="font-mono text-midnight">${e.email}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Assigned Role</span><span class="text-midnight">${e.role}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Associated Agency</span><span class="text-midnight">${e.agency}</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Event Context</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Module</span><span class="text-midnight">${e.module}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Target Resource</span><span class="font-mono text-midnight">${e.targetType} (${e.targetId})</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Source IP</span><span class="font-mono text-midnight">${e.ip}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Device / Browser</span><span class="text-midnight">${e.ua}</span></div>
+            <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Correlation ID</span><span class="font-mono text-slate-gray">${e.corrId}</span></div>
+          </div>
+        </div>
+
+        ${changeHtml}
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+
+    function closeDetailsDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('details-drawer').hidden = true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('export-menu');
+      const btn = document.getElementById('export-menu-btn');
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    renderLogs();
+  </script>
+
+
+</body></html>
