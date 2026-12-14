@@ -1,0 +1,1134 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-20 — Support Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-integrations/OmrayaIntegrations.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-activity-logs/OmrayaActivityLogs.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <a href="OmrayaSupportManagement.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Support Management</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Platform Settings module is accessible from Platform Overview.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">Support Management</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search Ticket ID, subject, agency, or requester..." aria-label="Global search" oninput="currentPage=1; renderAll();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (Scoped)</option>
+            <option value="AGENT_BLOCKED">Role: Agent (403 Blocked)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;1 high-priority ticket approaching response target (TKT-2041).&#39;)" aria-label="Support Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Insufficient Permissions</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Platform-wide Support Management is restricted to authorized Platform Administrators and permitted Agency Admins.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="support-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- AGENCY ADMIN SCOPED BANNER -->
+          <div id="agency-scoped-banner" hidden class="bg-blue-tint border border-royal-blue rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-blue-tint" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-sm text-on-blue-tint">Scoped View (Agency Admin): Showing tickets for <strong>Skyline Properties</strong> only. Internal admin notes are hidden.</span>
+            </div>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="font-body text-label-md text-on-blue-tint underline">Switch to Platform Admin</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Support Management</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Manage agency support requests, resolve reported issues, and monitor support activity across OMRAYA.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="refreshTickets()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Refresh</span>
+              </button>
+
+              <button type="button" onclick="exportTickets()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Tickets</span>
+              </button>
+
+              <button id="create-ticket-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openCreateTicketDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span>Create Ticket</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. FIVE SUPPORT SUMMARY CARDS -->
+          <section aria-label="Support Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Tickets</span>
+              <span id="sum-total" class="font-headline text-headline-md text-midnight tabular-nums">8</span>
+              <span class="font-body text-body-sm text-slate-gray">Recorded requests</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Open Tickets</span>
+              <span id="sum-open" class="font-headline text-headline-md text-royal-blue tabular-nums">2</span>
+              <span class="font-body text-body-sm text-slate-gray">Awaiting resolution</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">In Progress</span>
+              <span id="sum-progress" class="font-headline text-headline-md text-deep-navy tabular-nums">3</span>
+              <span class="font-body text-body-sm text-slate-gray">Currently handled</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">High Priority</span>
+              <span id="sum-high" class="font-headline text-headline-md text-error tabular-nums">2</span>
+              <span class="font-body text-body-sm text-slate-gray">Open high / critical</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Resolved Tickets</span>
+              <span id="sum-resolved" class="font-headline text-headline-md text-on-success-tint tabular-nums">2</span>
+              <span class="font-body text-body-sm text-slate-gray">Successfully resolved</span>
+            </div>
+          </section>
+
+          <!-- 6. SEARCH & FILTERS TOOLBAR -->
+          <section aria-label="Ticket Filters" class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-deep-navy" aria-hidden="true">filter_list</span>
+                <h2 class="font-headline text-title-md text-midnight">Filter Support Tickets</h2>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <label for="view-state-select" class="font-body text-body-sm text-slate-gray">State:</label>
+                <select id="view-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  <option value="ready" selected>Live Data</option>
+                  <option value="loading">Loading</option>
+                  <option value="empty">No Tickets Available</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-gutter-sm">
+              <select id="f-status" onchange="currentPage=1; renderAll();" aria-label="Filter by status" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Waiting for Customer">Waiting for Customer</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+                <option value="Reopened">Reopened</option>
+              </select>
+
+              <select id="f-priority" onchange="currentPage=1; renderAll();" aria-label="Filter by priority" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+
+              <select id="f-category" onchange="currentPage=1; renderAll();" aria-label="Filter by category" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Categories</option>
+                <option value="Account &amp; Access">Account &amp; Access</option>
+                <option value="Lead Management">Lead Management</option>
+                <option value="AI &amp; Chatbot">AI &amp; Chatbot</option>
+                <option value="Integrations">Integrations</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+
+              <select id="f-assigned" onchange="currentPage=1; renderAll();" aria-label="Filter by assigned administrator" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Assignees</option>
+                <option value="Saeed Al Nuaimi">Saeed Al Nuaimi</option>
+                <option value="Huda Al Kaabi">Huda Al Kaabi</option>
+                <option value="Unassigned">Unassigned</option>
+              </select>
+
+              <select id="f-agency" onchange="currentPage=1; renderAll();" aria-label="Filter by agency" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="ALL">All Agencies</option>
+                <option value="Skyline Properties">Skyline Properties</option>
+                <option value="Oasis Realty Group">Oasis Realty Group</option>
+                <option value="Marina Crest Homes">Marina Crest Homes</option>
+                <option value="Desert Rose Estates">Desert Rose Estates</option>
+                <option value="Al Noor Brokerage">Al Noor Brokerage</option>
+              </select>
+
+              <select id="f-range" onchange="currentPage=1; renderAll();" aria-label="Filter by date range" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="today">Today</option>
+              </select>
+
+              <select id="f-sort" onchange="renderAll();" aria-label="Sort order" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div id="active-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="clearFilters()" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">Clear Filters</button>
+                <button type="button" onclick="currentPage=1; renderAll(); showToast(&#39;Support filters applied.&#39;);" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-sm hover:bg-royal-blue-hover">Apply Filters</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- LOADING & EMPTY STATES -->
+          <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm animate-pulse" aria-live="polite">
+            <div class="h-6 w-48 bg-border rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+          </section>
+
+          <section id="state-empty" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-slate-gray" aria-hidden="true">support_agent</span>
+            <h2 class="font-headline text-title-lg text-midnight">No Support Tickets Available</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">No tickets match your current filters or search query.</p>
+            <button type="button" onclick="clearFilters()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Clear Filters</button>
+          </section>
+
+          <!-- READY CONTENT -->
+          <div id="support-ready-content" class="flex flex-col gap-gutter-lg">
+
+            <!-- 5. SUPPORT TICKET TABLE (Desktop / Tablet) -->
+            <section aria-label="Support Ticket Table" class="hidden md:flex bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex-col">
+              <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+                <span id="ticket-count" class="font-body text-label-md text-deep-navy">Showing 8 tickets</span>
+                <span class="font-mono text-label-sm text-slate-gray">Tenant-isolated support queue</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Ticket ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Subject</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Agency</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Submitted By</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Category</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Priority</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Assigned To</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Updated</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tickets-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-sm border-t border-border bg-cloud-white/50 flex items-center justify-between gap-gutter-sm">
+                <span id="pagination-info" class="font-body text-body-sm text-slate-gray">Page 1 of 2</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="prev-btn" onclick="changePage(-1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Previous</button>
+                  <button type="button" id="next-btn" onclick="changePage(1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">Next</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- MOBILE TICKET CARDS -->
+            <section id="mobile-tickets-cards" aria-label="Support Ticket Cards" class="md:hidden flex flex-col gap-gutter-sm"></section>
+
+            <!-- 15. SUPPORT ANALYTICS -->
+            <section aria-label="Support Analytics" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-md">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Support Analytics</h2>
+                <p class="font-body text-body-sm text-slate-gray">Response and resolution times exclude &#34;Waiting for Customer&#34; hold intervals.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <div class="p-gutter-md rounded-lg border border-border bg-cloud-white/40 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-slate-gray">Avg First Response</span>
+                  <span class="font-headline text-title-lg text-royal-blue tabular-nums">18m</span>
+                  <span class="font-body text-body-sm text-slate-gray">First admin reply</span>
+                </div>
+                <div class="p-gutter-md rounded-lg border border-border bg-cloud-white/40 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-slate-gray">Avg Resolution Time</span>
+                  <span class="font-headline text-title-lg text-midnight tabular-nums">3h 42m</span>
+                  <span class="font-body text-body-sm text-slate-gray">Excl. customer wait</span>
+                </div>
+                <div class="p-gutter-md rounded-lg border border-border bg-cloud-white/40 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-slate-gray">Saeed Al Nuaimi</span>
+                  <span class="font-headline text-title-lg text-deep-navy tabular-nums">4 active</span>
+                  <span class="font-body text-body-sm text-slate-gray">Assigned workload</span>
+                </div>
+                <div class="p-gutter-md rounded-lg border border-border bg-cloud-white/40 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-slate-gray">Huda Al Kaabi</span>
+                  <span class="font-headline text-title-lg text-deep-navy tabular-nums">3 active</span>
+                  <span class="font-body text-body-sm text-slate-gray">Assigned workload</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-midnight">Tickets Created Over Time</h3>
+                  <svg viewBox="0 0 420 120" class="w-full h-32" role="img" aria-label="Tickets created trend">
+                    <line x1="20" y1="100" x2="400" y2="100" stroke="#E2E8F0" stroke-width="1"></line>
+                    <rect x="38" y="64" width="28" height="36" rx="4" fill="#2563EB"></rect>
+                    <rect x="98" y="48" width="28" height="52" rx="4" fill="#2563EB"></rect>
+                    <rect x="158" y="56" width="28" height="44" rx="4" fill="#2563EB"></rect>
+                    <rect x="218" y="34" width="28" height="66" rx="4" fill="#2563EB"></rect>
+                    <rect x="278" y="42" width="28" height="58" rx="4" fill="#2563EB"></rect>
+                    <rect x="338" y="28" width="28" height="72" rx="4" fill="#06B6D4"></rect>
+                    <text x="52" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W1</text>
+                    <text x="112" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W2</text>
+                    <text x="172" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W3</text>
+                    <text x="232" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W4</text>
+                    <text x="292" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W5</text>
+                    <text x="352" y="114" text-anchor="middle" fill="#64748B" font-size="10" font-family="Spline Sans Mono, monospace">W6</text>
+                  </svg>
+                </div>
+
+                <div class="border border-border rounded-lg p-gutter-md bg-cloud-white/40 flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-midnight">Tickets by Category</h3>
+                  <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+                    <div class="flex justify-between"><span>Integrations</span><span class="font-mono text-midnight">3 (37.5%)</span></div>
+                    <div class="flex justify-between"><span>AI &amp; Chatbot</span><span class="font-mono text-midnight">2 (25.0%)</span></div>
+                    <div class="flex justify-between"><span>Lead Management</span><span class="font-mono text-midnight">1 (12.5%)</span></div>
+                    <div class="flex justify-between"><span>Account &amp; Access</span><span class="font-mono text-midnight">1 (12.5%)</span></div>
+                    <div class="flex justify-between"><span>General Inquiry</span><span class="font-mono text-midnight">1 (12.5%)</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- TICKET DETAILS / CONVERSATION / TIMELINE DRAWER -->
+  <div id="drawer-backdrop" hidden onclick="closeDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="support-drawer" hidden aria-label="Ticket Details Drawer" class="fixed inset-0 md:inset-y-0 md:left-auto md:right-0 z-50 w-full md:max-w-2xl bg-pure-white md:border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col min-w-0">
+        <span id="drawer-eyebrow" class="font-mono text-label-sm text-slate-gray">TICKET</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-midnight truncate">Ticket Subject</h2>
+      </div>
+      <button type="button" onclick="closeDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+    <div id="drawer-footer" class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm"></div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const TICKETS = [
+      {
+        id: 'TKT-2041', subject: 'WhatsApp Business Webhook Token Expired', agency: 'Oasis Realty Group', agencyId: 'AG-018',
+        requester: 'Rami Al Mansoor', email: 'rami@oasisrealty.ae', reqRole: 'Agency Admin', category: 'Integrations',
+        priority: 'High', assignedTo: 'Saeed Al Nuaimi', created: '2026-12-13 09:45', updated: '2026-12-13 10:32', status: 'In Progress',
+        desc: 'Inbound WhatsApp messages stopped syncing to our lead queue at 09:40 UTC after token rotation.',
+        messages: [
+          { sender: 'Rami Al Mansoor', role: 'Agency Admin', ts: '09:45 UTC', internal: false, text: 'Our WhatsApp Business integration started returning 401 errors this morning.' },
+          { sender: 'Saeed Al Nuaimi', role: 'Platform Admin', ts: '09:58 UTC', internal: true, text: 'Checked Integration Logs (EVT-5040). OAuth token expired; guiding agency admin through re-auth.' },
+          { sender: 'Saeed Al Nuaimi', role: 'Platform Admin', ts: '10:04 UTC', internal: false, text: 'Hi Rami, we see the expired Meta token on our end. Please re-authorize in Integration Settings and let us know once done.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Rami Al Mansoor', ts: '2026-12-13 09:45 UTC' },
+          { event: 'Ticket Assigned to Saeed Al Nuaimi', user: 'System', ts: '2026-12-13 09:47 UTC' },
+          { event: 'Status Changed to In Progress', user: 'Saeed Al Nuaimi', ts: '2026-12-13 09:58 UTC' },
+          { event: 'Internal Note Added', user: 'Saeed Al Nuaimi', ts: '2026-12-13 09:58 UTC' },
+          { event: 'Support Reply Sent', user: 'Saeed Al Nuaimi', ts: '2026-12-13 10:04 UTC' }
+        ]
+      },
+      {
+        id: 'TKT-2040', subject: 'AI Chatbot Greeting Customization Question', agency: 'Skyline Properties', agencyId: 'AG-004',
+        requester: 'Tariq Hassan', email: 'tariq@skyline.ae', reqRole: 'Agency Admin', category: 'AI & Chatbot',
+        priority: 'Low', assignedTo: 'Huda Al Kaabi', created: '2026-12-13 08:20', updated: '2026-12-13 09:15', status: 'Waiting for Customer',
+        desc: 'Can we configure separate Arabic and English greeting messages for our Marina landing page widget?',
+        messages: [
+          { sender: 'Tariq Hassan', role: 'Agency Admin', ts: '08:20 UTC', internal: false, text: 'Looking to set bilingual greetings on the chatbot widget.' },
+          { sender: 'Huda Al Kaabi', role: 'Platform Admin', ts: '09:15 UTC', internal: false, text: 'Yes! Under Settings > AI Chatbot, enable Bilingual Greeting and confirm if you need RTL preview enabled.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Tariq Hassan', ts: '2026-12-13 08:20 UTC' },
+          { event: 'Status Changed to Waiting for Customer', user: 'Huda Al Kaabi', ts: '2026-12-13 09:15 UTC' }
+        ]
+      },
+      {
+        id: 'TKT-2039', subject: 'Lead Assignment Rule Not Triggering for Night Leads', agency: 'Marina Crest Homes', agencyId: 'AG-021',
+        requester: 'Lina Farooq', email: 'lina@marinacrest.ae', reqRole: 'Manager', category: 'Lead Management',
+        priority: 'High', assignedTo: 'Unassigned', created: '2026-12-13 07:10', updated: '2026-12-13 07:10', status: 'Open',
+        desc: 'Leads arriving after 22:00 GST remained unassigned instead of routing to the on-call team.',
+        messages: [
+          { sender: 'Lina Farooq', role: 'Manager', ts: '07:10 UTC', internal: false, text: 'Three leads from last night stayed in Unassigned queue.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Lina Farooq', ts: '2026-12-13 07:10 UTC' }
+        ]
+      },
+      {
+        id: 'TKT-2038', subject: 'Unable to Access Agency Workspace After Password Reset', agency: 'Desert Rose Estates', agencyId: 'AG-042',
+        requester: 'Mona Al Suwaidi', email: 'mona@desertrose.ae', reqRole: 'Agency Admin', category: 'Account & Access',
+        priority: 'Medium', assignedTo: 'Saeed Al Nuaimi', created: '2026-12-12 16:40', updated: '2026-12-12 17:15', status: 'Resolved',
+        desc: 'Workspace showed pending activation after completing password reset.',
+        messages: [
+          { sender: 'Mona Al Suwaidi', role: 'Agency Admin', ts: '16:40 UTC', internal: false, text: 'Getting a pending screen after resetting my password.' },
+          { sender: 'Saeed Al Nuaimi', role: 'Platform Admin', ts: '17:15 UTC', internal: false, text: 'Resolved: Completed workspace activation and verified login access.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Mona Al Suwaidi', ts: '2026-12-12 16:40 UTC' },
+          { event: 'Ticket Resolved', user: 'Saeed Al Nuaimi', ts: '2026-12-12 17:15 UTC' }
+        ]
+      },
+      {
+        id: 'TKT-2037', subject: 'Website Form Origin Allowlist Update', agency: 'Al Noor Brokerage', agencyId: 'AG-011',
+        requester: 'Zaid Al Hashimi', email: 'zaid@alnoor.ae', reqRole: 'Agency Admin', category: 'Integrations',
+        priority: 'Medium', assignedTo: 'Huda Al Kaabi', created: '2026-12-12 14:05', updated: '2026-12-12 15:20', status: 'Assigned',
+        desc: 'Please add our new subdomain listings.alnoor.ae to the Website Lead Forms allowlist.',
+        messages: [
+          { sender: 'Zaid Al Hashimi', role: 'Agency Admin', ts: '14:05 UTC', internal: false, text: 'Need to whitelist listings.alnoor.ae.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Zaid Al Hashimi', ts: '2026-12-12 14:05 UTC' },
+          { event: 'Ticket Assigned to Huda Al Kaabi', user: 'Saeed Al Nuaimi', ts: '2026-12-12 15:20 UTC' }
+        ]
+      },
+      {
+        id: 'TKT-2036', subject: 'CSV Export Formatting for Arabic Property Names', agency: 'Skyline Properties', agencyId: 'AG-004',
+        requester: 'Tariq Hassan', email: 'tariq@skyline.ae', reqRole: 'Agency Admin', category: 'General Inquiry',
+        priority: 'Low', assignedTo: 'Huda Al Kaabi', created: '2026-12-11 11:30', updated: '2026-12-11 14:00', status: 'Closed',
+        desc: 'Requested UTF-8 BOM support for Excel CSV exports.',
+        messages: [
+          { sender: 'Huda Al Kaabi', role: 'Platform Admin', ts: '14:00 UTC', internal: false, text: 'UTF-8 BOM is now enabled on all agency CSV exports.' }
+        ],
+        timeline: [
+          { event: 'Ticket Created', user: 'Tariq Hassan', ts: '2026-12-11 11:30 UTC' },
+          { event: 'Ticket Closed', user: 'Huda Al Kaabi', ts: '2026-12-11 14:00 UTC' }
+        ]
+      }
+    ];
+
+    let roleMode = 'PLATFORM_ADMIN';
+    let currentPage = 1;
+    const pageSize = 5;
+    let activeTicketId = null;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function setRoleMode(mode) {
+      roleMode = mode;
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode === 'AGENT_BLOCKED';
+      const scoped = mode === 'AGENCY_ADMIN';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('support-workspace').hidden = blocked;
+      document.getElementById('agency-scoped-banner').hidden = !scoped;
+      currentPage = 1;
+      renderAll();
+    }
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      document.getElementById('support-ready-content').hidden = state !== 'ready';
+    }
+
+    function refreshTickets() {
+      setViewState('loading');
+      document.getElementById('view-state-select').value = 'loading';
+      setTimeout(() => {
+        setViewState('ready');
+        document.getElementById('view-state-select').value = 'ready';
+        renderAll();
+        showToast('Support queue refreshed.');
+      }, 350);
+    }
+
+    function exportTickets() {
+      showToast('Exported authorized support tickets (CSV) with active filters.');
+    }
+
+    function clearFilters() {
+      ['f-status', 'f-priority', 'f-category', 'f-assigned', 'f-agency'].forEach(id => {
+        document.getElementById(id).value = 'ALL';
+      });
+      document.getElementById('f-range').value = '30d';
+      document.getElementById('f-sort').value = 'newest';
+      document.getElementById('global-search').value = '';
+      document.getElementById('view-state-select').value = 'ready';
+      setViewState('ready');
+      currentPage = 1;
+      renderAll();
+    }
+
+    function priorityBadge(p) {
+      if (p === 'Critical') return 'bg-error text-on-error';
+      if (p === 'High') return 'bg-warning-tint text-on-warning-tint';
+      if (p === 'Medium') return 'bg-blue-tint text-on-blue-tint';
+      return 'bg-cloud-white text-slate-gray border border-border';
+    }
+
+    function statusBadge(s) {
+      if (s === 'Resolved' || s === 'Closed') return 'bg-success-tint text-on-success-tint';
+      if (s === 'Waiting for Customer' || s === 'Reopened') return 'bg-warning-tint text-on-warning-tint';
+      if (s === 'Open') return 'bg-blue-tint text-on-blue-tint';
+      return 'bg-cyan-tint text-on-cyan-tint';
+    }
+
+    function getFilteredTickets() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      const st = document.getElementById('f-status').value;
+      const pr = document.getElementById('f-priority').value;
+      const cat = document.getElementById('f-category').value;
+      const asg = document.getElementById('f-assigned').value;
+      const ag = document.getElementById('f-agency').value;
+      const range = document.getElementById('f-range').value;
+      const sort = document.getElementById('f-sort').value;
+
+      let list = TICKETS.filter(t => {
+        if (roleMode === 'AGENCY_ADMIN' && t.agency !== 'Skyline Properties') return false;
+        if (range === 'today' && !t.created.startsWith('2026-12-13')) return false;
+        if (st !== 'ALL' && t.status !== st) return false;
+        if (pr !== 'ALL' && t.priority !== pr) return false;
+        if (cat !== 'ALL' && t.category !== cat) return false;
+        if (asg !== 'ALL' && t.assignedTo !== asg) return false;
+        if (ag !== 'ALL' && t.agency !== ag) return false;
+        if (q && !t.id.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q) && !t.agency.toLowerCase().includes(q) && !t.requester.toLowerCase().includes(q) && !t.assignedTo.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => sort === 'newest' ? b.created.localeCompare(a.created) : a.created.localeCompare(b.created));
+      return list;
+    }
+
+    function renderChips() {
+      const pairs = [
+        { id: 'f-status', label: 'Status' },
+        { id: 'f-priority', label: 'Priority' },
+        { id: 'f-category', label: 'Category' },
+        { id: 'f-assigned', label: 'Assignee' },
+        { id: 'f-agency', label: 'Agency' }
+      ];
+      document.getElementById('active-chips').innerHTML = pairs
+        .filter(p => document.getElementById(p.id).value !== 'ALL')
+        .map(p => `<button type="button" onclick="document.getElementById('${p.id}').value='ALL'; currentPage=1; renderAll();" class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-mono text-label-sm inline-flex items-center gap-1">${p.label}: ${document.getElementById(p.id).value} <span aria-hidden="true">×</span></button>`)
+        .join('');
+    }
+
+    function changePage(d) { currentPage += d; renderAll(); }
+
+    function renderAll() {
+      renderChips();
+      const filtered = getFilteredTickets();
+
+      document.getElementById('sum-total').textContent = filtered.length;
+      document.getElementById('sum-open').textContent = filtered.filter(t => t.status === 'Open' || t.status === 'Reopened').length;
+      document.getElementById('sum-progress').textContent = filtered.filter(t => t.status === 'In Progress' || t.status === 'Assigned' || t.status === 'Waiting for Customer').length;
+      document.getElementById('sum-high').textContent = filtered.filter(t => (t.priority === 'High' || t.priority === 'Critical') && t.status !== 'Resolved' && t.status !== 'Closed').length;
+      document.getElementById('sum-resolved').textContent = filtered.filter(t => t.status === 'Resolved' || t.status === 'Closed').length;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      const slice = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+      document.getElementById('ticket-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'ticket' : 'tickets'}`;
+      document.getElementById('pagination-info').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-btn').disabled = currentPage <= 1;
+      document.getElementById('next-btn').disabled = currentPage >= totalPages;
+
+      document.getElementById('tickets-tbody').innerHTML = slice.length ? slice.map(t => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-royal-blue">${t.id}</td>
+          <td class="py-gutter-sm px-gutter-sm font-label text-midnight">${t.subject}</td>
+          <td class="py-gutter-sm px-gutter-sm text-deep-navy">${t.agency}</td>
+          <td class="py-gutter-sm px-gutter-sm text-slate-gray">${t.requester}</td>
+          <td class="py-gutter-sm px-gutter-sm text-slate-gray">${t.category}</td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${priorityBadge(t.priority)}">${t.priority}</span></td>
+          <td class="py-gutter-sm px-gutter-sm text-midnight">${t.assignedTo}</td>
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-slate-gray">${t.updated}</td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(t.status)}">${t.status}</span></td>
+          <td class="py-gutter-sm px-gutter-sm text-right">
+            <button type="button" onclick="openTicketDrawer('${t.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white transition-colors">View Details</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="10" class="py-gutter-lg text-center text-slate-gray">No support tickets match the active filters.</td></tr>`;
+
+      document.getElementById('mobile-tickets-cards').innerHTML = slice.map(t => `
+        <article class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-label-sm text-royal-blue">${t.id}</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${priorityBadge(t.priority)}">${t.priority}</span>
+              <span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(t.status)}">${t.status}</span>
+            </div>
+          </div>
+          <h3 class="font-headline text-title-md text-midnight">${t.subject}</h3>
+          <p class="font-body text-body-sm text-slate-gray">${t.agency} · ${t.requester}</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+            <span class="font-mono text-label-sm text-slate-gray">${t.updated}</span>
+            <button type="button" onclick="openTicketDrawer('${t.id}')" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy">View Details</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openTicketDrawer(id) {
+      const t = TICKETS.find(x => x.id === id);
+      if (!t) return;
+      activeTicketId = id;
+      const isAgencyAdmin = roleMode === 'AGENCY_ADMIN';
+
+      document.getElementById('drawer-eyebrow').textContent = `${t.id} · ${t.category.toUpperCase()}`;
+      document.getElementById('drawer-title').textContent = t.subject;
+
+      const visibleMsgs = t.messages.filter(m => !isAgencyAdmin || !m.internal);
+
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-slate-gray">REQUESTER</span>
+            <span class="font-label text-midnight">${t.requester} (${t.reqRole})</span>
+            <span class="font-mono text-body-sm text-slate-gray">${t.email}</span>
+            <span class="font-body text-body-sm text-deep-navy">${t.agency} (${t.agencyId})</span>
+          </div>
+          <div class="p-gutter-sm rounded border border-border bg-cloud-white/40 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-slate-gray">OWNERSHIP &amp; STATUS</span>
+            <div class="flex items-center justify-between"><span class="text-body-sm text-slate-gray">Assignee:</span><span class="font-body text-body-sm text-midnight">${t.assignedTo}</span></div>
+            <div class="flex items-center justify-between"><span class="text-body-sm text-slate-gray">Priority:</span><span class="px-gutter-xs py-0.5 rounded-full font-mono text-label-sm ${priorityBadge(t.priority)}">${t.priority}</span></div>
+            <div class="flex items-center justify-between"><span class="text-body-sm text-slate-gray">Status:</span><span class="px-gutter-xs py-0.5 rounded-full font-mono text-label-sm ${statusBadge(t.status)}">${t.status}</span></div>
+          </div>
+        </div>
+
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex flex-col gap-1">
+          <span class="font-body text-label-md text-deep-navy">Description</span>
+          <p class="font-body text-body-sm text-midnight">${t.desc}</p>
+        </div>
+
+        ${!isAgencyAdmin ? `
+          <div class="p-gutter-md rounded-lg border border-border bg-pure-white grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="d-assign" class="font-body text-label-sm text-slate-gray">Assign Admin</label>
+              <select id="d-assign" onchange="updateTicketField('${t.id}', 'assignedTo', this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <option ${t.assignedTo==='Saeed Al Nuaimi'?'selected':''}>Saeed Al Nuaimi</option>
+                <option ${t.assignedTo==='Huda Al Kaabi'?'selected':''}>Huda Al Kaabi</option>
+                <option ${t.assignedTo==='Unassigned'?'selected':''}>Unassigned</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="d-priority" class="font-body text-label-sm text-slate-gray">Priority</label>
+              <select id="d-priority" onchange="updateTicketField('${t.id}', 'priority', this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <option ${t.priority==='Low'?'selected':''}>Low</option>
+                <option ${t.priority==='Medium'?'selected':''}>Medium</option>
+                <option ${t.priority==='High'?'selected':''}>High</option>
+                <option ${t.priority==='Critical'?'selected':''}>Critical</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="d-status" class="font-body text-label-sm text-slate-gray">Update Status</label>
+              <select id="d-status" onchange="updateTicketStatus('${t.id}', this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <option ${t.status==='Open'?'selected':''}>Open</option>
+                <option ${t.status==='Assigned'?'selected':''}>Assigned</option>
+                <option ${t.status==='In Progress'?'selected':''}>In Progress</option>
+                <option ${t.status==='Waiting for Customer'?'selected':''}>Waiting for Customer</option>
+                <option ${t.status==='Resolved'?'selected':''}>Resolved</option>
+                <option ${t.status==='Closed'?'selected':''}>Closed</option>
+                <option ${t.status==='Reopened'?'selected':''}>Reopened</option>
+              </select>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- CONVERSATION -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-midnight">Support Conversation</h3>
+          <div class="flex flex-col gap-gutter-xs">
+            ${visibleMsgs.map(m => `
+              <div class="p-gutter-sm rounded-lg border ${m.internal ? 'bg-warning-tint/60 border-warning-tint' : 'bg-pure-white border-border'} flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-body-sm text-midnight">${m.sender} <span class="text-slate-gray font-body">(${m.role})</span></span>
+                  <div class="flex items-center gap-gutter-xs">
+                    ${m.internal ? '<span class="px-gutter-xs py-0.5 rounded bg-warning-tint text-on-warning-tint font-mono text-label-sm">INTERNAL NOTE</span>' : ''}
+                    <span class="font-mono text-label-sm text-slate-gray">${m.ts}</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-midnight">${m.text}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="sendTicketMessage(event, '${t.id}')" class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="msg-input" class="font-body text-label-sm text-deep-navy">Add Message</label>
+              ${!isAgencyAdmin ? `
+                <select id="msg-visibility" aria-label="Message visibility" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy">
+                  <option value="public">Public Reply (Visible to Agency)</option>
+                  <option value="internal">Internal Note (Admin Only)</option>
+                </select>
+              ` : ''}
+            </div>
+            <textarea id="msg-input" rows="2" required placeholder="Write a reply or resolution update..." class="p-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover transition-colors">Send Reply</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-md text-midnight">Activity Timeline</h3>
+          <div class="flex flex-col divide-y divide-border border border-border rounded-lg">
+            ${t.timeline.map(ev => `
+              <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm font-body text-body-sm">
+                <span class="text-midnight">${ev.event} <span class="text-slate-gray">· ${ev.user}</span></span>
+                <span class="font-mono text-label-sm text-slate-gray">${ev.ts}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drawer-footer').innerHTML = `<button type="button" onclick="closeDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Close</button>`;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('support-drawer').hidden = false;
+    }
+
+    function updateTicketField(id, field, val) {
+      const t = TICKETS.find(x => x.id === id);
+      if (!t) return;
+      t[field] = val;
+      t.updated = '2026-12-13 10:40';
+      t.timeline.push({ event: `${field === 'assignedTo' ? 'Ticket Assigned to' : 'Priority Updated to'} ${val}`, user: 'Saeed Al Nuaimi', ts: '2026-12-13 10:40 UTC' });
+      renderAll();
+      openTicketDrawer(id);
+      showToast(`Updated ${id}.`);
+    }
+
+    function updateTicketStatus(id, newStatus) {
+      const t = TICKETS.find(x => x.id === id);
+      if (!t) return;
+      if (newStatus === 'Resolved') {
+        const msgEl = document.getElementById('msg-input');
+        if (!msgEl || !msgEl.value.trim()) {
+          showToast('Please enter a resolution summary in the reply box before resolving.');
+          openTicketDrawer(id);
+          return;
+        }
+      }
+      t.status = newStatus;
+      t.updated = '2026-12-13 10:40';
+      t.timeline.push({ event: `Status Changed to ${newStatus}`, user: 'Saeed Al Nuaimi', ts: '2026-12-13 10:40 UTC' });
+      renderAll();
+      openTicketDrawer(id);
+      showToast(`Ticket ${id} marked ${newStatus}.`);
+    }
+
+    function sendTicketMessage(e, id) {
+      e.preventDefault();
+      const t = TICKETS.find(x => x.id === id);
+      if (!t) return;
+      const text = document.getElementById('msg-input').value.trim();
+      if (!text) return;
+      const visEl = document.getElementById('msg-visibility');
+      const internal = visEl ? visEl.value === 'internal' : false;
+      t.messages.push({
+        sender: roleMode === 'AGENCY_ADMIN' ? 'Tariq Hassan' : 'Saeed Al Nuaimi',
+        role: roleMode === 'AGENCY_ADMIN' ? 'Agency Admin' : 'Platform Admin',
+        ts: '10:40 UTC',
+        internal,
+        text
+      });
+      t.updated = '2026-12-13 10:40';
+      t.timeline.push({ event: internal ? 'Internal Note Added' : 'Support Reply Sent', user: roleMode === 'AGENCY_ADMIN' ? 'Tariq Hassan' : 'Saeed Al Nuaimi', ts: '2026-12-13 10:40 UTC' });
+      renderAll();
+      openTicketDrawer(id);
+      showToast(internal ? 'Internal note added.' : 'Reply sent.');
+    }
+
+    function openCreateTicketDrawer() {
+      document.getElementById('drawer-eyebrow').textContent = 'NEW SUPPORT REQUEST';
+      document.getElementById('drawer-title').textContent = 'Create Ticket';
+      document.getElementById('drawer-body').innerHTML = `
+        <form id="new-ticket-form" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="nt-agency" class="font-body text-label-sm text-deep-navy">Agency</label>
+            <select id="nt-agency" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+              <option>Skyline Properties</option>
+              <option>Oasis Realty Group</option>
+              <option>Marina Crest Homes</option>
+              <option>Desert Rose Estates</option>
+              <option>Al Noor Brokerage</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="nt-req" class="font-body text-label-sm text-deep-navy">Requester</label>
+            <input id="nt-req" type="text" required placeholder="Full name" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="nt-subj" class="font-body text-label-sm text-deep-navy">Subject</label>
+            <input id="nt-subj" type="text" required placeholder="Brief summary of the issue" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nt-cat" class="font-body text-label-sm text-deep-navy">Category</label>
+              <select id="nt-cat" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <option>Account &amp; Access</option>
+                <option>Lead Management</option>
+                <option>AI &amp; Chatbot</option>
+                <option>Integrations</option>
+                <option>Technical Support</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nt-pri" class="font-body text-label-sm text-deep-navy">Priority</label>
+              <select id="nt-pri" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="nt-desc" class="font-body text-label-sm text-deep-navy">Description</label>
+            <textarea id="nt-desc" rows="3" required placeholder="Steps to reproduce or assistance needed..." class="p-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></textarea>
+          </div>
+        </form>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Cancel</button>
+        <button type="button" onclick="submitNewTicket()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Create Ticket</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('support-drawer').hidden = false;
+    }
+
+    function submitNewTicket() {
+      const req = document.getElementById('nt-req').value.trim();
+      const subj = document.getElementById('nt-subj').value.trim();
+      const desc = document.getElementById('nt-desc').value.trim();
+      if (!req || !subj || !desc) {
+        showToast('Please complete Requester, Subject, and Description.');
+        return;
+      }
+      const newId = `TKT-${2042 + TICKETS.length}`;
+      TICKETS.unshift({
+        id: newId,
+        subject: subj,
+        agency: document.getElementById('nt-agency').value,
+        agencyId: 'AG-004',
+        requester: req,
+        email: 'requester@agency.ae',
+        reqRole: 'Agency Admin',
+        category: document.getElementById('nt-cat').value,
+        priority: document.getElementById('nt-pri').value,
+        assignedTo: 'Unassigned',
+        created: '2026-12-13 10:40',
+        updated: '2026-12-13 10:40',
+        status: 'Open',
+        desc,
+        messages: [{ sender: req, role: 'Agency Admin', ts: '10:40 UTC', internal: false, text: desc }],
+        timeline: [{ event: 'Ticket Created', user: req, ts: '2026-12-13 10:40 UTC' }]
+      });
+      closeDrawer();
+      renderAll();
+      showToast(`Ticket ${newId} created.`);
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('support-drawer').hidden = true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
