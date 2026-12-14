@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-22 — Notification Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-integrations/OmrayaIntegrations.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-activity-logs/OmrayaActivityLogs.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <a href="../omraya-support/OmrayaSupportManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Support Management</span>
+            </a>
+            <a href="OmrayaNotificationManagement.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Notification Management</span>
+            </a>
+            <a href="../omraya-platform-settings/OmrayaPlatformSettings.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">Notification Management</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search Notification ID, title, recipient, or agency..." aria-label="Global search" oninput="currentPage=1; renderAll();" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (Scoped)</option>
+            <option value="AGENT_BLOCKED">Role: Agent / Manager (Restricted)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;1 email delivery failure recorded for Oasis Realty Group.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Insufficient Permissions</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Sales Managers and Real Estate Agents cannot manage platform-wide notifications or templates.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Return to Agency Dashboard</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="notif-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- AGENCY ADMIN SCOPED BANNER -->
+          <div id="agency-scoped-banner" hidden class="bg-blue-tint border border-royal-blue rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-blue-tint" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-sm text-on-blue-tint">Scoped View (Agency Admin): Showing notifications delivered to <strong>Skyline Properties</strong> only.</span>
+            </div>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="font-body text-label-md text-on-blue-tint underline">Switch to Platform Admin</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Notification Management</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Manage platform notifications, monitor delivery activity, and review important alerts.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="refreshNotifications()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Refresh</span>
+              </button>
+
+              <a href="#sec-notification-settings" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span>Notification Settings</span>
+              </a>
+
+              <button id="create-notif-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openCreateDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_alert</span>
+                <span>Create Notification</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. FIVE SUMMARY CARDS -->
+          <section aria-label="Notification Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Total Notifications</span>
+              <span id="sum-total" class="font-headline text-headline-md text-midnight tabular-nums">6</span>
+              <span class="font-body text-body-sm text-slate-gray">Selected period</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Sent</span>
+              <span id="sum-sent" class="font-headline text-headline-md text-royal-blue tabular-nums">5</span>
+              <span class="font-body text-body-sm text-slate-gray">Submitted to provider</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Delivered</span>
+              <span id="sum-delivered" class="font-headline text-headline-md text-on-success-tint tabular-nums">4</span>
+              <span class="font-body text-body-sm text-slate-gray">Provider-confirmed</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Failed</span>
+              <span id="sum-failed" class="font-headline text-headline-md text-error tabular-nums">1</span>
+              <span class="font-body text-body-sm text-slate-gray">Delivery errors</span>
+            </div>
+
+            <div class="p-gutter-md bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-slate-gray">Unread</span>
+              <span id="sum-unread" class="font-headline text-headline-md text-on-warning-tint tabular-nums">2</span>
+              <span class="font-body text-body-sm text-slate-gray">In-App unread</span>
+            </div>
+          </section>
+
+          <!-- 5. NOTIFICATION CHANNELS -->
+          <section aria-label="Notification Channels" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-midnight">In-App Notifications</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Operational</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-gray">Platform announcements, account activity, security alerts, integrations, and support updates.</p>
+            </div>
+
+            <div class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-midnight">Email Notifications</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">SendGrid · Active</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-gray">Registration, verification, password reset, agency invites, support replies, and security alerts.</p>
+            </div>
+
+            <div class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-midnight">WhatsApp Notifications</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-slate-gray font-mono text-label-sm">Unavailable</span>
+              </div>
+              <p class="font-body text-body-sm text-slate-gray">Requires authorized WhatsApp Business Platform configuration in Integration Management.</p>
+            </div>
+          </section>
+
+          <!-- 7. FILTERS -->
+          <section aria-label="Notification Filters" class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-midnight">Filter Notifications</h2>
+              <div class="flex items-center gap-gutter-xs">
+                <label for="view-state-select" class="font-body text-body-sm text-slate-gray">State:</label>
+                <select id="view-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy">
+                  <option value="ready" selected>Live Data</option>
+                  <option value="loading">Loading</option>
+                  <option value="empty">No Notifications</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-gutter-sm">
+              <select id="f-channel" onchange="currentPage=1; renderAll();" aria-label="Channel" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="ALL">All Channels</option>
+                <option value="In-App">In-App</option>
+                <option value="Email">Email</option>
+              </select>
+
+              <select id="f-category" onchange="currentPage=1; renderAll();" aria-label="Category" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="ALL">All Categories</option>
+                <option value="Account">Account</option>
+                <option value="Agency">Agency</option>
+                <option value="Security">Security</option>
+                <option value="Integration">Integration</option>
+                <option value="Support">Support</option>
+                <option value="System">System</option>
+              </select>
+
+              <select id="f-priority" onchange="currentPage=1; renderAll();" aria-label="Priority" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="ALL">All Priorities</option>
+                <option value="Normal">Normal</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+
+              <select id="f-status" onchange="currentPage=1; renderAll();" aria-label="Delivery Status" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="ALL">All Statuses</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Sent">Sent</option>
+                <option value="Processing">Processing</option>
+                <option value="Queued">Queued</option>
+                <option value="Failed">Failed</option>
+              </select>
+
+              <select id="f-read" onchange="currentPage=1; renderAll();" aria-label="Read Status" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="ALL">All Read States</option>
+                <option value="Unread">Unread</option>
+                <option value="Read">Read</option>
+              </select>
+
+              <select id="f-sort" onchange="renderAll();" aria-label="Sort order" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+
+              <button type="button" onclick="clearFilters()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">Clear Filters</button>
+            </div>
+          </section>
+
+          <!-- LOADING & EMPTY STATES -->
+          <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm animate-pulse" aria-live="polite">
+            <div class="h-6 w-48 bg-border rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+            <div class="h-10 w-full bg-cloud-white rounded"></div>
+          </section>
+
+          <section id="state-empty" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-headline-lg text-slate-gray" aria-hidden="true">notifications_off</span>
+            <h2 class="font-headline text-title-lg text-midnight">No Notifications Available</h2>
+            <p class="font-body text-body-md text-slate-gray max-w-md">No notifications match your current filters.</p>
+            <button type="button" onclick="clearFilters()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Clear Filters</button>
+          </section>
+
+          <!-- READY CONTENT -->
+          <div id="notif-ready-content" class="flex flex-col gap-gutter-lg">
+
+            <!-- 6. NOTIFICATION LIST TABLE -->
+            <section aria-label="Notification List" class="hidden md:flex bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex-col">
+              <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+                <span id="notif-count" class="font-body text-label-md text-deep-navy">Showing 6 notifications</span>
+                <span class="font-mono text-label-sm text-slate-gray">Provider callback verified</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-cloud-white border-b border-border">
+                    <tr>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">ID</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Title</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Recipient</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Category</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Channel</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Priority</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Status</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy">Created</th>
+                      <th scope="col" class="py-gutter-sm px-gutter-sm font-body text-label-md text-deep-navy text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="notif-tbody" class="divide-y divide-border font-body text-body-sm text-midnight"></tbody>
+                </table>
+              </div>
+              <div class="px-gutter-lg py-gutter-sm border-t border-border bg-cloud-white/50 flex items-center justify-between">
+                <span id="pagination-info" class="font-body text-body-sm text-slate-gray">Page 1 of 2</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="prev-btn" onclick="changePage(-1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy disabled:opacity-50">Previous</button>
+                  <button type="button" id="next-btn" onclick="changePage(1)" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy disabled:opacity-50">Next</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- MOBILE NOTIFICATION CARDS -->
+            <section id="mobile-notif-cards" aria-label="Notification Cards" class="md:hidden flex flex-col gap-gutter-sm"></section>
+
+            <!-- 11. NOTIFICATION TEMPLATES -->
+            <section aria-label="Notification Templates" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-title-lg text-midnight">Notification Templates</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Reusable message templates with validated dynamic variables.</p>
+                </div>
+                <button type="button" onclick="showToast(&#39;Template editor opened.&#39;)" class="h-9 px-gutter-md rounded border border-border bg-cloud-white font-body text-label-md text-deep-navy hover:bg-pure-white">Create Template</button>
+              </div>
+              <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-sm"></div>
+            </section>
+
+            <!-- 12 & 13. DELIVERY MONITORING & NOTIFICATION SETTINGS -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg">
+
+              <section aria-label="Delivery Monitoring" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Delivery Monitoring</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Provider callback tracking. Submitted (Sent) is tracked separately from confirmed Delivered.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm font-body text-body-sm">
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Total Attempts</span><div class="font-headline text-title-lg text-midnight tabular-nums">1,420</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Delivered</span><div class="font-headline text-title-lg text-on-success-tint tabular-nums">1,384</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Failed</span><div class="font-headline text-title-lg text-error tabular-nums">22</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Pending / Queued</span><div class="font-headline text-title-lg text-on-warning-tint tabular-nums">14</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Retry Attempts</span><div class="font-headline text-title-lg text-royal-blue tabular-nums">19</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Cancelled</span><div class="font-headline text-title-lg text-slate-gray tabular-nums">3</div></div>
+                </div>
+              </section>
+
+              <section id="sec-notification-settings" aria-label="Notification Settings" class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+                  <div>
+                    <h2 class="font-headline text-title-lg text-midnight">Notification Settings</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Global delivery defaults and retry behavior.</p>
+                  </div>
+                  <a href="../omraya-integrations/OmrayaIntegrations.html" class="font-body text-label-md text-royal-blue hover:underline">Email Provider Config</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-body text-body-sm">
+                  <div class="flex flex-col gap-1">
+                    <label for="ns-email" class="text-label-sm text-deep-navy">Email Provider</label>
+                    <select id="ns-email" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white"><option selected>SendGrid (Active)</option></select>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="ns-retry" class="text-label-sm text-deep-navy">Retry Policy</label>
+                    <select id="ns-retry" class="h-9 px-gutter-sm rounded border border-border bg-cloud-white"><option selected>3 Retries · Exponential Backoff</option><option>No Auto-Retry</option></select>
+                  </div>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>Platform Announcements</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>Delivery Failure Alerts</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                </div>
+                <div class="flex justify-end">
+                  <button type="button" onclick="showToast(&#39;Notification settings saved.&#39;)" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Preferences</button>
+                </div>
+              </section>
+
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- RIGHT DRAWER: CREATE OR DETAILS -->
+  <div id="drawer-backdrop" hidden onclick="closeDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="notif-drawer" hidden aria-label="Notification Drawer" class="fixed inset-0 md:inset-y-0 md:left-auto md:right-0 z-50 w-full md:max-w-lg bg-pure-white md:border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col min-w-0">
+        <span id="drawer-eyebrow" class="font-mono text-label-sm text-slate-gray">NOTIFICATION</span>
+        <h2 id="drawer-title" class="font-headline text-title-lg text-midnight truncate">Details</h2>
+      </div>
+      <button type="button" onclick="closeDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+    <div id="drawer-footer" class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm"></div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const NOTIFICATIONS = [
+      { id: 'NTF-4012', title: 'Scheduled Maintenance Window', recipient: 'All Agencies', userId: 'ALL', agency: 'All Agencies', category: 'System', channel: 'In-App', priority: 'High', status: 'Delivered', read: 'Unread', created: '2026-12-13 10:20', by: 'Saeed Al Nuaimi', sentTs: '10:20:02 UTC', deliveredTs: '10:20:03 UTC', readTs: '—', msg: 'Scheduled maintenance on Dec 14 from 02:00 to 03:00 UTC.' },
+      { id: 'NTF-4011', title: 'WhatsApp Integration Token Alert', recipient: 'Rami Al Mansoor', userId: 'USR-109', agency: 'Oasis Realty Group', category: 'Integration', channel: 'Email', priority: 'Critical', status: 'Failed', read: 'N/A', created: '2026-12-13 09:46', by: 'System', sentTs: '09:46:01 UTC', deliveredTs: '—', readTs: '—', failReason: 'Recipient mailbox soft-bounced (451 temporary deferral).', msg: 'Your WhatsApp Business token expired and requires re-authorization.' },
+      { id: 'NTF-4010', title: 'Support Ticket Reply (TKT-2041)', recipient: 'Rami Al Mansoor', userId: 'USR-109', agency: 'Oasis Realty Group', category: 'Support', channel: 'In-App', priority: 'Normal', status: 'Delivered', read: 'Read', created: '2026-12-13 10:04', by: 'Saeed Al Nuaimi', sentTs: '10:04:00 UTC', deliveredTs: '10:04:01 UTC', readTs: '10:06:12 UTC', msg: 'Platform Admin replied to your support request TKT-2041.' },
+      { id: 'NTF-4009', title: 'Security Policy Updated', recipient: 'Platform Administrators', userId: 'GRP-ADMIN', agency: 'Platform', category: 'Security', channel: 'Email', priority: 'High', status: 'Delivered', read: 'N/A', created: '2026-12-13 10:34', by: 'System', sentTs: '10:34:19 UTC', deliveredTs: '10:34:24 UTC', readTs: '—', msg: 'Admin session TTL was updated to 12 hours.' },
+      { id: 'NTF-4008', title: 'New Agency Activated', recipient: 'Mona Al Suwaidi', userId: 'USR-201', agency: 'Desert Rose Estates', category: 'Agency', channel: 'Email', priority: 'Normal', status: 'Sent', read: 'N/A', created: '2026-12-13 09:31', by: 'Saeed Al Nuaimi', sentTs: '09:31:04 UTC', deliveredTs: 'Pending callback', readTs: '—', msg: 'Your Desert Rose Estates workspace is now active.' },
+      { id: 'NTF-4007', title: 'User Invitation Sent', recipient: 'Tariq Hassan', userId: 'USR-021', agency: 'Skyline Properties', category: 'Account', channel: 'In-App', priority: 'Normal', status: 'Delivered', read: 'Unread', created: '2026-12-12 15:10', by: 'Tariq Hassan', sentTs: '15:10:00 UTC', deliveredTs: '15:10:01 UTC', readTs: '—', msg: 'Agent invitation sent to nadia@skyline.ae.' }
+    ];
+
+    const TEMPLATES = [
+      { id: 'TPL-1', name: 'Agency Registration Confirmation', cat: 'Agency', channel: 'Email', vars: '{{agency_name}}, {{admin_name}}', active: true },
+      { id: 'TPL-2', name: 'Security Alert', cat: 'Security', channel: 'Email & In-App', vars: '{{event_name}}, {{timestamp}}', active: true },
+      { id: 'TPL-3', name: 'Maintenance Announcement', cat: 'System', channel: 'In-App', vars: '{{start_utc}}, {{end_utc}}', active: true }
+    ];
+
+    let roleMode = 'PLATFORM_ADMIN';
+    let currentPage = 1;
+    const pageSize = 5;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function setRoleMode(mode) {
+      roleMode = mode;
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode === 'AGENT_BLOCKED';
+      const scoped = mode === 'AGENCY_ADMIN';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('notif-workspace').hidden = blocked;
+      document.getElementById('agency-scoped-banner').hidden = !scoped;
+      currentPage = 1;
+      renderAll();
+    }
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-empty').hidden = state !== 'empty';
+      document.getElementById('notif-ready-content').hidden = state !== 'ready';
+    }
+
+    function refreshNotifications() {
+      setViewState('loading');
+      document.getElementById('view-state-select').value = 'loading';
+      setTimeout(() => {
+        setViewState('ready');
+        document.getElementById('view-state-select').value = 'ready';
+        renderAll();
+        showToast('Notification delivery status refreshed.');
+      }, 350);
+    }
+
+    function clearFilters() {
+      ['f-channel', 'f-category', 'f-priority', 'f-status', 'f-read'].forEach(id => { document.getElementById(id).value = 'ALL'; });
+      document.getElementById('f-sort').value = 'newest';
+      document.getElementById('global-search').value = '';
+      document.getElementById('view-state-select').value = 'ready';
+      setViewState('ready');
+      currentPage = 1;
+      renderAll();
+    }
+
+    function statusBadge(s) {
+      if (s === 'Delivered') return 'bg-success-tint text-on-success-tint';
+      if (s === 'Sent' || s === 'Processing' || s === 'Queued') return 'bg-blue-tint text-on-blue-tint';
+      return 'bg-error text-on-error';
+    }
+
+    function priorityBadge(p) {
+      if (p === 'Critical') return 'bg-error text-on-error';
+      if (p === 'High') return 'bg-warning-tint text-on-warning-tint';
+      return 'bg-cloud-white text-slate-gray border border-border';
+    }
+
+    function changePage(d) { currentPage += d; renderAll(); }
+
+    function renderAll() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      const ch = document.getElementById('f-channel').value;
+      const cat = document.getElementById('f-category').value;
+      const pri = document.getElementById('f-priority').value;
+      const st = document.getElementById('f-status').value;
+      const rd = document.getElementById('f-read').value;
+      const sort = document.getElementById('f-sort').value;
+
+      let list = NOTIFICATIONS.filter(n => {
+        if (roleMode === 'AGENCY_ADMIN' && n.agency !== 'Skyline Properties' && n.agency !== 'All Agencies') return false;
+        if (ch !== 'ALL' && n.channel !== ch) return false;
+        if (cat !== 'ALL' && n.category !== cat) return false;
+        if (pri !== 'ALL' && n.priority !== pri) return false;
+        if (st !== 'ALL' && n.status !== st) return false;
+        if (rd !== 'ALL' && n.read !== rd) return false;
+        if (q && !n.id.toLowerCase().includes(q) && !n.title.toLowerCase().includes(q) && !n.recipient.toLowerCase().includes(q) && !n.agency.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      list.sort((a, b) => sort === 'newest' ? b.created.localeCompare(a.created) : a.created.localeCompare(b.created));
+
+      document.getElementById('sum-total').textContent = list.length;
+      document.getElementById('sum-sent').textContent = list.filter(n => n.status === 'Sent' || n.status === 'Delivered').length;
+      document.getElementById('sum-delivered').textContent = list.filter(n => n.status === 'Delivered').length;
+      document.getElementById('sum-failed').textContent = list.filter(n => n.status === 'Failed').length;
+      document.getElementById('sum-unread').textContent = list.filter(n => n.read === 'Unread').length;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      const slice = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+      document.getElementById('notif-count').textContent = `Showing ${list.length} notifications`;
+      document.getElementById('pagination-info').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-btn').disabled = currentPage <= 1;
+      document.getElementById('next-btn').disabled = currentPage >= totalPages;
+
+      document.getElementById('notif-tbody').innerHTML = slice.length ? slice.map(n => `
+        <tr class="hover:bg-cloud-white/60 transition-colors">
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-royal-blue">${n.id}</td>
+          <td class="py-gutter-sm px-gutter-sm font-label text-midnight">${n.title}</td>
+          <td class="py-gutter-sm px-gutter-sm text-deep-navy">${n.recipient}</td>
+          <td class="py-gutter-sm px-gutter-sm text-slate-gray">${n.category}</td>
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-midnight">${n.channel}</td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${priorityBadge(n.priority)}">${n.priority}</span></td>
+          <td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(n.status)}">${n.status}</span></td>
+          <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-slate-gray">${n.created}</td>
+          <td class="py-gutter-sm px-gutter-sm text-right">
+            <button type="button" onclick="openDetailsDrawer('${n.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">View Details</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="9" class="py-gutter-lg text-center text-slate-gray">No notifications match the active filters.</td></tr>`;
+
+      document.getElementById('mobile-notif-cards').innerHTML = slice.map(n => `
+        <article class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between"><span class="font-mono text-label-sm text-royal-blue">${n.id}</span><span class="px-gutter-sm py-0.5 rounded-full font-mono text-label-sm ${statusBadge(n.status)}">${n.status}</span></div>
+          <h3 class="font-headline text-title-md text-midnight">${n.title}</h3>
+          <p class="font-body text-body-sm text-slate-gray">${n.recipient} · ${n.channel}</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-border"><span class="font-mono text-label-sm text-slate-gray">${n.created}</span><button type="button" onclick="openDetailsDrawer('${n.id}')" class="h-8 px-gutter-sm rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy">View Details</button></div>
+        </article>
+      `).join('');
+
+      document.getElementById('templates-grid').innerHTML = TEMPLATES.map(t => `
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white/40 flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-midnight">${t.name}</h3>
+              <span class="px-2 py-0.5 rounded-full font-mono text-label-sm ${t.active ? 'bg-success-tint text-on-success-tint' : 'bg-cloud-white text-slate-gray'}">${t.active ? 'Enabled' : 'Disabled'}</span>
+            </div>
+            <p class="font-mono text-label-sm text-slate-gray mt-1">${t.cat} · ${t.channel}</p>
+            <p class="font-mono text-label-sm text-deep-navy mt-1">Vars: ${t.vars}</p>
+          </div>
+          <div class="flex gap-gutter-xs">
+            <button type="button" onclick="showToast('Previewing ${t.name}.')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy">Preview</button>
+            <button type="button" onclick="toggleTemplate('${t.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy">${t.active ? 'Disable' : 'Enable'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTemplate(id) {
+      const t = TEMPLATES.find(x => x.id === id);
+      if (!t) return;
+      t.active = !t.active;
+      renderAll();
+      showToast(`${t.name} ${t.active ? 'enabled' : 'disabled'}.`);
+    }
+
+    function openDetailsDrawer(id) {
+      const n = NOTIFICATIONS.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('drawer-eyebrow').textContent = `${n.id} · ${n.category.toUpperCase()}`;
+      document.getElementById('drawer-title').textContent = n.title;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="p-gutter-md rounded-lg border border-border bg-cloud-white flex flex-col gap-1">
+          <span class="font-body text-label-md text-deep-navy">Message</span>
+          <p class="font-body text-body-sm text-midnight">${n.msg}</p>
+        </div>
+        <div class="flex flex-col divide-y divide-border border border-border rounded-lg font-body text-body-sm">
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Recipient</span><span class="text-midnight">${n.recipient} (${n.userId})</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Agency</span><span class="text-midnight">${n.agency}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Channel / Priority</span><span class="font-mono text-midnight">${n.channel} · ${n.priority}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Delivery Status</span><span class="font-mono text-midnight">${n.status}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Sent Timestamp</span><span class="font-mono text-slate-gray">${n.sentTs}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Delivered Timestamp</span><span class="font-mono text-slate-gray">${n.deliveredTs}</span></div>
+          <div class="p-gutter-sm flex justify-between"><span class="text-slate-gray">Read Timestamp</span><span class="font-mono text-slate-gray">${n.readTs}</span></div>
+          ${n.failReason ? `<div class="p-gutter-sm flex flex-col gap-1 bg-warning-tint/40"><span class="text-label-sm text-error">Failure Reason</span><span class="text-midnight">${n.failReason}</span></div>` : ''}
+        </div>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        ${n.status === 'Failed' ? `<button type="button" onclick="retryDelivery('${n.id}')" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Retry Failed Delivery</button>` : ''}
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Close</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('notif-drawer').hidden = false;
+    }
+
+    function retryDelivery(id) {
+      const n = NOTIFICATIONS.find(x => x.id === id);
+      if (!n) return;
+      n.status = 'Sent';
+      n.failReason = null;
+      closeDrawer();
+      renderAll();
+      showToast(`Re-queued ${id} for delivery.`);
+    }
+
+    function openCreateDrawer() {
+      document.getElementById('drawer-eyebrow').textContent = 'NEW NOTIFICATION';
+      document.getElementById('drawer-title').textContent = 'Create Notification';
+      document.getElementById('drawer-body').innerHTML = `
+        <form class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-1"><label for="cn-title" class="text-label-sm text-deep-navy">Notification Title</label><input id="cn-title" type="text" required placeholder="e.g. Scheduled Maintenance Notice" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm" /></div>
+          <div class="flex flex-col gap-1"><label for="cn-msg" class="text-label-sm text-deep-navy">Notification Message</label><textarea id="cn-msg" rows="3" required placeholder="Clear, concise announcement..." class="p-gutter-sm rounded border border-border bg-cloud-white text-body-sm"></textarea></div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1"><label for="cn-cat" class="text-label-sm text-deep-navy">Category</label><select id="cn-cat" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option>System</option><option>Security</option><option>Agency</option><option>Support</option></select></div>
+            <div class="flex flex-col gap-1"><label for="cn-pri" class="text-label-sm text-deep-navy">Priority</label><select id="cn-pri" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option>Normal</option><option>High</option><option>Critical</option></select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1"><label for="cn-chan" class="text-label-sm text-deep-navy">Channel</label><select id="cn-chan" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option>In-App</option><option>Email</option></select></div>
+            <div class="flex flex-col gap-1"><label for="cn-rec" class="text-label-sm text-deep-navy">Recipient Type</label><select id="cn-rec" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option>All Agencies</option><option>Selected Agencies</option><option>Platform Administrators</option></select></div>
+          </div>
+          <div class="flex flex-col gap-1"><label for="cn-sched" class="text-label-sm text-deep-navy">Schedule (Optional)</label><input id="cn-sched" type="datetime-local" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm" /></div>
+        </form>
+      `;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="closeDrawer()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Cancel</button>
+        <button type="button" onclick="submitNotification()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Send Now</button>
+      `;
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('notif-drawer').hidden = false;
+    }
+
+    function submitNotification() {
+      const title = document.getElementById('cn-title').value.trim();
+      const msg = document.getElementById('cn-msg').value.trim();
+      if (!title || !msg) {
+        showToast('Please enter Notification Title and Message.');
+        return;
+      }
+      const newId = `NTF-${4013 + NOTIFICATIONS.length}`;
+      NOTIFICATIONS.unshift({
+        id: newId,
+        title,
+        recipient: document.getElementById('cn-rec').value,
+        userId: 'ALL',
+        agency: document.getElementById('cn-rec').value,
+        category: document.getElementById('cn-cat').value,
+        channel: document.getElementById('cn-chan').value,
+        priority: document.getElementById('cn-pri').value,
+        status: 'Sent',
+        read: 'Unread',
+        created: '2026-12-13 10:48',
+        by: 'Saeed Al Nuaimi',
+        sentTs: '10:48:00 UTC',
+        deliveredTs: 'Pending callback',
+        readTs: '—',
+        msg
+      });
+      closeDrawer();
+      renderAll();
+      showToast(`Notification ${newId} submitted and recorded in audit logs.`);
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('notif-drawer').hidden = true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
