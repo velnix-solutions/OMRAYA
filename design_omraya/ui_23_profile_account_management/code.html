@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-23 — Profile &amp; Account Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-integrations/OmrayaIntegrations.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-activity-logs/OmrayaActivityLogs.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <a href="../omraya-support/OmrayaSupportManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Support Management</span>
+            </a>
+            <a href="../omraya-notifications/OmrayaNotificationManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Notification Management</span>
+            </a>
+            <a href="../omraya-platform-settings/OmrayaPlatformSettings.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <a href="OmrayaProfile.html" aria-current="page" class="flex items-center gap-gutter-sm p-gutter-xs rounded bg-navy-surface border-l-2 border-electric-cyan">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </a>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">My Profile</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Auth: Saeed Al Nuaimi</option>
+            <option value="UNAUTHORIZED">Auth: Unauthenticated (403)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;MFA is active on your Platform Admin account.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="relative">
+            <button type="button" id="profile-menu-btn" onclick="toggleProfileMenu()" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-gutter-xs h-9 pl-1 pr-2 rounded-full border border-border bg-cloud-white hover:bg-pure-white">
+              <span class="w-7 h-7 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</span>
+              <span class="material-symbols-outlined text-title-md text-slate-gray" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-menu" hidden class="absolute right-0 mt-2 w-52 bg-pure-white border border-border rounded-lg shadow-lg p-gutter-xs z-40 flex flex-col font-body text-body-sm">
+              <div class="px-gutter-sm py-1.5 border-b border-border">
+                <div class="font-label text-midnight">Saeed Al Nuaimi</div>
+                <div class="font-mono text-label-sm text-slate-gray">Platform Admin</div>
+              </div>
+              <button type="button" onclick="selectTab(&#39;info&#39;); toggleProfileMenu();" class="text-left px-gutter-sm py-2 rounded hover:bg-cloud-white text-midnight">Profile Information</button>
+              <button type="button" onclick="selectTab(&#39;security&#39;); toggleProfileMenu();" class="text-left px-gutter-sm py-2 rounded hover:bg-cloud-white text-midnight">Account Security</button>
+              <a href="../omraya-login/OmrayaLogin.html" class="px-gutter-sm py-2 rounded hover:bg-cloud-white text-error">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Authentication Required</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Sign in as an authorized administrator to view or update your personal profile and security settings.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-login/OmrayaLogin.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Go to Login</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Session</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="profile-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- EMAIL VERIFICATION PENDING BANNER -->
+          <div id="email-pending-banner" hidden class="bg-warning-tint border border-on-warning-tint/30 rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-on-warning-tint" aria-hidden="true">mark_email_unread</span>
+              <span class="font-body text-body-sm text-on-warning-tint">Email verification pending for your updated work email. Check your inbox to confirm.</span>
+            </div>
+            <button type="button" onclick="showToast(&#39;Verification email resent.&#39;)" class="font-body text-label-md text-on-warning-tint underline">Resend Verification</button>
+          </div>
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">My Profile</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+                <span id="unsaved-badge" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm">UNSAVED CHANGES</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Manage your personal information, account security, and application preferences.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="selectTab(&#39;info&#39;)" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                <span>Edit Profile</span>
+              </button>
+
+              <button id="save-profile-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveProfileChanges()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- TWO-COLUMN LAYOUT -->
+          <div class="flex flex-col lg:flex-row gap-gutter-lg items-start">
+
+            <!-- LEFT: PROFILE OVERVIEW CARD + NAVIGATION -->
+            <div class="w-full lg:w-72 shrink-0 flex flex-col gap-gutter-md">
+              <!-- 4. PROFILE OVERVIEW -->
+              <section aria-label="Profile Overview" class="bg-pure-white border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-14 h-14 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-title-lg shrink-0">SA</div>
+                  <div class="flex flex-col min-w-0">
+                    <h2 id="ov-name" class="font-headline text-title-md text-midnight truncate">Saeed Al Nuaimi</h2>
+                    <span id="ov-email" class="font-mono text-label-sm text-slate-gray truncate">saeed@omraya.io</span>
+                    <span class="mt-1 self-start px-2 py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-mono text-label-sm">Platform Admin</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1 border-t border-border pt-gutter-sm font-body text-body-sm">
+                  <div class="flex justify-between"><span class="text-slate-gray">Status</span><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Active</span></div>
+                  <div class="flex justify-between"><span class="text-slate-gray">Created</span><span class="font-mono text-midnight">2025-11-04</span></div>
+                  <div class="flex justify-between"><span class="text-slate-gray">Last Login</span><span class="font-mono text-midnight">10:15 UTC</span></div>
+                </div>
+
+                <div class="flex gap-gutter-xs">
+                  <button type="button" onclick="showToast(&#39;Select PNG, JPG, or WebP image (max 2MB).&#39;)" class="flex-1 h-9 rounded border border-border bg-cloud-white font-body text-label-sm text-deep-navy hover:bg-pure-white">Change Photo</button>
+                  <button type="button" onclick="selectTab(&#39;info&#39;)" class="flex-1 h-9 rounded border border-border bg-pure-white font-body text-label-sm text-deep-navy hover:bg-cloud-white">Edit Profile</button>
+                </div>
+              </section>
+
+              <!-- MOBILE SECTION SELECT -->
+              <div class="lg:hidden">
+                <label for="mobile-tab-select" class="sr-only">Profile section</label>
+                <select id="mobile-tab-select" onchange="selectTab(this.value)" class="w-full h-11 px-gutter-md rounded-lg border border-border bg-pure-white font-body text-label-md text-deep-navy"></select>
+              </div>
+
+              <!-- DESKTOP PROFILE NAVIGATION -->
+              <nav aria-label="Profile Sections" class="hidden lg:flex bg-pure-white border border-border rounded-lg p-gutter-sm shadow-sm flex-col gap-1">
+                <div id="profile-nav-list" class="flex flex-col gap-1"></div>
+              </nav>
+            </div>
+
+            <!-- RIGHT: SELECTED PROFILE SETTINGS -->
+            <div class="flex-1 min-w-0 w-full flex flex-col gap-gutter-lg" oninput="markDirty()" onchange="markDirty()">
+
+              <!-- 5. PROFILE INFORMATION -->
+              <section data-tab="info" class="profile-tab bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Profile Information</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Personal identity details. Administrative role cannot be modified from this screen.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1"><label for="p-first" class="text-label-sm text-deep-navy">First Name</label><input id="p-first" type="text" value="Saeed" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                  <div class="flex flex-col gap-1"><label for="p-last" class="text-label-sm text-deep-navy">Last Name</label><input id="p-last" type="text" value="Al Nuaimi" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                  <div class="flex flex-col gap-1"><label for="p-disp" class="text-label-sm text-deep-navy">Display Name</label><input id="p-disp" type="text" value="Saeed Al Nuaimi" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                  <div class="flex flex-col gap-1"><label for="p-email" class="text-label-sm text-deep-navy">Work Email (Verification required if changed)</label><input id="p-email" type="email" value="saeed@omraya.io" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                  <div class="flex flex-col gap-1"><label for="p-phone" class="text-label-sm text-deep-navy">Phone Number</label><input id="p-phone" type="tel" value="+971 50 412 8890" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                  <div class="flex flex-col gap-1"><label for="p-title" class="text-label-sm text-deep-navy">Job Title</label><input id="p-title" type="text" value="Principal Platform Administrator" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></div>
+                </div>
+                <div class="flex justify-end gap-gutter-sm pt-gutter-xs">
+                  <button type="button" onclick="discardChanges()" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Cancel</button>
+                  <button type="button" onclick="saveProfileChanges()" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Changes</button>
+                </div>
+              </section>
+
+              <!-- 6. ACCOUNT SECURITY -->
+              <section data-tab="security" hidden class="profile-tab flex flex-col gap-gutter-lg">
+                <!-- Change Password -->
+                <div class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div class="border-b border-border pb-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-midnight">Change Password</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Minimum 12 characters. Updating your password invalidates other active sessions.</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                    <div class="flex flex-col gap-1"><label for="pw-cur" class="text-label-sm text-deep-navy">Current Password</label><input id="pw-cur" type="password" placeholder="••••••••••••" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"></div>
+                    <div class="flex flex-col gap-1"><label for="pw-new" class="text-label-sm text-deep-navy">New Password</label><input id="pw-new" type="password" placeholder="Min 12 characters" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"></div>
+                    <div class="flex flex-col gap-1"><label for="pw-conf" class="text-label-sm text-deep-navy">Confirm New Password</label><input id="pw-conf" type="password" placeholder="Re-enter password" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"></div>
+                  </div>
+                  <div class="flex justify-end gap-gutter-sm">
+                    <button type="button" onclick="updatePassword()" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Update Password</button>
+                  </div>
+                </div>
+
+                <!-- MFA -->
+                <div class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div>
+                      <h2 class="font-headline text-title-lg text-midnight">Multi-Factor Authentication (MFA)</h2>
+                      <p class="font-body text-body-sm text-slate-gray">Method: Authenticator App (TOTP) · Last updated 2026-10-12</p>
+                    </div>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">ENABLED</span>
+                  </div>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    <button type="button" onclick="openVerifyModal(&#39;Reconfigure MFA&#39;, &#39;Verify your identity before rotating your TOTP authenticator secret.&#39;)" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Configure MFA</button>
+                    <button type="button" onclick="openVerifyModal(&#39;Disable MFA&#39;, &#39;Platform policy requires MFA for Platform Admin accounts. Confirm identity verification if authorized override is enabled.&#39;)" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-error">Disable MFA</button>
+                  </div>
+                </div>
+
+                <!-- Active Sessions -->
+                <div class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+                  <div class="p-gutter-lg border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div>
+                      <h2 class="font-headline text-title-lg text-midnight">Active Sessions</h2>
+                      <p class="font-body text-body-sm text-slate-gray">Session tokens are never exposed in the browser.</p>
+                    </div>
+                    <button type="button" onclick="openVerifyModal(&#39;Sign Out Other Sessions&#39;, &#39;Revoke all active sessions except your current browser session?&#39;)" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-error">Sign Out Other Sessions</button>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse font-body text-body-sm">
+                      <thead class="bg-cloud-white border-b border-border text-deep-navy">
+                        <tr><th class="py-2 px-gutter-sm">Device</th><th class="py-2 px-gutter-sm">Location</th><th class="py-2 px-gutter-sm">IP Address</th><th class="py-2 px-gutter-sm">Last Active</th><th class="py-2 px-gutter-sm">Status</th><th class="py-2 px-gutter-sm text-right">Action</th></tr>
+                      </thead>
+                      <tbody id="sessions-tbody" class="divide-y divide-border"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. NOTIFICATION PREFERENCES -->
+              <section data-tab="notifications" hidden class="profile-tab bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Notification Preferences</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Personal alert preferences. Mandatory security alerts remain enabled per platform policy.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm font-body text-body-sm">
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>Security Alerts (Mandatory)</span><input type="checkbox" checked disabled class="rounded border-border text-royal-blue"></label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>Account Updates (Email)</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>Support Ticket Updates</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span>System &amp; Integration Alerts (In-App)</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                </div>
+                <div class="flex justify-end gap-gutter-sm">
+                  <button type="button" onclick="showToast(&#39;Reset to personal defaults.&#39;)" class="h-9 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Reset to Defaults</button>
+                  <button type="button" onclick="showToast(&#39;Personal notification preferences saved.&#39;)" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Save Preferences</button>
+                </div>
+              </section>
+
+              <!-- 8. APPLICATION PREFERENCES -->
+              <section data-tab="preferences" hidden class="profile-tab bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Application Preferences</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Personal interface settings that do not affect global platform defaults.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1"><label for="ap-theme" class="text-label-sm text-deep-navy">Theme</label><select id="ap-theme" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option selected>Light</option><option>Dark</option><option>System</option></select></div>
+                  <div class="flex flex-col gap-1"><label for="ap-lang" class="text-label-sm text-deep-navy">Language</label><select id="ap-lang" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option selected>English</option></select></div>
+                  <div class="flex flex-col gap-1"><label for="ap-tz" class="text-label-sm text-deep-navy">Timezone</label><select id="ap-tz" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option selected>Asia/Dubai (UTC+04:00)</option><option>UTC</option></select></div>
+                  <div class="flex flex-col gap-1"><label for="ap-view" class="text-label-sm text-deep-navy">Default Dashboard View</label><select id="ap-view" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white text-body-sm"><option selected>Platform Overview</option><option>Platform Analytics</option><option>Support Management</option></select></div>
+                </div>
+              </section>
+
+              <!-- 9. LOGIN & ACCOUNT ACTIVITY -->
+              <section data-tab="activity" hidden class="profile-tab bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+                <div class="p-gutter-lg border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-headline text-title-lg text-midnight">Login &amp; Account Activity</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Recent authentication, password, MFA, and session events for your account.</p>
+                  </div>
+                  <a href="../omraya-activity-logs/OmrayaActivityLogs.html" class="font-body text-label-md text-royal-blue hover:underline">Open System Activity Logs</a>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse font-body text-body-sm">
+                    <thead class="bg-cloud-white border-b border-border text-deep-navy">
+                      <tr><th class="py-2 px-gutter-sm">Activity</th><th class="py-2 px-gutter-sm">Device</th><th class="py-2 px-gutter-sm">IP Address</th><th class="py-2 px-gutter-sm">Timestamp</th><th class="py-2 px-gutter-sm">Status</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      <tr><td class="py-2 px-gutter-sm font-label">Login (MFA Verified)</td><td class="py-2 px-gutter-sm">Chrome 131 · macOS</td><td class="py-2 px-gutter-sm font-mono">185.44.12.9</td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-12-13 10:15 UTC</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Successful</span></td></tr>
+                      <tr><td class="py-2 px-gutter-sm font-label">Session Revoked</td><td class="py-2 px-gutter-sm">Safari 18 · iPhone</td><td class="py-2 px-gutter-sm font-mono">86.98.41.102</td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-12-11 19:40 UTC</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Successful</span></td></tr>
+                      <tr><td class="py-2 px-gutter-sm font-label">Failed Login Attempt</td><td class="py-2 px-gutter-sm">Firefox 133 · Linux</td><td class="py-2 px-gutter-sm font-mono">91.204.88.14</td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-12-09 04:12 UTC</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm">Failed</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 10 & 11. ACCOUNT RECOVERY & ACTIONS -->
+              <section data-tab="recovery" hidden class="profile-tab flex flex-col gap-gutter-lg">
+                <div class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div class="border-b border-border pb-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-midnight">Account Recovery</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Verified recovery channels. Sensitive values are masked.</p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm font-body text-body-sm">
+                    <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Recovery Email</span><div class="font-mono text-on-success-tint">Verified (s***@omraya.io)</div></div>
+                    <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Registered Phone</span><div class="font-mono text-on-success-tint">Verified (+971 ** *** 8890)</div></div>
+                    <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Recovery Access</span><div class="font-mono text-midnight">Enabled</div></div>
+                  </div>
+                </div>
+
+                <div class="bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <div class="border-b border-border pb-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-midnight">Account Actions</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Platform Admin accounts require authorized administrative review for deactivation.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-gutter-sm">
+                    <a href="../omraya-login/OmrayaLogin.html" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy inline-flex items-center">Sign Out</a>
+                    <button type="button" onclick="openVerifyModal(&#39;Sign Out Other Sessions&#39;, &#39;Sign out all other active sessions across your devices?&#39;)" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Sign Out Other Sessions</button>
+                    <button type="button" onclick="openVerifyModal(&#39;Request Account Deactivation&#39;, &#39;Platform Admin deactivation cannot be performed via unrestricted self-service. Submit an authorized deactivation request for administrative review?&#39;)" class="h-10 px-gutter-md rounded bg-error text-on-error font-body text-label-md">Request Account Deactivation</button>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- IDENTITY VERIFICATION / CONFIRMATION MODAL -->
+  <div id="verify-modal" hidden role="dialog" aria-modal="true" aria-labelledby="verify-title" class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-pure-white border border-border rounded-lg shadow-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="verify-title" class="font-headline text-title-lg text-midnight">Verify Identity</h2>
+      <p id="verify-desc" class="font-body text-body-sm text-slate-gray">Confirm this security action.</p>
+      <div class="flex flex-col gap-1">
+        <label for="verify-code" class="text-label-sm text-deep-navy">Enter 6-digit MFA Code</label>
+        <input id="verify-code" type="text" maxlength="6" placeholder="000000" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm">
+      </div>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeVerifyModal()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Cancel</button>
+        <button type="button" onclick="confirmVerifyModal()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Verify &amp; Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    const TABS = [
+      { id: 'info', label: 'Profile Information', icon: 'person' },
+      { id: 'security', label: 'Account Security', icon: 'security' },
+      { id: 'notifications', label: 'Notification Preferences', icon: 'notifications' },
+      { id: 'preferences', label: 'Application Preferences', icon: 'tune' },
+      { id: 'activity', label: 'Login & Account Activity', icon: 'history' },
+      { id: 'recovery', label: 'Account Recovery & Actions', icon: 'verified_user' }
+    ];
+
+    const SESSIONS = [
+      { id: 'S-1', device: 'Chrome 131 · macOS', loc: 'Dubai, AE', ip: '185.44.12.9', last: 'Active now', current: true },
+      { id: 'S-2', device: 'Safari 18 · iPadOS', loc: 'Abu Dhabi, AE', ip: '86.98.41.102', last: '2h ago', current: false }
+    ];
+
+    let activeTab = 'info';
+    let isDirty = false;
+    let verifyActionLabel = '';
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function toggleProfileMenu() {
+      const menu = document.getElementById('profile-menu');
+      const btn = document.getElementById('profile-menu-btn');
+      const nextHidden = !menu.hidden;
+      menu.hidden = nextHidden;
+      btn.setAttribute('aria-expanded', String(!nextHidden));
+    }
+
+    function setRoleMode(mode) {
+      document.getElementById('role-preview').value = mode;
+      const denied = mode === 'UNAUTHORIZED';
+      document.getElementById('state-denied').hidden = !denied;
+      document.getElementById('profile-workspace').hidden = denied;
+    }
+
+    function renderNav() {
+      document.getElementById('profile-nav-list').innerHTML = TABS.map(t => {
+        const active = t.id === activeTab;
+        return `
+          <button type="button" onclick="selectTab('${t.id}')" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-left font-body text-label-md transition-colors ${active ? 'bg-blue-tint text-on-blue-tint' : 'text-slate-gray hover:bg-cloud-white hover:text-midnight'}">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${t.icon}</span>
+            <span class="truncate">${t.label}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('mobile-tab-select').innerHTML = TABS.map(t => `<option value="${t.id}" ${t.id === activeTab ? 'selected' : ''}>${t.label}</option>`).join('');
+    }
+
+    function selectTab(id) {
+      activeTab = id;
+      document.querySelectorAll('.profile-tab').forEach(el => {
+        el.hidden = el.dataset.tab !== id;
+      });
+      renderNav();
+    }
+
+    function renderSessions() {
+      document.getElementById('sessions-tbody').innerHTML = SESSIONS.map(s => `
+        <tr>
+          <td class="py-2 px-gutter-sm font-label">${s.device}</td>
+          <td class="py-2 px-gutter-sm text-slate-gray">${s.loc}</td>
+          <td class="py-2 px-gutter-sm font-mono text-slate-gray">${s.ip}</td>
+          <td class="py-2 px-gutter-sm font-mono text-slate-gray">${s.last}</td>
+          <td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full font-mono text-label-sm ${s.current ? 'bg-success-tint text-on-success-tint' : 'bg-blue-tint text-on-blue-tint'}">${s.current ? 'Current' : 'Active'}</span></td>
+          <td class="py-2 px-gutter-sm text-right">${s.current ? '<span class="text-slate-gray font-mono text-label-sm">—</span>' : `<button type="button" onclick="revokeSession('${s.id}')" class="h-8 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-sm text-error">Revoke</button>`}</td>
+        </tr>
+      `).join('');
+    }
+
+    function revokeSession(id) {
+      const idx = SESSIONS.findIndex(s => s.id === id);
+      if (idx > -1) SESSIONS.splice(idx, 1);
+      renderSessions();
+      showToast('Session revoked and logged to audit trail.');
+    }
+
+    function markDirty() {
+      isDirty = true;
+      document.getElementById('unsaved-badge').hidden = false;
+    }
+
+    function discardChanges() {
+      isDirty = false;
+      document.getElementById('unsaved-badge').hidden = true;
+      showToast('Changes discarded.');
+    }
+
+    function saveProfileChanges() {
+      const first = document.getElementById('p-first').value.trim();
+      const last = document.getElementById('p-last').value.trim();
+      const disp = document.getElementById('p-disp').value.trim();
+      const email = document.getElementById('p-email').value.trim();
+      if (!first || !last || !disp || !email.includes('@')) {
+        showToast('Please complete all required profile fields with a valid email.');
+        return;
+      }
+      document.getElementById('ov-name').textContent = disp;
+      if (email !== 'saeed@omraya.io') {
+        document.getElementById('email-pending-banner').hidden = false;
+        showToast('Profile saved. Email verification sent to ' + email);
+      } else {
+        showToast('Profile updated successfully.');
+      }
+      isDirty = false;
+      document.getElementById('unsaved-badge').hidden = true;
+    }
+
+    function updatePassword() {
+      const cur = document.getElementById('pw-cur').value;
+      const npw = document.getElementById('pw-new').value;
+      const conf = document.getElementById('pw-conf').value;
+      if (!cur || npw.length < 12 || npw !== conf) {
+        showToast('Password update failed: verify current password and ensure new passwords match (min 12 chars).');
+        return;
+      }
+      document.getElementById('pw-cur').value = '';
+      document.getElementById('pw-new').value = '';
+      document.getElementById('pw-conf').value = '';
+      showToast('Password updated. Other active sessions invalidated.');
+    }
+
+    function openVerifyModal(title, desc) {
+      verifyActionLabel = title;
+      document.getElementById('verify-title').textContent = title;
+      document.getElementById('verify-desc').textContent = desc;
+      document.getElementById('verify-code').value = '';
+      document.getElementById('verify-modal').hidden = false;
+    }
+
+    function closeVerifyModal() {
+      document.getElementById('verify-modal').hidden = true;
+    }
+
+    function confirmVerifyModal() {
+      const code = document.getElementById('verify-code').value.trim();
+      if (code.length < 6) {
+        showToast('Please enter a 6-digit MFA code to proceed.');
+        return;
+      }
+      closeVerifyModal();
+      showToast(`${verifyActionLabel} completed and recorded in audit logs.`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('profile-menu');
+      const btn = document.getElementById('profile-menu-btn');
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    renderNav();
+    renderSessions();
+  </script>
+
+
+</body></html>
