@@ -1,0 +1,1477 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-09 — Follow-up Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <a href="../omraya-chatbot/OmrayaChatbot.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </a>
+            <a href="../omraya-assignments/OmrayaLeadAssignment.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </a>
+            <a href="OmrayaFollowupManagement.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </a>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <button type="button" onclick="showToast(&#39;Agents directory module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Reports &amp; Analytics module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </button>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="showToast(&#39;Workspace Settings module is queued next.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-user-avatar" class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span id="sidebar-user-name" data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Workspace</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Follow-ups</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search follow-ups by customer, phone, email, or OMR ID..." aria-label="Global search" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN">Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN" selected>Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <button id="notifications-btn" type="button" onclick="toggleNotificationsPanel()" aria-label="Reminders and notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <!-- In-App Reminders Popover -->
+          <div id="notifications-panel" hidden class="absolute right-0 top-12 w-80 sm:w-96 bg-pure-white border border-border rounded-lg shadow-xl z-40 overflow-hidden">
+            <div class="px-gutter-md py-gutter-sm bg-cloud-white border-b border-border flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">In-App Reminders</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">Asia/Dubai</span>
+            </div>
+            <div id="notifications-list" class="divide-y divide-border max-h-72 overflow-y-auto"></div>
+            <div class="px-gutter-md py-gutter-xs bg-cloud-white border-t border-border">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Email reminders require an active agency email service.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="showToast(&#39;Switch between List, Calendar, and My Follow-ups without losing active filters.&#39;)" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          </button>
+
+          <div id="topbar-user-avatar" class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 3. PAGE HEADER -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Follow-up Management</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-pure-white border border-border text-deep-navy font-mono text-label-sm">TZ: Asia/Dubai (UTC+4)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Track customer conversations, schedule follow-ups, and manage upcoming activities.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="export-followups-btn" type="button" onclick="exportFollowupsCsv()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Follow-ups</span>
+            </button>
+
+            <button id="view-calendar-header-btn" type="button" onclick="switchFollowupView(&#39;calendar&#39;)" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-md">View Calendar</span>
+            </button>
+
+            <button id="schedule-followup-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openScheduleDrawer(null, null)" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_alarm</span>
+              <span data-design-text-token="label-md">Schedule Follow-up</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Role Scope Banner (for Real Estate Agent) -->
+        <div id="agent-scope-banner" hidden class="p-gutter-md rounded-lg bg-blue-tint border border-border flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-blue-tint shrink-0" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Agent View Active (Nadia Mansour): Showing only your assigned customer follow-ups with agency data isolation enforced.</span>
+          </div>
+          <button type="button" onclick="setRole(&#39;AGENCY_ADMIN&#39;)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy shrink-0 hover:bg-cloud-white">
+            Switch to Admin
+          </button>
+        </div>
+
+        <!-- 4. SUMMARY CARDS -->
+        <section aria-label="Follow-up Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Today&#39;s Follow-ups</span>
+              <span class="material-symbols-outlined text-title-md text-royal-blue" aria-hidden="true">today</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="sum-today" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Due today</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Upcoming</span>
+              <span class="material-symbols-outlined text-title-md text-electric-cyan" aria-hidden="true">event_upcoming</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="sum-upcoming" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Scheduled ahead</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Overdue</span>
+              <span class="material-symbols-outlined text-title-md text-on-warning-tint" aria-hidden="true">notification_important</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="sum-overdue" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">2</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-tint">Needs action</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-pure-white border border-border rounded-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-slate-gray">Completed</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="sum-completed" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-midnight tabular-nums">3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Logged outcomes</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VIEW SWITCHER & DATA STATE CONTROLS -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-border pb-gutter-sm">
+          <div role="tablist" aria-label="Follow-up views" class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="vtab-list" role="tab" aria-selected="true" type="button" onclick="switchFollowupView(&#39;list&#39;)" class="h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-deep-navy text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+              <span>List View</span>
+            </button>
+
+            <button id="vtab-calendar" role="tab" aria-selected="false" type="button" onclick="switchFollowupView(&#39;calendar&#39;)" class="h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span>Calendar View</span>
+            </button>
+
+            <button id="vtab-mine" role="tab" aria-selected="false" type="button" onclick="switchFollowupView(&#39;mine&#39;)" class="h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_pin</span>
+              <span>My Follow-ups</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="data-state-select" data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray">DATA STATE</label>
+            <select id="data-state-select" onchange="setViewState(this.value)" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="ready" selected>Connected (Demo Records)</option>
+              <option value="loading">Loading State</option>
+              <option value="empty">Empty State</option>
+              <option value="error">API Error State</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <section id="state-loading" hidden aria-live="polite" class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center animate-pulse">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Loading Follow-up Activities...</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Synchronizing scheduled calls, meetings, and overdue reminders in Asia/Dubai timezone.</p>
+          </div>
+        </section>
+
+        <!-- ERROR STATE -->
+        <section id="state-error" hidden aria-live="assertive" class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Failed to Load Follow-ups</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">The follow-up service could not be reached. Please retry or check your network connection.</p>
+          </div>
+          <button type="button" onclick="retryDataLoad()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+            Retry Connection
+          </button>
+        </section>
+
+        <!-- SHARED FILTER TOOLBAR (Persists across List, Calendar, and My Follow-ups) -->
+        <section id="shared-filter-bar" class="bg-pure-white border border-border rounded-lg p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-gutter-sm">
+            <div class="relative md:col-span-2">
+              <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="followup-search" type="search" placeholder="Search customer, phone, email, or Lead ID..." aria-label="Search follow-ups" class="h-10 w-full pl-10 pr-gutter-md rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            </div>
+
+            <select id="filter-status" aria-label="Filter by status" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="all">Status: All</option>
+              <option value="Pending">Pending</option>
+              <option value="Overdue">Overdue</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <select id="filter-agent" aria-label="Filter by agent" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="all">Agent: All Team</option>
+              <option value="Nadia Mansour">Nadia Mansour</option>
+              <option value="Tariq Al Hashimi">Tariq Al Hashimi</option>
+              <option value="Sanaa Al Khoury">Sanaa Al Khoury</option>
+              <option value="Elena Petrova">Elena Petrova</option>
+            </select>
+
+            <select id="filter-priority" aria-label="Filter by priority" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="all">Priority: All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="filter-type" aria-label="Filter by follow-up type" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <option value="all">Type: All</option>
+              <option value="Phone Call">Phone Call</option>
+              <option value="Email">Email</option>
+              <option value="Meeting">Meeting</option>
+              <option value="Message">Message</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="filter-date-range" aria-label="Filter by date range" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="all">Date: All Dates</option>
+                <option value="today">Today (Dec 13)</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="overdue">Past Due</option>
+              </select>
+
+              <select id="sort-followups" aria-label="Sort follow-ups" class="h-9 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <option value="date-asc">Sort: Due Date (Earliest)</option>
+                <option value="date-desc">Sort: Due Date (Latest)</option>
+                <option value="priority">Sort: Priority (High to Low)</option>
+              </select>
+
+              <button type="button" onclick="resetFilters()" class="h-9 px-gutter-sm rounded text-royal-blue font-body text-label-md hover:bg-blue-tint transition-colors">
+                Reset Filters
+              </button>
+            </div>
+
+            <span id="active-filter-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Showing 12 activities</span>
+          </div>
+        </section>
+
+        <!-- 6. LIST VIEW / MY FOLLOW-UPS TABLE -->
+        <section id="view-table-section" class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+          <div class="hidden lg:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-cloud-white border-b border-border">
+                <tr>
+                  <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase tracking-wider">Lead ID</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Customer</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Assigned Agent</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Follow-up Type</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Due Date</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Due Time</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Priority</th>
+                  <th class="py-gutter-sm px-gutter-sm font-body text-label-sm text-deep-navy uppercase tracking-wider">Status</th>
+                  <th class="py-gutter-sm px-gutter-md font-body text-label-sm text-deep-navy uppercase tracking-wider text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="followups-table-body" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div id="followups-mobile-list" class="lg:hidden divide-y divide-border"></div>
+
+          <!-- Empty State -->
+          <div id="table-empty-state" hidden class="p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+            <div class="w-12 h-12 rounded-full bg-cloud-white border border-border text-slate-gray flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_busy</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">No Follow-ups Found</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">No scheduled activities match your active filters. Reset filters or schedule a new follow-up.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="resetFilters(); setViewState(&#39;ready&#39;); document.getElementById(&#39;data-state-select&#39;).value=&#39;ready&#39;;" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+                Reset Filters
+              </button>
+              <button type="button" onclick="openScheduleDrawer(null, null)" class="h-10 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+                Schedule Follow-up
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div id="table-pagination" class="px-gutter-md py-gutter-sm bg-cloud-white border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <span id="pagination-info" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Showing 1–6 of 12 follow-ups</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="prev-page-btn" type="button" onclick="changePage(-1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">
+                Previous
+              </button>
+              <span id="page-indicator" data-design-text-token="label-md" class="px-gutter-sm font-body text-label-md text-midnight">Page 1 of 2</span>
+              <button id="next-page-btn" type="button" onclick="changePage(1)" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white disabled:opacity-50">
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. CALENDAR VIEW -->
+        <section id="view-calendar-section" hidden class="bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+          <div class="p-gutter-md lg:p-gutter-lg border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="shiftCalendar(-1)" aria-label="Previous period" class="w-9 h-9 rounded border border-border text-deep-navy hover:bg-cloud-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" onclick="jumpToToday()" class="h-9 px-gutter-md rounded border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+                Today
+              </button>
+              <button type="button" onclick="shiftCalendar(1)" aria-label="Next period" class="w-9 h-9 rounded border border-border text-deep-navy hover:bg-cloud-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+              <h2 id="calendar-period-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight ml-gutter-xs">December 2026</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm mr-gutter-sm">
+                <span class="inline-flex items-center gap-1 font-body text-body-sm text-slate-gray"><span class="w-2.5 h-2.5 rounded-full bg-warning-tint border border-on-warning-tint"></span>Overdue / Pending</span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm text-slate-gray"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Completed</span>
+              </div>
+              <div class="inline-flex rounded-md border border-border overflow-hidden">
+                <button id="cal-mode-month" type="button" onclick="setCalendarMode(&#39;month&#39;)" class="h-9 px-gutter-md bg-deep-navy text-on-deep-navy font-body text-label-md">Month</button>
+                <button id="cal-mode-week" type="button" onclick="setCalendarMode(&#39;week&#39;)" class="h-9 px-gutter-md bg-pure-white text-deep-navy font-body text-label-md hover:bg-cloud-white border-l border-border">Week</button>
+                <button id="cal-mode-day" type="button" onclick="setCalendarMode(&#39;day&#39;)" class="h-9 px-gutter-md bg-pure-white text-deep-navy font-body text-label-md hover:bg-cloud-white border-l border-border">Day</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="calendar-grid-container" class="p-gutter-md lg:p-gutter-lg"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 7. SCHEDULE / EDIT FOLLOW-UP DRAWER -->
+  <div id="schedule-drawer-backdrop" hidden onclick="closeScheduleDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="schedule-drawer" hidden aria-label="Schedule Follow-up Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-royal-blue" aria-hidden="true">event_available</span>
+        <h2 id="schedule-drawer-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Schedule Follow-up</h2>
+      </div>
+      <button type="button" onclick="closeScheduleDrawer()" aria-label="Close schedule panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="schedule-form" onsubmit="submitScheduleForm(event)" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="p-gutter-sm rounded bg-blue-tint border border-border flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-blue-tint">Agency Timezone</span>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-blue-tint">Asia/Dubai (GST UTC+4)</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="sched-lead" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Select Lead <span class="text-error">*</span></label>
+        <select id="sched-lead" required onchange="onSchedLeadChange()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          <option value>Choose a lead...</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="sched-customer" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Customer Name</label>
+        <input id="sched-customer" type="text" readonly placeholder="Auto-populated from selected lead" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-slate-gray">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-agent" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Assigned Agent <span class="text-error">*</span></label>
+          <select id="sched-agent" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="Nadia Mansour">Nadia Mansour</option>
+            <option value="Tariq Al Hashimi">Tariq Al Hashimi</option>
+            <option value="Sanaa Al Khoury">Sanaa Al Khoury</option>
+            <option value="Elena Petrova">Elena Petrova</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-type" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Follow-up Type <span class="text-error">*</span></label>
+          <select id="sched-type" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="Phone Call">Phone Call</option>
+            <option value="Email">Email</option>
+            <option value="Meeting">Meeting</option>
+            <option value="Message">Message</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-date" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Follow-up Date <span class="text-error">*</span></label>
+          <input id="sched-date" type="date" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-time" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Follow-up Time (GST) <span class="text-error">*</span></label>
+          <input id="sched-time" type="time" required class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-priority" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Priority</label>
+          <select id="sched-priority" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-reminder" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Reminder Preference</label>
+          <select id="sched-reminder" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="In-app 15 min before">In-app 15 min before</option>
+            <option value="In-app 1 hour before">In-app 1 hour before</option>
+            <option value="In-app 1 day before">In-app 1 day before</option>
+            <option value="None">No reminder</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="sched-notes" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Notes</label>
+        <textarea id="sched-notes" rows="3" placeholder="Add call agenda, property options to review, or client preferences..." class="w-full p-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></textarea>
+      </div>
+
+      <div id="sched-error-box" hidden class="p-gutter-sm rounded bg-error text-on-error flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+        <span id="sched-error-text" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+      </div>
+    </form>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex items-center justify-end gap-gutter-sm shrink-0">
+      <button type="button" onclick="closeScheduleDrawer()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+        Cancel
+      </button>
+      <button id="save-followup-btn" type="submit" form="schedule-form" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+        Save Follow-up
+      </button>
+    </div>
+  </aside>
+
+  <!-- 8. FOLLOW-UP DETAILS DRAWER -->
+  <div id="details-drawer-backdrop" hidden onclick="closeDetailsDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="details-drawer" hidden aria-label="Follow-up Details Panel" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col">
+    <div class="h-16 px-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">fact_check</span>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Follow-up Details</h2>
+      </div>
+      <button type="button" onclick="closeDetailsDrawer()" aria-label="Close details panel" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight hover:bg-cloud-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="det-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-navy">FU-2041</span>
+          <span id="det-status-badge"></span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="det-customer" data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Khalid Al Harbi</span>
+          <a href="../omraya-lead-details/OmrayaLeadDetails.html" id="det-lead-link" class="font-mono text-mono-md text-royal-blue hover:underline">OMR-1042</a>
+        </div>
+        <p id="det-contact" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">+971 50 482 1903 • khalid.harbi@emirates.ae</p>
+      </section>
+
+      <section class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded-lg border border-border">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray uppercase">Assigned Agent</span>
+          <span id="det-agent" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Nadia Mansour</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray uppercase">Follow-up Type</span>
+          <span id="det-type" data-design-text-token="label-md" class="font-body text-label-md text-midnight">Phone Call</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray uppercase">Scheduled (GST)</span>
+          <span id="det-datetime" data-design-text-token="label-md" class="font-body text-label-md text-midnight tabular-nums">2026-12-13 • 11:30</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-slate-gray uppercase">Priority</span>
+          <span id="det-priority" data-design-text-token="label-md" class="font-body text-label-md text-midnight">High</span>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Notes</span>
+        <p id="det-notes" data-design-text-token="body-sm" class="p-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight"></p>
+      </section>
+
+      <!-- Completion Form (shown when Mark as Completed is clicked) -->
+      <section id="complete-form-section" hidden class="p-gutter-md rounded-lg bg-success-tint border border-border flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-success-tint">Record Completion Outcome</h3>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="comp-outcome" class="font-body text-label-md text-midnight">Outcome</label>
+          <select id="comp-outcome" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-midnight">
+            <option value="Connected — Viewing Scheduled">Connected — Viewing Scheduled</option>
+            <option value="Connected — Interested">Connected — Interested</option>
+            <option value="Voicemail / No Answer">Voicemail / No Answer</option>
+            <option value="Requested Proposal">Requested Proposal</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="comp-response" class="font-body text-label-md text-midnight">Customer Response</label>
+          <input id="comp-response" type="text" placeholder="e.g., Confirmed Palm Jumeirah viewing for Tuesday" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-midnight">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="comp-notes" class="font-body text-label-md text-midnight">Interaction Notes</label>
+          <textarea id="comp-notes" rows="2" placeholder="Summary of conversation..." class="w-full p-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-midnight"></textarea>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="comp-next-date" class="font-body text-label-md text-midnight">Next Follow-up Date (Optional)</label>
+          <input id="comp-next-date" type="date" class="h-10 px-gutter-sm rounded bg-pure-white border border-border font-body text-body-sm text-midnight">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="toggleCompleteForm(false)" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Cancel</button>
+          <button type="button" onclick="submitCompletion()" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Completion</button>
+        </div>
+      </section>
+
+      <!-- Activity History -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Activity History</span>
+        <div id="det-history-list" class="flex flex-col gap-gutter-xs"></div>
+      </section>
+    </div>
+
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex items-center gap-gutter-xs">
+        <button id="det-cancel-btn" type="button" onclick="cancelActiveFollowup()" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-error hover:bg-cloud-white">
+          Cancel Follow-up
+        </button>
+        <button id="det-edit-btn" type="button" onclick="editActiveFollowup()" class="h-9 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+          Edit Details
+        </button>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="det-resched-btn" type="button" onclick="editActiveFollowup()" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">
+          Reschedule
+        </button>
+        <button id="det-complete-btn" type="button" onclick="toggleCompleteForm(true)" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+          Mark as Completed
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-lg bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+  </div>
+
+  <script>
+    const TODAY_STR = '2026-12-13';
+
+    const leadsCatalog = [
+      { id: 'OMR-1042', name: 'Khalid Al Harbi', phone: '+971 50 482 1903', email: 'khalid.harbi@emirates.ae', agent: 'Nadia Mansour' },
+      { id: 'OMR-1044', name: 'Sophia Lindqvist', phone: '+971 52 910 3381', email: 's.lindqvist@nordiccap.se', agent: 'Tariq Al Hashimi' },
+      { id: 'OMR-1045', name: 'Faisal Al Qasimi', phone: '+971 55 318 7740', email: 'faisal.q@sharjahinv.ae', agent: 'Sanaa Al Khoury' },
+      { id: 'OMR-1048', name: 'Amina Benali', phone: '+971 58 640 2219', email: 'amina.benali@casagroup.ma', agent: 'Nadia Mansour' },
+      { id: 'OMR-1049', name: 'Marcus Sterling', phone: '+971 50 773 8842', email: 'm.sterling@sterlinguk.co.uk', agent: 'Tariq Al Hashimi' },
+      { id: 'OMR-1051', name: 'Zainab Al Suwaidi', phone: '+971 56 204 9180', email: 'zainab.suwaidi@adventures.ae', agent: 'Sanaa Al Khoury' },
+      { id: 'OMR-1054', name: 'Noora Al Maktoum', phone: '+971 50 119 4520', email: 'noora.m@dubaifamilyoffice.ae', agent: 'Elena Petrova' },
+      { id: 'OMR-1059', name: 'Claire Beaumont', phone: '+971 55 602 3398', email: 'claire.b@parisestate.fr', agent: 'Nadia Mansour' }
+    ];
+
+    let followups = [
+      { id: 'FU-2041', leadId: 'OMR-1042', customer: 'Khalid Al Harbi', phone: '+971 50 482 1903', email: 'khalid.harbi@emirates.ae', agent: 'Nadia Mansour', type: 'Phone Call', dueDate: '2026-12-13', dueTime: '11:30', priority: 'High', status: 'Pending', reminder: 'In-app 15 min before', notes: 'Discuss Palm Jumeirah 3BR penthouse floor plans and private beach access.', history: ['2026-12-12 16:00 — Scheduled by Layla Al Mansoori'] },
+      { id: 'FU-2042', leadId: 'OMR-1044', customer: 'Sophia Lindqvist', phone: '+971 52 910 3381', email: 's.lindqvist@nordiccap.se', agent: 'Tariq Al Hashimi', type: 'Meeting', dueDate: '2026-12-13', dueTime: '14:00', priority: 'High', status: 'Pending', reminder: 'In-app 1 hour before', notes: 'On-site viewing at Downtown Boulevard Point.', history: ['2026-12-12 14:20 — Scheduled by Tariq Al Hashimi'] },
+      { id: 'FU-2043', leadId: 'OMR-1059', customer: 'Claire Beaumont', phone: '+971 55 602 3398', email: 'claire.b@parisestate.fr', agent: 'Nadia Mansour', type: 'Email', dueDate: '2026-12-13', dueTime: '16:15', priority: 'Medium', status: 'Pending', reminder: 'In-app 15 min before', notes: 'Send ROI comparison and DLD fee breakdown.', history: ['2026-12-13 09:00 — Scheduled by Nadia Mansour'] },
+      { id: 'FU-2038', leadId: 'OMR-1048', customer: 'Amina Benali', phone: '+971 58 640 2219', email: 'amina.benali@casagroup.ma', agent: 'Nadia Mansour', type: 'Message', dueDate: '2026-12-11', dueTime: '10:00', priority: 'High', status: 'Overdue', reminder: 'In-app 15 min before', notes: 'WhatsApp follow-up on Marina Gate 2BR availability.', history: ['2026-12-10 15:00 — Scheduled by Nadia Mansour', '2026-12-11 10:15 — Marked Overdue automatically'] },
+      { id: 'FU-2039', leadId: 'OMR-1049', customer: 'Marcus Sterling', phone: '+971 50 773 8842', email: 'm.sterling@sterlinguk.co.uk', agent: 'Tariq Al Hashimi', type: 'Phone Call', dueDate: '2026-12-12', dueTime: '17:00', priority: 'Medium', status: 'Overdue', reminder: 'In-app 1 hour before', notes: 'Confirm Business Bay payment plan milestone.', history: ['2026-12-11 12:00 — Scheduled by Tariq Al Hashimi', '2026-12-12 17:15 — Marked Overdue automatically'] },
+      { id: 'FU-2044', leadId: 'OMR-1045', customer: 'Faisal Al Qasimi', phone: '+971 55 318 7740', email: 'faisal.q@sharjahinv.ae', agent: 'Sanaa Al Khoury', type: 'Meeting', dueDate: '2026-12-14', dueTime: '10:30', priority: 'High', status: 'Pending', reminder: 'In-app 1 day before', notes: 'Dubai Hills Fairways villa tour.', history: ['2026-12-13 08:55 — Scheduled by Sanaa Al Khoury'] },
+      { id: 'FU-2045', leadId: 'OMR-1051', customer: 'Zainab Al Suwaidi', phone: '+971 56 204 9180', email: 'zainab.suwaidi@adventures.ae', agent: 'Sanaa Al Khoury', type: 'Phone Call', dueDate: '2026-12-15', dueTime: '13:00', priority: 'Medium', status: 'Pending', reminder: 'In-app 1 hour before', notes: 'Discuss mortgage pre-approval status.', history: ['2026-12-12 18:10 — Scheduled by Sanaa Al Khoury'] },
+      { id: 'FU-2046', leadId: 'OMR-1054', customer: 'Noora Al Maktoum', phone: '+971 50 119 4520', email: 'noora.m@dubaifamilyoffice.ae', agent: 'Elena Petrova', type: 'Meeting', dueDate: '2026-12-16', dueTime: '15:00', priority: 'High', status: 'Pending', reminder: 'In-app 1 day before', notes: 'Private presentation with developer representative.', history: ['2026-12-13 09:20 — Scheduled by Elena Petrova'] },
+      { id: 'FU-2047', leadId: 'OMR-1042', customer: 'Khalid Al Harbi', phone: '+971 50 482 1903', email: 'khalid.harbi@emirates.ae', agent: 'Nadia Mansour', type: 'Email', dueDate: '2026-12-18', dueTime: '11:00', priority: 'Low', status: 'Pending', reminder: 'None', notes: 'Send finalized SPA draft if viewing succeeds.', history: ['2026-12-13 09:45 — Scheduled by Nadia Mansour'] },
+      { id: 'FU-2034', leadId: 'OMR-1054', customer: 'Noora Al Maktoum', phone: '+971 50 119 4520', email: 'noora.m@dubaifamilyoffice.ae', agent: 'Elena Petrova', type: 'Phone Call', dueDate: '2026-12-10', dueTime: '12:00', priority: 'High', status: 'Completed', reminder: 'In-app 15 min before', notes: 'Initial qualification call completed; confirmed AED 19M budget.', history: ['2026-12-09 15:00 — Scheduled', '2026-12-10 12:25 — Completed: Confirmed budget & Downtown preference'] },
+      { id: 'FU-2035', leadId: 'OMR-1045', customer: 'Faisal Al Qasimi', phone: '+971 55 318 7740', email: 'faisal.q@sharjahinv.ae', agent: 'Sanaa Al Khoury', type: 'Email', dueDate: '2026-12-11', dueTime: '16:00', priority: 'Medium', status: 'Completed', reminder: 'In-app 15 min before', notes: 'Delivered Dubai Hills villa brochure.', history: ['2026-12-10 11:00 — Scheduled', '2026-12-11 16:05 — Completed: Client reviewed 3 options'] },
+      { id: 'FU-2036', leadId: 'OMR-1059', customer: 'Claire Beaumont', phone: '+971 55 602 3398', email: 'claire.b@parisestate.fr', agent: 'Nadia Mansour', type: 'Phone Call', dueDate: '2026-12-12', dueTime: '10:30', priority: 'High', status: 'Completed', reminder: 'In-app 15 min before', notes: 'Introductory call with family office advisor.', history: ['2026-12-11 09:00 — Scheduled', '2026-12-12 10:50 — Completed: Requested ROI sheet'] }
+    ];
+
+    let currentRole = 'AGENCY_ADMIN';
+    let currentView = 'list'; // 'list' | 'calendar' | 'mine'
+    let currentViewState = 'ready';
+    let currentPage = 1;
+    const pageSize = 6;
+    let calendarMode = 'month'; // 'month' | 'week' | 'day'
+    let calendarFocusDate = '2026-12-13';
+    let editingFollowupId = null;
+    let activeDetailsId = null;
+    let isSubmitting = false;
+    let desktopCollapsed = false;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      if (desktopCollapsed) {
+        sb.classList.remove('w-[250px]');
+        sb.classList.add('w-[76px]');
+        labels.forEach(el => el.classList.add('hidden'));
+      } else {
+        sb.classList.add('w-[250px]');
+        sb.classList.remove('w-[76px]');
+        labels.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.hidden = true; }, 3500);
+    }
+
+    function toggleNotificationsPanel() {
+      const panel = document.getElementById('notifications-panel');
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) renderNotifications();
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notifications-list');
+      const items = [
+        { title: 'Overdue Follow-up', desc: 'FU-2038: Amina Benali (Message) was due Dec 11 at 10:00 GST.', tone: 'text-on-warning-tint bg-warning-tint' },
+        { title: 'Overdue Follow-up', desc: 'FU-2039: Marcus Sterling (Phone Call) was due Dec 12 at 17:00 GST.', tone: 'text-on-warning-tint bg-warning-tint' },
+        { title: 'Upcoming Today', desc: 'FU-2041: Khalid Al Harbi (Phone Call) due today at 11:30 GST.', tone: 'text-on-blue-tint bg-blue-tint' },
+        { title: 'Upcoming Today', desc: 'FU-2042: Sophia Lindqvist (Meeting) due today at 14:00 GST.', tone: 'text-on-blue-tint bg-blue-tint' }
+      ];
+      list.innerHTML = items.map(n => `
+        <div class="p-gutter-sm px-gutter-md flex flex-col gap-gutter-xs">
+          <span class="inline-block self-start px-gutter-sm py-0.5 rounded-full font-body text-label-sm ${n.tone}">${n.title}</span>
+          <span class="font-body text-body-sm text-midnight">${n.desc}</span>
+        </div>
+      `).join('');
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('role-switcher').value = role;
+      const roleLabels = {
+        PLATFORM_ADMIN: 'Platform Admin',
+        AGENCY_ADMIN: 'Agency Admin',
+        SALES_MANAGER: 'Sales Manager',
+        REAL_ESTATE_AGENT: 'Real Estate Agent'
+      };
+      document.getElementById('sidebar-role-label').textContent = roleLabels[role] || 'Agency Admin';
+      const isAgent = role === 'REAL_ESTATE_AGENT';
+      document.getElementById('agent-scope-banner').hidden = !isAgent;
+      document.getElementById('sidebar-user-name').textContent = isAgent ? 'Nadia Mansour' : 'Layla Al Mansoori';
+      document.getElementById('sidebar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      document.getElementById('topbar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      currentPage = 1;
+      renderAll();
+    }
+    document.getElementById('role-switcher').addEventListener('change', e => setRole(e.target.value));
+
+    function setViewState(state) {
+      currentViewState = state;
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-error').hidden = state !== 'error';
+      const hideMain = state === 'loading' || state === 'error';
+      document.getElementById('shared-filter-bar').hidden = hideMain;
+      if (hideMain) {
+        document.getElementById('view-table-section').hidden = true;
+        document.getElementById('view-calendar-section').hidden = true;
+      } else {
+        switchFollowupView(currentView);
+      }
+    }
+
+    function retryDataLoad() {
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+      showToast('Follow-up service reconnected.');
+    }
+
+    function switchFollowupView(view) {
+      currentView = view;
+      if (currentViewState === 'loading' || currentViewState === 'error') return;
+
+      const isCal = view === 'calendar';
+      document.getElementById('view-table-section').hidden = isCal;
+      document.getElementById('view-calendar-section').hidden = !isCal;
+
+      ['list', 'calendar', 'mine'].forEach(v => {
+        const btn = document.getElementById(`vtab-${v}`);
+        const active = v === view;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-deep-navy text-on-deep-navy transition-colors'
+          : 'h-10 px-gutter-md rounded-md font-body text-label-md inline-flex items-center gap-gutter-xs bg-pure-white border border-border text-deep-navy hover:bg-cloud-white transition-colors';
+      });
+      currentPage = 1;
+      renderAll();
+    }
+
+    function getRoleScopedFollowups() {
+      if (currentViewState === 'empty') return [];
+      if (currentRole === 'REAL_ESTATE_AGENT' || currentView === 'mine') {
+        return followups.filter(f => f.agent === 'Nadia Mansour');
+      }
+      return followups;
+    }
+
+    function getFilteredFollowups() {
+      const base = getRoleScopedFollowups();
+      const q = (document.getElementById('followup-search').value || document.getElementById('global-search').value || '').trim().toLowerCase();
+      const fStatus = document.getElementById('filter-status').value;
+      const fAgent = document.getElementById('filter-agent').value;
+      const fPrio = document.getElementById('filter-priority').value;
+      const fType = document.getElementById('filter-type').value;
+      const fDate = document.getElementById('filter-date-range').value;
+      const sortBy = document.getElementById('sort-followups').value;
+
+      let list = base.filter(f => {
+        if (q) {
+          const hay = `${f.id} ${f.leadId} ${f.customer} ${f.phone} ${f.email}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (fStatus !== 'all' && f.status !== fStatus) return false;
+        if (fAgent !== 'all' && f.agent !== fAgent) return false;
+        if (fPrio !== 'all' && f.priority !== fPrio) return false;
+        if (fType !== 'all' && f.type !== fType) return false;
+        if (fDate === 'today' && f.dueDate !== TODAY_STR) return false;
+        if (fDate === 'upcoming' && f.dueDate <= TODAY_STR) return false;
+        if (fDate === 'overdue' && !(f.dueDate < TODAY_STR && f.status !== 'Completed' && f.status !== 'Cancelled')) return false;
+        return true;
+      });
+
+      const prioRank = { High: 3, Medium: 2, Low: 1 };
+      list.sort((a, b) => {
+        if (sortBy === 'date-asc') return `${a.dueDate} ${a.dueTime}`.localeCompare(`${b.dueDate} ${b.dueTime}`);
+        if (sortBy === 'date-desc') return `${b.dueDate} ${b.dueTime}`.localeCompare(`${a.dueDate} ${a.dueTime}`);
+        return prioRank[b.priority] - prioRank[a.priority];
+      });
+      return list;
+    }
+
+    function statusBadge(status) {
+      if (status === 'Completed') return '<span class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-body text-label-sm">Completed</span>';
+      if (status === 'Overdue') return '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">Overdue</span>';
+      if (status === 'Cancelled') return '<span class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-slate-gray font-body text-label-sm">Cancelled</span>';
+      return '<span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">Pending</span>';
+    }
+
+    function priorityBadge(priority) {
+      if (priority === 'High') return '<span class="px-gutter-sm py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-body text-label-sm">High</span>';
+      if (priority === 'Medium') return '<span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">Medium</span>';
+      return '<span class="px-gutter-sm py-0.5 rounded-full bg-cloud-white border border-border text-slate-gray font-body text-label-sm">Low</span>';
+    }
+
+    function renderSummaryCards() {
+      const scoped = getRoleScopedFollowups();
+      document.getElementById('sum-today').textContent = scoped.filter(f => f.dueDate === TODAY_STR && f.status !== 'Cancelled').length;
+      document.getElementById('sum-upcoming').textContent = scoped.filter(f => f.dueDate > TODAY_STR && f.status === 'Pending').length;
+      document.getElementById('sum-overdue').textContent = scoped.filter(f => f.status === 'Overdue').length;
+      document.getElementById('sum-completed').textContent = scoped.filter(f => f.status === 'Completed').length;
+    }
+
+    function renderTable() {
+      const filtered = getFilteredFollowups();
+      document.getElementById('active-filter-summary').textContent = `Showing ${filtered.length} activities`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(start, start + pageSize);
+
+      const tbody = document.getElementById('followups-table-body');
+      const mobileList = document.getElementById('followups-mobile-list');
+      const emptyEl = document.getElementById('table-empty-state');
+      const pagEl = document.getElementById('table-pagination');
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyEl.hidden = false;
+        pagEl.hidden = true;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      pagEl.hidden = false;
+
+      tbody.innerHTML = pageItems.map(f => {
+        const canComplete = f.status === 'Pending' || f.status === 'Overdue';
+        return `
+          <tr class="hover:bg-cloud-white/60 transition-colors">
+            <td class="py-gutter-sm px-gutter-md">
+              <a href="../omraya-lead-details/OmrayaLeadDetails.html" class="font-mono text-mono-md text-royal-blue hover:underline">${f.leadId}</a>
+            </td>
+            <td class="py-gutter-sm px-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-midnight">${f.customer}</span>
+                <span class="font-body text-body-sm text-slate-gray">${f.phone}</span>
+              </div>
+            </td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${f.agent}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight">${f.type}</td>
+            <td class="py-gutter-sm px-gutter-sm font-body text-body-sm text-midnight tabular-nums">${f.dueDate}</td>
+            <td class="py-gutter-sm px-gutter-sm font-mono text-label-sm text-slate-gray tabular-nums">${f.dueTime}</td>
+            <td class="py-gutter-sm px-gutter-sm">${priorityBadge(f.priority)}</td>
+            <td class="py-gutter-sm px-gutter-sm">${statusBadge(f.status)}</td>
+            <td class="py-gutter-sm px-gutter-md text-right">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <button type="button" onclick="openDetailsDrawer('${f.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy hover:bg-cloud-white">View</button>
+                <button type="button" onclick="openScheduleDrawer('${f.id}', null)" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy hover:bg-cloud-white">Edit</button>
+                ${canComplete ? `<button type="button" onclick="quickComplete('${f.id}')" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-sm hover:bg-royal-blue-hover">Complete</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = pageItems.map(f => {
+        const canComplete = f.status === 'Pending' || f.status === 'Overdue';
+        return `
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-midnight">${f.customer}</span>
+                <a href="../omraya-lead-details/OmrayaLeadDetails.html" class="font-mono text-label-sm text-royal-blue">${f.leadId} • ${f.type}</a>
+              </div>
+              ${statusBadge(f.status)}
+            </div>
+            <p class="font-body text-body-sm text-slate-gray">${f.dueDate} at ${f.dueTime} GST • Agent: ${f.agent}</p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              ${priorityBadge(f.priority)}
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openDetailsDrawer('${f.id}')" class="h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">View</button>
+                ${canComplete ? `<button type="button" onclick="quickComplete('${f.id}')" class="h-8 px-gutter-sm rounded bg-royal-blue text-on-royal-blue font-body text-label-sm">Complete</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('pagination-info').textContent = `Showing ${start + 1}–${start + pageItems.length} of ${filtered.length} follow-ups`;
+      document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-page-btn').disabled = currentPage <= 1;
+      document.getElementById('next-page-btn').disabled = currentPage >= totalPages;
+    }
+
+    function renderCalendar() {
+      const container = document.getElementById('calendar-grid-container');
+      const filtered = getFilteredFollowups();
+
+      if (calendarMode === 'day') {
+        document.getElementById('calendar-period-title').textContent = `Day View — ${calendarFocusDate}`;
+        const dayItems = filtered.filter(f => f.dueDate === calendarFocusDate);
+        container.innerHTML = `
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-md text-midnight">${dayItems.length} scheduled activity(s)</span>
+              <button type="button" onclick="openScheduleDrawer(null, '${calendarFocusDate}')" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Schedule on ${calendarFocusDate}</button>
+            </div>
+            ${dayItems.length === 0 ? '<p class="p-gutter-lg text-center font-body text-body-sm text-slate-gray border border-border rounded-lg">No activities scheduled for this date.</p>' : dayItems.map(f => `
+              <button type="button" onclick="openDetailsDrawer('${f.id}')" class="w-full text-left p-gutter-md rounded-lg border border-border hover:bg-cloud-white flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-midnight">${f.dueTime} GST — ${f.customer} (${f.type})</span>
+                  <span class="font-body text-body-sm text-slate-gray">${f.leadId} • ${f.agent}</span>
+                </div>
+                ${statusBadge(f.status)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (calendarMode === 'week') {
+        document.getElementById('calendar-period-title').textContent = 'Week of Dec 13 – Dec 19, 2026';
+        const weekDates = ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19'];
+        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-gutter-sm">${weekDates.map(d => {
+          const items = filtered.filter(f => f.dueDate === d);
+          return `
+            <div class="p-gutter-sm rounded-lg border ${d === TODAY_STR ? 'border-royal-blue bg-blue-tint/20' : 'border-border bg-pure-white'} flex flex-col gap-gutter-xs min-h-[160px]">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm text-deep-navy">${d.slice(5)}</span>
+                <button type="button" onclick="openScheduleDrawer(null, '${d}')" aria-label="Schedule on ${d}" class="w-6 h-6 rounded hover:bg-cloud-white text-royal-blue flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                ${items.map(f => `
+                  <button type="button" onclick="openDetailsDrawer('${f.id}')" class="w-full text-left p-gutter-xs rounded ${f.status === 'Completed' ? 'bg-success-tint text-on-success-tint' : f.status === 'Overdue' ? 'bg-warning-tint text-on-warning-tint' : 'bg-blue-tint text-on-blue-tint'} font-body text-label-sm truncate">
+                    ${f.dueTime} ${f.customer}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+        return;
+      }
+
+      // Month view (December 2026 starts Tuesday -> 1 blank cell on Mon/Sun? Let's use Sun-Sat: Dec 1 2026 is Tuesday -> 2 leading cells)
+      document.getElementById('calendar-period-title').textContent = 'December 2026';
+      const daysHeader = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      let cells = daysHeader.map(d => `<div class="py-gutter-xs text-center font-mono text-label-sm text-deep-navy">${d}</div>`).join('');
+      cells += '<div></div><div></div>';
+      for (let day = 1; day <= 31; day++) {
+        const dStr = `2026-12-${String(day).padStart(2, '0')}`;
+        const items = filtered.filter(f => f.dueDate === dStr);
+        const isToday = dStr === TODAY_STR;
+        cells += `
+          <div class="p-gutter-xs rounded border ${isToday ? 'border-royal-blue bg-blue-tint/20' : 'border-border bg-pure-white'} min-h-[92px] flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="calendarFocusDate='${dStr}'; setCalendarMode('day');" class="font-mono text-label-sm ${isToday ? 'text-royal-blue font-bold' : 'text-midnight'} hover:underline">${day}</button>
+              <button type="button" onclick="openScheduleDrawer(null, '${dStr}')" aria-label="Schedule on ${dStr}" class="w-5 h-5 rounded hover:bg-cloud-white text-slate-gray hover:text-royal-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              ${items.slice(0, 2).map(f => `
+                <button type="button" onclick="openDetailsDrawer('${f.id}')" class="w-full text-left px-1.5 py-0.5 rounded ${f.status === 'Completed' ? 'bg-success-tint text-on-success-tint' : f.status === 'Overdue' ? 'bg-warning-tint text-on-warning-tint' : 'bg-blue-tint text-on-blue-tint'} font-body text-label-sm truncate">
+                  ${f.dueTime} ${f.customer}
+                </button>
+              `).join('')}
+              ${items.length > 2 ? `<span class="font-mono text-label-sm text-slate-gray">+${items.length - 2} more</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = `<div class="grid grid-cols-7 gap-gutter-xs">${cells}</div>`;
+    }
+
+    function setCalendarMode(mode) {
+      calendarMode = mode;
+      ['month', 'week', 'day'].forEach(m => {
+        const btn = document.getElementById(`cal-mode-${m}`);
+        btn.className = m === mode
+          ? 'h-9 px-gutter-md bg-deep-navy text-on-deep-navy font-body text-label-md'
+          : 'h-9 px-gutter-md bg-pure-white text-deep-navy font-body text-label-md hover:bg-cloud-white border-l border-border';
+      });
+      renderCalendar();
+    }
+
+    function shiftCalendar(delta) {
+      if (calendarMode === 'day') {
+        const d = new Date(calendarFocusDate);
+        d.setDate(d.getDate() + delta);
+        calendarFocusDate = d.toISOString().slice(0, 10);
+      }
+      renderCalendar();
+      showToast('Calendar period updated.');
+    }
+
+    function jumpToToday() {
+      calendarFocusDate = TODAY_STR;
+      renderCalendar();
+      showToast('Jumped to Today (2026-12-13).');
+    }
+
+    function renderAll() {
+      renderSummaryCards();
+      if (currentView === 'calendar') renderCalendar();
+      else renderTable();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('followup-search').value = '';
+      document.getElementById('global-search').value = '';
+      document.getElementById('filter-status').value = 'all';
+      document.getElementById('filter-agent').value = 'all';
+      document.getElementById('filter-priority').value = 'all';
+      document.getElementById('filter-type').value = 'all';
+      document.getElementById('filter-date-range').value = 'all';
+      document.getElementById('sort-followups').value = 'date-asc';
+      currentPage = 1;
+      renderAll();
+    }
+
+    ['followup-search', 'global-search', 'filter-status', 'filter-agent', 'filter-priority', 'filter-type', 'filter-date-range', 'sort-followups'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { currentPage = 1; renderAll(); });
+      document.getElementById(id).addEventListener('change', () => { currentPage = 1; renderAll(); });
+    });
+
+    function populateLeadSelect() {
+      const sel = document.getElementById('sched-lead');
+      sel.innerHTML = '<option value="">Choose a lead...</option>' + leadsCatalog.map(l => `<option value="${l.id}">${l.id} — ${l.name}</option>`).join('');
+    }
+
+    function onSchedLeadChange() {
+      const leadId = document.getElementById('sched-lead').value;
+      const lead = leadsCatalog.find(l => l.id === leadId);
+      document.getElementById('sched-customer').value = lead ? `${lead.name} (${lead.phone})` : '';
+      if (lead && currentRole !== 'REAL_ESTATE_AGENT') {
+        document.getElementById('sched-agent').value = lead.agent;
+      }
+    }
+
+    function openScheduleDrawer(followupId, prefillDate) {
+      populateLeadSelect();
+      editingFollowupId = followupId;
+      document.getElementById('sched-error-box').hidden = true;
+      const agentSel = document.getElementById('sched-agent');
+      if (currentRole === 'REAL_ESTATE_AGENT') {
+        agentSel.value = 'Nadia Mansour';
+        agentSel.disabled = true;
+      } else {
+        agentSel.disabled = false;
+      }
+
+      if (followupId) {
+        const f = followups.find(item => item.id === followupId);
+        if (!f) return;
+        document.getElementById('schedule-drawer-title').textContent = `Edit / Reschedule ${f.id}`;
+        document.getElementById('sched-lead').value = f.leadId;
+        onSchedLeadChange();
+        agentSel.value = f.agent;
+        document.getElementById('sched-type').value = f.type;
+        document.getElementById('sched-date').value = f.dueDate;
+        document.getElementById('sched-time').value = f.dueTime;
+        document.getElementById('sched-priority').value = f.priority;
+        document.getElementById('sched-reminder').value = f.reminder;
+        document.getElementById('sched-notes').value = f.notes;
+      } else {
+        document.getElementById('schedule-drawer-title').textContent = 'Schedule Follow-up';
+        document.getElementById('schedule-form').reset();
+        document.getElementById('sched-date').value = prefillDate || TODAY_STR;
+        document.getElementById('sched-time').value = '15:00';
+        if (currentRole === 'REAL_ESTATE_AGENT') agentSel.value = 'Nadia Mansour';
+      }
+
+      document.getElementById('schedule-drawer-backdrop').hidden = false;
+      document.getElementById('schedule-drawer').hidden = false;
+    }
+
+    function closeScheduleDrawer() {
+      document.getElementById('schedule-drawer-backdrop').hidden = true;
+      document.getElementById('schedule-drawer').hidden = true;
+    }
+
+    function submitScheduleForm(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      const leadId = document.getElementById('sched-lead').value;
+      const dueDate = document.getElementById('sched-date').value;
+      const dueTime = document.getElementById('sched-time').value;
+      const errBox = document.getElementById('sched-error-box');
+      const errText = document.getElementById('sched-error-text');
+
+      if (!leadId || !dueDate || !dueTime) {
+        errText.textContent = 'Please select a lead, date, and time.';
+        errBox.hidden = false;
+        return;
+      }
+      if (!editingFollowupId && dueDate < TODAY_STR) {
+        errText.textContent = 'Cannot schedule a new follow-up in the past.';
+        errBox.hidden = false;
+        return;
+      }
+
+      isSubmitting = true;
+      const lead = leadsCatalog.find(l => l.id === leadId);
+      const agent = document.getElementById('sched-agent').value;
+      const type = document.getElementById('sched-type').value;
+      const priority = document.getElementById('sched-priority').value;
+      const reminder = document.getElementById('sched-reminder').value;
+      const notes = document.getElementById('sched-notes').value.trim();
+
+      if (editingFollowupId) {
+        const f = followups.find(item => item.id === editingFollowupId);
+        if (f) {
+          const rescheduled = f.dueDate !== dueDate || f.dueTime !== dueTime;
+          f.leadId = leadId;
+          f.customer = lead.name;
+          f.phone = lead.phone;
+          f.email = lead.email;
+          f.agent = agent;
+          f.type = type;
+          f.dueDate = dueDate;
+          f.dueTime = dueTime;
+          f.priority = priority;
+          f.reminder = reminder;
+          f.notes = notes;
+          if (rescheduled && f.status === 'Overdue' && dueDate >= TODAY_STR) f.status = 'Pending';
+          f.history.unshift(`2026-12-13 10:15 — ${rescheduled ? `Rescheduled to ${dueDate} ${dueTime} GST` : 'Updated details'}`);
+        }
+        showToast(`Updated follow-up ${editingFollowupId}.`);
+      } else {
+        const newId = `FU-${2048 + followups.length}`;
+        followups.unshift({
+          id: newId,
+          leadId,
+          customer: lead.name,
+          phone: lead.phone,
+          email: lead.email,
+          agent,
+          type,
+          dueDate,
+          dueTime,
+          priority,
+          status: 'Pending',
+          reminder,
+          notes: notes || 'Scheduled via Follow-up Management.',
+          history: [`2026-12-13 10:15 — Scheduled for ${dueDate} ${dueTime} GST (${reminder})`]
+        });
+        showToast(`Scheduled ${newId} for ${lead.name}.`);
+      }
+
+      isSubmitting = false;
+      closeScheduleDrawer();
+      renderAll();
+    }
+
+    function openDetailsDrawer(id) {
+      const f = followups.find(item => item.id === id);
+      if (!f) return;
+      activeDetailsId = id;
+      document.getElementById('det-id').textContent = f.id;
+      document.getElementById('det-status-badge').innerHTML = statusBadge(f.status);
+      document.getElementById('det-customer').textContent = f.customer;
+      document.getElementById('det-lead-link').textContent = f.leadId;
+      document.getElementById('det-contact').textContent = `${f.phone} • ${f.email}`;
+      document.getElementById('det-agent').textContent = f.agent;
+      document.getElementById('det-type').textContent = f.type;
+      document.getElementById('det-datetime').textContent = `${f.dueDate} • ${f.dueTime}`;
+      document.getElementById('det-priority').textContent = f.priority;
+      document.getElementById('det-notes').textContent = f.notes || 'No notes recorded.';
+      document.getElementById('det-history-list').innerHTML = f.history.map(h => `
+        <div class="p-gutter-xs px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">${h}</div>
+      `).join('');
+
+      toggleCompleteForm(false);
+      const canAct = f.status === 'Pending' || f.status === 'Overdue';
+      document.getElementById('det-complete-btn').hidden = !canAct;
+      document.getElementById('det-cancel-btn').hidden = !canAct;
+
+      document.getElementById('details-drawer-backdrop').hidden = false;
+      document.getElementById('details-drawer').hidden = false;
+    }
+
+    function closeDetailsDrawer() {
+      document.getElementById('details-drawer-backdrop').hidden = true;
+      document.getElementById('details-drawer').hidden = true;
+    }
+
+    function toggleCompleteForm(show) {
+      document.getElementById('complete-form-section').hidden = !show;
+    }
+
+    function quickComplete(id) {
+      openDetailsDrawer(id);
+      toggleCompleteForm(true);
+    }
+
+    function submitCompletion() {
+      const f = followups.find(item => item.id === activeDetailsId);
+      if (!f) return;
+      const outcome = document.getElementById('comp-outcome').value;
+      const resp = document.getElementById('comp-response').value.trim();
+      const notes = document.getElementById('comp-notes').value.trim();
+      const nextDate = document.getElementById('comp-next-date').value;
+
+      f.status = 'Completed';
+      f.history.unshift(`2026-12-13 10:16 — Completed (${outcome})${resp ? `: ${resp}` : ''}`);
+      if (notes) f.notes = `${f.notes}\nOutcome: ${notes}`;
+
+      if (nextDate) {
+        const nextId = `FU-${2048 + followups.length}`;
+        followups.unshift({
+          id: nextId,
+          leadId: f.leadId,
+          customer: f.customer,
+          phone: f.phone,
+          email: f.email,
+          agent: f.agent,
+          type: 'Phone Call',
+          dueDate: nextDate,
+          dueTime: '11:00',
+          priority: f.priority,
+          status: 'Pending',
+          reminder: 'In-app 15 min before',
+          notes: `Follow-up from ${f.id}: ${outcome}`,
+          history: [`2026-12-13 10:16 — Auto-scheduled next follow-up from ${f.id}`]
+        });
+      }
+
+      closeDetailsDrawer();
+      renderAll();
+      showToast(`Follow-up ${f.id} marked as Completed.`);
+    }
+
+    function editActiveFollowup() {
+      const id = activeDetailsId;
+      closeDetailsDrawer();
+      openScheduleDrawer(id, null);
+    }
+
+    function cancelActiveFollowup() {
+      const f = followups.find(item => item.id === activeDetailsId);
+      if (!f) return;
+      f.status = 'Cancelled';
+      f.history.unshift('2026-12-13 10:16 — Cancelled');
+      closeDetailsDrawer();
+      renderAll();
+      showToast(`Follow-up ${f.id} cancelled.`);
+    }
+
+    function exportFollowupsCsv() {
+      const count = getFilteredFollowups().length;
+      showToast(`Prepared ${count} follow-up record(s) for export.`);
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
