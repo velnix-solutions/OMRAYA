@@ -1,0 +1,787 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-12 — Agency Settings — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <a href="../omraya-chatbot/OmrayaChatbot.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </a>
+            <a href="../omraya-assignments/OmrayaLeadAssignment.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </a>
+            <a href="../omraya-followups/OmrayaFollowupManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </a>
+          </div>
+
+          <div id="nav-group-management" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <a href="../omraya-agents/OmrayaAgentManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </a>
+            <a href="../omraya-reports/OmrayaReportsAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </a>
+          </div>
+
+          <div id="nav-group-config" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <a href="OmrayaSettings.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-user-avatar" class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span id="sidebar-user-name" data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span id="sidebar-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Workspace</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">Settings</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-switcher" aria-label="Preview role view" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN">Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN" selected>Role: Agency Admin</option>
+            <option value="SALES_MANAGER">Role: Sales Manager</option>
+            <option value="REAL_ESTATE_AGENT">Role: Real Estate Agent</option>
+          </select>
+
+          <select id="data-state-select" aria-label="Configuration state" onchange="setViewState(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="ready" selected>State: Connected</option>
+            <option value="loading">State: Loading</option>
+            <option value="error">State: Error</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;All sensitive configuration changes are recorded in the agency audit log.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div id="topbar-user-avatar" class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 3. PAGE HEADER -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Settings</h1>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Manage your agency workspace, lead preferences, AI configuration, and account settings.
+            </p>
+          </div>
+        </section>
+
+        <!-- Unsaved Changes Warning -->
+        <div id="unsaved-banner" hidden class="p-gutter-md rounded-lg bg-warning-tint border border-border flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-on-warning-tint shrink-0" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-warning-tint">You have unsaved changes in this section.</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="discardChanges()" class="h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Discard</button>
+            <button type="button" onclick="saveCurrentSection()" class="h-9 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- LOADING & ERROR STATES -->
+        <section id="state-loading" hidden class="bg-pure-white border border-border rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-blue-tint text-on-blue-tint flex items-center justify-center animate-pulse">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Loading Workspace Configuration...</h2>
+        </section>
+
+        <section id="state-error" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_off</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Unable to Load Settings</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Configuration service returned an error. Retry to restore settings.</p>
+          <button type="button" onclick="retryLoad()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Retry</button>
+        </section>
+
+        <!-- TWO-COLUMN SETTINGS LAYOUT -->
+        <div id="settings-shell" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- 4. LEFT: SETTINGS NAVIGATION -->
+          <aside aria-label="Settings Sections" class="lg:col-span-3 bg-pure-white border border-border rounded-lg shadow-sm p-gutter-sm flex flex-col gap-gutter-xs">
+            <div id="settings-nav-list" class="flex flex-col gap-gutter-xs"></div>
+          </aside>
+
+          <!-- RIGHT: SELECTED SETTINGS CONTENT -->
+          <section class="lg:col-span-9 bg-pure-white border border-border rounded-lg shadow-sm overflow-hidden">
+            <div id="section-restricted" hidden class="p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+              <div class="w-12 h-12 rounded-full bg-warning-tint text-on-warning-tint flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight">Restricted Configuration Section</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray max-w-md">Your current role does not have permission to modify this section. Switch to Agency Admin or select Notifications / Security &amp; Privacy.</p>
+              <button type="button" onclick="setRole(&#39;AGENCY_ADMIN&#39;)" class="h-10 px-gutter-md rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Switch to Agency Admin</button>
+            </div>
+
+            <div id="section-content" class="p-gutter-lg flex flex-col gap-gutter-lg"></div>
+
+            <div id="section-footer" class="px-gutter-lg py-gutter-md bg-cloud-white border-t border-border flex items-center justify-between gap-gutter-sm">
+              <span id="section-validation-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-error"></span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="discardChanges()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy hover:bg-cloud-white">Cancel</button>
+                <button id="save-section-btn" type="button" onclick="saveCurrentSection()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Changes</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SENSITIVE CHANGE CONFIRMATION MODAL -->
+  <div id="confirm-backdrop" hidden class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-warning-tint text-on-warning-tint flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="confirm-title" data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Confirm Configuration Change</h3>
+          <p id="confirm-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">This change affects active agency workflows.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeConfirmModal()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy">Cancel</button>
+        <button type="button" onclick="confirmAndSave()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Confirm &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm px-gutter-md py-gutter-sm rounded-lg bg-deep-navy text-on-deep-navy border border-navy-border shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">info</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+  </div>
+
+  <script>
+    const navSections = [
+      { id: 'general', label: 'General Settings', icon: 'tune', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'profile', label: 'Agency Profile', icon: 'apartment', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'team', label: 'Team & Permissions', icon: 'admin_panel_settings', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'leads', label: 'Lead Management', icon: 'list_alt', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN', 'SALES_MANAGER'] },
+      { id: 'chatbot', label: 'AI Chatbot Configuration', icon: 'smart_toy', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'qualification', label: 'Lead Qualification Rules', icon: 'psychology', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'assignment', label: 'Assignment Rules', icon: 'assignment_ind', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN', 'SALES_MANAGER'] },
+      { id: 'notifications', label: 'Notifications', icon: 'notifications_active', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN', 'SALES_MANAGER', 'REAL_ESTATE_AGENT'] },
+      { id: 'integrations', label: 'Integrations', icon: 'hub', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN'] },
+      { id: 'security', label: 'Security & Privacy', icon: 'shield', roles: ['PLATFORM_ADMIN', 'AGENCY_ADMIN', 'SALES_MANAGER', 'REAL_ESTATE_AGENT'] }
+    ];
+
+    let activeSection = 'general';
+    let currentRole = 'AGENCY_ADMIN';
+    let hasUnsaved = false;
+    let chatbotEnabled = true;
+    let autoAssignEnabled = true;
+    let weights = { budget: 25, timeline: 20, property: 25, intent: 20, contact: 10 };
+    let desktopCollapsed = false;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      if (desktopCollapsed) {
+        sb.classList.remove('w-[250px]');
+        sb.classList.add('w-[76px]');
+        labels.forEach(el => el.classList.add('hidden'));
+      } else {
+        sb.classList.add('w-[250px]');
+        sb.classList.remove('w-[76px]');
+        labels.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.hidden = true; }, 3500);
+    }
+
+    function markUnsaved() {
+      hasUnsaved = true;
+      document.getElementById('unsaved-banner').hidden = false;
+    }
+
+    function clearUnsaved() {
+      hasUnsaved = false;
+      document.getElementById('unsaved-banner').hidden = true;
+      document.getElementById('section-validation-msg').textContent = '';
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('role-switcher').value = role;
+      const roleLabels = {
+        PLATFORM_ADMIN: 'Platform Admin',
+        AGENCY_ADMIN: 'Agency Admin',
+        SALES_MANAGER: 'Sales Manager',
+        REAL_ESTATE_AGENT: 'Real Estate Agent'
+      };
+      document.getElementById('sidebar-role-label').textContent = roleLabels[role] || 'Agency Admin';
+      const isAgent = role === 'REAL_ESTATE_AGENT';
+      document.getElementById('sidebar-user-name').textContent = isAgent ? 'Nadia Mansour' : 'Layla Al Mansoori';
+      document.getElementById('sidebar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      document.getElementById('topbar-user-avatar').textContent = isAgent ? 'NM' : 'LA';
+      renderAll();
+    }
+    document.getElementById('role-switcher').addEventListener('change', e => setRole(e.target.value));
+
+    function setViewState(state) {
+      document.getElementById('state-loading').hidden = state !== 'loading';
+      document.getElementById('state-error').hidden = state !== 'error';
+      document.getElementById('settings-shell').hidden = state !== 'ready';
+    }
+    function retryLoad() {
+      document.getElementById('data-state-select').value = 'ready';
+      setViewState('ready');
+      showToast('Settings restored.');
+    }
+
+    function selectSection(id) {
+      activeSection = id;
+      clearUnsaved();
+      renderAll();
+    }
+
+    function renderSettingsNav() {
+      document.getElementById('settings-nav-list').innerHTML = navSections.map(s => {
+        const isAct = s.id === activeSection;
+        const allowed = s.roles.includes(currentRole);
+        return `
+          <button
+            type="button"
+            onclick="selectSection('${s.id}')"
+            class="w-full text-left h-10 px-gutter-sm rounded-md flex items-center justify-between gap-gutter-sm transition-colors ${isAct ? 'bg-blue-tint text-on-blue-tint font-semibold' : 'text-deep-navy hover:bg-cloud-white'}"
+          >
+            <span class="inline-flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${s.icon}</span>
+              <span class="font-body text-label-md truncate">${s.label}</span>
+            </span>
+            ${!allowed ? '<span class="material-symbols-outlined text-body-md text-slate-gray shrink-0" aria-hidden="true">lock</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSectionBody() {
+      const sec = navSections.find(s => s.id === activeSection);
+      const allowed = sec && sec.roles.includes(currentRole);
+      document.getElementById('section-restricted').hidden = allowed;
+      document.getElementById('section-content').hidden = !allowed;
+      document.getElementById('section-footer').hidden = !allowed;
+      if (!allowed) return;
+
+      const el = document.getElementById('section-content');
+
+      if (activeSection === 'general') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">General Settings</h2>
+            <p class="font-body text-body-sm text-slate-gray">Configured timezone applies across follow-ups, reports, and activity timestamps.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Workspace Name</label>
+              <input type="text" value="OMRAYA Dubai Prime" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Default Timezone</label>
+              <select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">
+                <option selected>Asia/Dubai (GST UTC+4)</option>
+                <option>Asia/Riyadh (AST UTC+3)</option>
+                <option>Europe/London (GMT UTC+0)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Date Format</label>
+              <select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">
+                <option selected>YYYY-MM-DD (2026-12-13)</option>
+                <option>DD/MM/YYYY (13/12/2026)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Time Format</label>
+              <select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">
+                <option selected>24-hour (14:30 GST)</option>
+                <option>12-hour (2:30 PM GST)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Default Language</label>
+              <select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">
+                <option selected>English</option>
+                <option>Arabic</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-body text-label-md text-midnight">Currency Display</label>
+              <select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight">
+                <option selected>AED — UAE Dirham</option>
+                <option>USD — US Dollar</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (activeSection === 'profile') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Agency Profile</h2>
+            <p class="font-body text-body-sm text-slate-gray">Manage official brokerage details and brand logo.</p>
+          </div>
+          <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-cloud-white border border-border">
+            <div class="w-14 h-14 rounded-lg bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-title-lg">OM</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-midnight">Agency Logo</span>
+              <span class="font-body text-body-sm text-slate-gray">PNG or SVG, max 2MB.</span>
+              <button type="button" onclick="markUnsaved(); showToast('Logo file validated for upload.')" class="self-start h-8 px-gutter-sm rounded bg-pure-white border border-border font-body text-label-sm text-deep-navy">Upload Logo</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Agency Name</label><input type="text" value="OMRAYA Prime Properties LLC" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Email</label><input type="email" value="concierge@omraya.ae" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Business Phone</label><input type="tel" value="+971 4 512 8900" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Website</label><input type="url" value="https://omraya.ae" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Country</label><input type="text" value="United Arab Emirates" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">City</label><input type="text" value="Dubai" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Office Address</label><input type="text" value="Level 18, Boulevard Plaza Tower 1, Downtown Dubai" oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm text-midnight" /></div>
+          </div>
+        `;
+      } else if (activeSection === 'team') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Team &amp; Permissions</h2>
+            <p class="font-body text-body-sm text-slate-gray">Configure role capabilities and invitation policies. Users cannot grant permissions beyond their own level.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+              <div><span class="font-body text-label-md text-midnight block">Agency Admin</span><span class="font-body text-body-sm text-slate-gray">Full agency configuration, billing, team management, and audit logs.</span></div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-blue-tint text-on-blue-tint font-body text-label-sm">Full Access</span>
+            </div>
+            <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+              <div><span class="font-body text-label-md text-midnight block">Sales Manager</span><span class="font-body text-body-sm text-slate-gray">Assign leads, manage team agents, view team analytics, and edit routing rules.</span></div>
+              <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-midnight"><input type="checkbox" checked onchange="markUnsaved()" class="w-4 h-4 rounded border-border text-royal-blue" /><span>Allow Rule Edits</span></label>
+            </div>
+            <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between gap-gutter-md">
+              <div><span class="font-body text-label-md text-midnight block">Real Estate Agent</span><span class="font-body text-body-sm text-slate-gray">Manage assigned leads and personal follow-ups only.</span></div>
+              <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-midnight"><input type="checkbox" checked onchange="markUnsaved()" class="w-4 h-4 rounded border-border text-royal-blue" /><span>Allow CSV Export (Own)</span></label>
+            </div>
+          </div>
+        `;
+      } else if (activeSection === 'leads') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Lead Management Settings</h2>
+            <p class="font-body text-body-sm text-slate-gray">Changes to active statuses or required fields require confirmation before saving.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Default Lead Priority</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Medium</option><option>High</option><option>Low</option></select></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Lead Retention Period</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>24 Months</option><option>36 Months</option><option>Indefinite</option></select></div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-midnight">Active Pipeline Statuses</span>
+            <span class="font-body text-body-sm text-slate-gray">New, Contacted, Qualified, Unqualified, Assigned, Follow-up, Negotiation, Converted, Lost</span>
+          </div>
+        `;
+      } else if (activeSection === 'chatbot') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">AI Chatbot Configuration</h2>
+            <p class="font-body text-body-sm text-slate-gray">AI does not invent property availability or pricing. All AI-captured fields are flagged for human review.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between">
+            <div><span class="font-body text-label-md text-midnight block">Enable AI Lead Capture Chatbot</span><span class="font-body text-body-sm text-slate-gray">Disabling pauses automated website inquiry capture.</span></div>
+            <input type="checkbox" ${chatbotEnabled ? 'checked' : ''} onchange="chatbotEnabled=this.checked; markUnsaved();" class="w-5 h-5 rounded border-border text-royal-blue" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Welcome Message</label><input type="text" value="Marhaba! Looking to buy, rent, or invest in Dubai? Share your preferred area and budget." oninput="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm" /></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Handoff Destination Team</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Prime Waterfront</option><option>Downtown &amp; Business Bay</option><option>Villa Communities</option></select></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Handoff Condition</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Qualified Budget &amp; Contact Provided</option><option>Customer Requests Human Agent</option></select></div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-deep-navy">CONVERSATION PREVIEW (AI-ASSISTED)</span>
+            <p class="font-body text-body-sm text-midnight">"Marhaba! Looking to buy, rent, or invest in Dubai? Share your preferred area and budget." → Quick Replies: [Buy Residence] [Off-Plan Investment] [Speak to Advisor]</p>
+          </div>
+        `;
+      } else if (activeSection === 'qualification') {
+        const sum = weights.budget + weights.timeline + weights.property + weights.intent + weights.contact;
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Lead Qualification Rules</h2>
+            <p class="font-body text-body-sm text-slate-gray">Scoring weights must total exactly 100% before saving. Proposed bands: High (80–100), Medium (50–79), Low (0–49).</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            ${Object.entries({ budget: 'Budget Fit (%)', timeline: 'Purchase / Rental Timeline (%)', property: 'Property Requirements (%)', intent: 'Customer Intent (%)', contact: 'Contact Completeness (%)' }).map(([k, lbl]) => `
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-body text-label-md text-midnight">${lbl}</label>
+                <input type="number" min="0" max="100" value="${weights[k]}" oninput="weights['${k}']=Number(this.value)||0; markUnsaved(); renderSectionBody();" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-mono text-body-sm text-midnight" />
+              </div>
+            `).join('')}
+          </div>
+          <div class="p-gutter-md rounded-lg ${sum === 100 ? 'bg-success-tint text-on-success-tint' : 'bg-error text-on-error'} flex items-center justify-between">
+            <span class="font-body text-label-md">Total Weight Allocation</span>
+            <span class="font-mono text-title-md tabular-nums">${sum}% / 100%</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-deep-navy">SAMPLE DATA PREVIEW (PROPOSED BANDS)</span>
+            <span class="font-body text-body-sm text-midnight">Sample Inquiry (AED 12M, Palm Jumeirah, Ready in 30 days, Full Contact) → Score 92/100 (High Priority: 80–100)</span>
+          </div>
+        `;
+      } else if (activeSection === 'assignment') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Assignment Rules</h2>
+            <p class="font-body text-body-sm text-slate-gray">Rules are never activated without administrator review and confirmation.</p>
+          </div>
+          <div class="p-gutter-md rounded-lg border border-border flex items-center justify-between">
+            <div><span class="font-body text-label-md text-midnight block">Enable Automatic Lead Assignment</span><span class="font-body text-body-sm text-slate-gray">Route incoming qualified leads using district and workload rules.</span></div>
+            <input type="checkbox" ${autoAssignEnabled ? 'checked' : ''} onchange="autoAssignEnabled=this.checked; markUnsaved();" class="w-5 h-5 rounded border-border text-royal-blue" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Assignment Method</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Location + Workload Balanced</option><option>Round-Robin</option></select></div>
+            <div class="flex flex-col gap-gutter-xs"><label class="font-body text-label-md text-midnight">Fallback Assignment</label><select onchange="markUnsaved()" class="h-10 px-gutter-sm rounded bg-cloud-white border border-border font-body text-body-sm"><option>Route to Sales Manager Queue</option><option>Leave Unassigned</option></select></div>
+          </div>
+        `;
+      } else if (activeSection === 'notifications') {
+        const events = ['New Lead Received', 'Lead Assigned', 'Follow-up Reminder', 'Overdue Follow-up', 'Customer Message', 'Agent Invitation', 'Assignment Changes'];
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Notification Settings</h2>
+            <p class="font-body text-body-sm text-slate-gray">Email delivery requires an active verified Email Service integration.</p>
+          </div>
+          <div class="divide-y divide-border border border-border rounded-lg overflow-hidden">
+            ${events.map(ev => `
+              <div class="p-gutter-sm px-gutter-md flex items-center justify-between gap-gutter-md">
+                <span class="font-body text-label-md text-midnight">${ev}</span>
+                <div class="flex items-center gap-gutter-md">
+                  <label class="inline-flex items-center gap-1 font-body text-body-sm text-midnight"><input type="checkbox" checked onchange="markUnsaved()" class="w-4 h-4 rounded border-border text-royal-blue" /><span>In-App</span></label>
+                  <label class="inline-flex items-center gap-1 font-body text-body-sm text-slate-gray"><input type="checkbox" onchange="markUnsaved()" class="w-4 h-4 rounded border-border text-royal-blue" /><span>Email</span></label>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeSection === 'integrations') {
+        const ints = [
+          { name: 'Website Forms', status: 'Connected', badge: 'bg-success-tint text-on-success-tint', desc: 'Captures property inquiries from your agency website.', btn: 'Configure' },
+          { name: 'Website Chatbot', status: 'Connected', badge: 'bg-success-tint text-on-success-tint', desc: 'Embedded OMRAYA AI conversational lead capture widget.', btn: 'Configure' },
+          { name: 'Email Service', status: 'Pending Verification', badge: 'bg-warning-tint text-on-warning-tint', desc: 'SMTP / transactional email for agent invitations and reminders.', btn: 'Verify DNS' },
+          { name: 'WhatsApp Business Platform', status: 'Coming Soon', badge: 'bg-cloud-white border border-border text-slate-gray', desc: 'Official WhatsApp Cloud API integration is not yet enabled.', btn: 'Unavailable' },
+          { name: 'External CRM', status: 'Coming Soon', badge: 'bg-cloud-white border border-border text-slate-gray', desc: 'Two-way CRM sync is not yet enabled for this workspace.', btn: 'Unavailable' }
+        ];
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Integrations</h2>
+            <p class="font-body text-body-sm text-slate-gray">Connections are marked Connected only after credentials and connectivity are verified.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            ${ints.map(i => `
+              <div class="p-gutter-md rounded-lg border border-border flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-headline text-title-md text-midnight">${i.name}</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full font-body text-label-sm ${i.badge}">${i.status}</span>
+                  </div>
+                  <p class="font-body text-body-sm text-slate-gray">${i.desc}</p>
+                </div>
+                <button type="button" ${i.btn === 'Unavailable' ? 'disabled' : ''} onclick="showToast('${i.name}: ${i.btn} action opened.')" class="self-start h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy ${i.btn === 'Unavailable' ? 'opacity-50' : 'hover:bg-cloud-white'}">${i.btn}</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeSection === 'security') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-sm">
+            <h2 class="font-headline text-title-lg text-midnight">Security &amp; Privacy</h2>
+            <p class="font-body text-body-sm text-slate-gray">Credentials and secret keys are never exposed in the workspace UI.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg border border-border flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-midnight">Password Management</span>
+              <span class="font-body text-body-sm text-slate-gray">Last updated 14 days ago.</span>
+              <button type="button" onclick="showToast('Password reset link dispatched to your work email.')" class="self-start h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy mt-1">Change Password</button>
+            </div>
+            <div class="p-gutter-md rounded-lg border border-border flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-midnight">Active Sessions</span>
+              <span class="font-body text-body-sm text-slate-gray">1 active session (Dubai, UAE — Chrome).</span>
+              <button type="button" onclick="showToast('All other sessions revoked.')" class="self-start h-9 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy mt-1">Sign Out Other Sessions</button>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-cloud-white border border-border flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-deep-navy">RECENT ACCOUNT ACTIVITY LOG</span>
+            <span class="font-body text-body-sm text-midnight">2026-12-13 09:05 GST — Authenticated login (Agency Admin)</span>
+            <span class="font-body text-body-sm text-midnight">2026-12-12 18:12 GST — Updated assignment fallback rule</span>
+          </div>
+        `;
+      }
+    }
+
+    function saveCurrentSection() {
+      const valMsg = document.getElementById('section-validation-msg');
+      if (activeSection === 'qualification') {
+        const sum = weights.budget + weights.timeline + weights.property + weights.intent + weights.contact;
+        if (sum !== 100) {
+          valMsg.textContent = `Qualification weights must total 100% (currently ${sum}%).`;
+          return;
+        }
+      }
+      valMsg.textContent = '';
+
+      if ((activeSection === 'chatbot' && !chatbotEnabled) || activeSection === 'assignment' || activeSection === 'leads') {
+        document.getElementById('confirm-msg').textContent = `Save changes to ${navSections.find(s => s.id === activeSection).label}? This updates active agency workflows.`;
+        document.getElementById('confirm-backdrop').hidden = false;
+        return;
+      }
+      finalizeSave();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-backdrop').hidden = true;
+    }
+
+    function confirmAndSave() {
+      closeConfirmModal();
+      finalizeSave();
+    }
+
+    function finalizeSave() {
+      clearUnsaved();
+      showToast(`Saved ${navSections.find(s => s.id === activeSection).label} and recorded in audit log.`);
+    }
+
+    function discardChanges() {
+      clearUnsaved();
+      renderSectionBody();
+      showToast('Unsaved changes discarded.');
+    }
+
+    function renderAll() {
+      renderSettingsNav();
+      renderSectionBody();
+    }
+
+    renderAll();
+  </script>
+
+
+</body></html>
