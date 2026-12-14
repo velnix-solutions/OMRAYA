@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-21 — Platform Settings — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Platform Admin Shell — 260px) -->
+    <aside id="app-sidebar" aria-label="Platform Admin Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[260px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">PLATFORM ADMIN</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Platform Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">PLATFORM</span>
+            <a href="../omraya-platform-admin/OmrayaPlatformAdmin.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-platform-agencies/OmrayaPlatformAgencies.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agency Management</span>
+            </a>
+            <a href="../omraya-platform-users/OmrayaPlatformUsers.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">User Management</span>
+            </a>
+            <a href="../omraya-platform-analytics/OmrayaPlatformAnalytics.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Analytics</span>
+            </a>
+            <a href="../omraya-ai-monitoring/OmrayaAiMonitoring.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Usage Monitoring</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">OPERATIONS</span>
+            <a href="../omraya-integrations/OmrayaIntegrations.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Integration Management</span>
+            </a>
+            <a href="../omraya-activity-logs/OmrayaActivityLogs.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">System Activity Logs</span>
+            </a>
+            <a href="../omraya-support/OmrayaSupportManagement.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Support Management</span>
+            </a>
+            <a href="OmrayaPlatformSettings.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Platform Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">SA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Saeed Al Nuaimi</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Platform Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR (64px) -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-gray">Platform</span>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight truncate">Platform Settings</span>
+          </nav>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-slate-gray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="settings-search" type="search" placeholder="Jump to setting section (e.g. Security, AI, Retention)..." aria-label="Search settings" oninput="filterNavSections(this.value)" class="h-10 w-full pl-10 pr-gutter-md rounded-md bg-cloud-white border border-border font-body text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="role-preview" aria-label="Role permission preview" onchange="setRoleMode(this.value)" class="hidden sm:block h-9 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+            <option value="PLATFORM_ADMIN" selected>Role: Platform Admin</option>
+            <option value="AGENCY_ADMIN">Role: Agency Admin (403)</option>
+            <option value="AGENT_BLOCKED">Role: Manager / Agent (403)</option>
+          </select>
+
+          <button type="button" onclick="showToast(&#39;All global platform policies are synchronized.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">SA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 403 ACCESS DENIED STATE -->
+        <section id="state-denied" hidden class="bg-pure-white border border-error rounded-lg p-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_bad</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">403 — Platform Admin Access Required</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray max-w-lg">Only authorized OMRAYA Platform Administrators can view or modify global Platform Settings. Agency Admins may manage agency preferences in Agency Settings.</p>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../omraya-settings/OmrayaSettings.html" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center">Open Agency Settings</a>
+            <button type="button" onclick="setRoleMode(&#39;PLATFORM_ADMIN&#39;)" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Restore Platform Admin</button>
+          </div>
+        </section>
+
+        <!-- WORKSPACE -->
+        <div id="settings-workspace" class="flex flex-col gap-gutter-lg">
+
+          <!-- 3. PAGE HEADER -->
+          <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">Platform Settings</h1>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">DEMO WORKSPACE</span>
+                <span id="unsaved-badge" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm">UNSAVED CHANGES</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+                Manage global OMRAYA configuration, security policies, AI services, and platform-wide preferences.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="openHistoryDrawer()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                <span>View Change History</span>
+              </button>
+
+              <button type="button" onclick="discardChanges()" class="h-10 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white transition-colors">
+                <span>Discard Changes</span>
+              </button>
+
+              <button id="save-changes-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="handleSave()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- TWO-COLUMN SETTINGS LAYOUT -->
+          <div class="flex flex-col lg:flex-row gap-gutter-lg items-start">
+
+            <!-- MOBILE SETTINGS DROPDOWN -->
+            <div class="w-full lg:hidden">
+              <label for="mobile-section-select" class="sr-only">Select settings section</label>
+              <select id="mobile-section-select" onchange="selectSection(this.value)" class="w-full h-11 px-gutter-md rounded-lg border border-border bg-pure-white font-body text-label-md text-deep-navy focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none"></select>
+            </div>
+
+            <!-- LEFT: SETTINGS NAVIGATION PANEL -->
+            <aside aria-label="Settings Navigation" class="hidden lg:flex w-64 shrink-0 bg-pure-white border border-border rounded-lg p-gutter-sm shadow-sm flex-col gap-1 sticky top-24">
+              <div id="settings-nav-list" class="flex flex-col gap-1"></div>
+            </aside>
+
+            <!-- RIGHT: SELECTED SETTINGS CONFIGURATION PANEL -->
+            <section aria-label="Settings Configuration Panel" class="flex-1 min-w-0 w-full bg-pure-white border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg" id="settings-panel" oninput="markDirty()" onchange="markDirty()">
+
+              <!-- 5. GENERAL SETTINGS -->
+              <div data-section="general" class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">General Settings</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Core platform identity, public contact endpoints, and operational status.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="g-name" class="font-body text-label-md text-deep-navy">Platform Name</label>
+                    <input id="g-name" type="text" value="OMRAYA" required class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="g-status" class="font-body text-label-md text-deep-navy">Platform Status</label>
+                    <select id="g-status" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                      <option selected>Operational</option>
+                      <option>Limited Capacity</option>
+                      <option>Maintenance</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                    <label for="g-desc" class="font-body text-label-md text-deep-navy">Platform Description</label>
+                    <textarea id="g-desc" rows="2" class="p-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">AI-powered real estate lead intelligence and multi-agency CRM platform.</textarea>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="g-support" class="font-body text-label-md text-deep-navy">Support Email</label>
+                    <input id="g-support" type="email" value="support@omraya.io" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="g-contact" class="font-body text-label-md text-deep-navy">Default Contact Email</label>
+                    <input id="g-contact" type="email" value="hello@omraya.io" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="g-url" class="font-body text-label-md text-deep-navy">Official Website URL</label>
+                    <input id="g-url" type="url" value="https://omraya.io" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy">Platform Logo</span>
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-10 h-10 rounded-lg bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-md">O</div>
+                      <button type="button" onclick="showToast(&#39;Logo upload dialog opened (PNG/SVG max 2MB).&#39;)" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Upload Logo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. PLATFORM INFORMATION -->
+              <div data-section="info" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Platform Information</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Read-only application metadata and deployment build details.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-body text-body-sm">
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Product Name</span><div class="font-headline text-title-md text-midnight">OMRAYA</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Product Category</span><div class="font-label text-midnight">AI-Powered Real Estate Lead Intelligence</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Developed By</span><div class="font-label text-midnight">Velnix Solutions</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Platform Version</span><div class="font-mono text-midnight">v2.14.0 (Build 20261213)</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Environment</span><div class="font-mono text-on-success-tint">Production · me-central-1</div></div>
+                  <div class="p-gutter-sm rounded border border-border bg-cloud-white/40"><span class="text-slate-gray">Last Updated</span><div class="font-mono text-slate-gray">2026-12-13 06:00 UTC</div></div>
+                </div>
+              </div>
+
+              <!-- 7. USER & ACCESS POLICIES -->
+              <div data-section="access" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">User &amp; Access Policies</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Global registration, onboarding, and session lifecycle defaults.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-sm text-midnight">Allow Agency Registration</span>
+                    <input type="checkbox" checked class="rounded border-border text-royal-blue focus:ring-royal-blue/20">
+                  </label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-sm text-midnight">Require Email Verification</span>
+                    <input type="checkbox" checked class="rounded border-border text-royal-blue focus:ring-royal-blue/20">
+                  </label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between gap-gutter-sm">
+                    <span class="font-body text-body-sm text-midnight">Allow Agency Invitations</span>
+                    <input type="checkbox" checked class="rounded border-border text-royal-blue focus:ring-royal-blue/20">
+                  </label>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ua-role" class="font-body text-label-sm text-deep-navy">Default Invited User Role</label>
+                    <select id="ua-role" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                      <option selected>Real Estate Agent</option>
+                      <option>Sales Manager</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ua-sess" class="font-body text-label-sm text-deep-navy">Session Expiration (Hours)</label>
+                    <input id="ua-sess" type="number" min="1" max="72" value="12" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ua-inact" class="font-body text-label-sm text-deep-navy">Account Inactivity Threshold (Days)</label>
+                    <input id="ua-inact" type="number" min="7" max="365" value="90" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. SECURITY SETTINGS -->
+              <div data-section="security" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Security Settings</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Password complexity, MFA enforcement, and lockout controls. Requires confirmation when affecting active sessions.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="sec-pwlen" class="font-body text-label-sm text-deep-navy">Minimum Password Length</label>
+                    <input id="sec-pwlen" type="number" min="8" max="64" value="12" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="sec-mfa" class="font-body text-label-sm text-deep-navy">MFA Requirement</label>
+                    <select id="sec-mfa" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                      <option selected>Required for Platform &amp; Agency Admins</option>
+                      <option>Required for All Users</option>
+                      <option>Optional</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="sec-attempts" class="font-body text-label-sm text-deep-navy">Max Login Attempts</label>
+                    <input id="sec-attempts" type="number" min="3" max="15" value="5" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="sec-lock" class="font-body text-label-sm text-deep-navy">Account Lockout Duration (Minutes)</label>
+                    <input id="sec-lock" type="number" min="5" max="120" value="15" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <label class="md:col-span-2 p-gutter-sm rounded border border-border flex items-center justify-between">
+                    <span class="font-body text-body-sm text-midnight">Security Event Logging (Immutable Audit Trail)</span>
+                    <input type="checkbox" checked disabled class="rounded border-border text-royal-blue">
+                  </label>
+                </div>
+              </div>
+
+              <!-- 9. AI CONFIGURATION -->
+              <div data-section="ai" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">AI Configuration</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Default AI provider behavior, latency limits, and safety guardrails. API credentials are never displayed.</p>
+                </div>
+                <div class="overflow-x-auto border border-border rounded-lg">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-cloud-white border-b border-border font-body text-label-md text-deep-navy">
+                      <tr><th class="py-2 px-gutter-sm">Provider</th><th class="py-2 px-gutter-sm">Model</th><th class="py-2 px-gutter-sm">Config</th><th class="py-2 px-gutter-sm">Availability</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-border font-body text-body-sm">
+                      <tr><td class="py-2 px-gutter-sm font-label">OpenAI (Default)</td><td class="py-2 px-gutter-sm font-mono">gpt-4o-mini</td><td class="py-2 px-gutter-sm">Configured</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Operational</span></td></tr>
+                      <tr><td class="py-2 px-gutter-sm font-label">Anthropic</td><td class="py-2 px-gutter-sm font-mono">claude-3-5-sonnet</td><td class="py-2 px-gutter-sm">Configured</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Operational</span></td></tr>
+                      <tr><td class="py-2 px-gutter-sm font-label">Google Gemini</td><td class="py-2 px-gutter-sm font-mono">gemini-2.0-flash</td><td class="py-2 px-gutter-sm">Configured</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-warning-tint text-on-warning-tint font-mono text-label-sm">Degraded</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ai-lang" class="font-body text-label-sm text-deep-navy">Default Chatbot Language</label>
+                    <select id="ai-lang" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                      <option selected>English (Auto-detect Arabic)</option>
+                      <option>Arabic</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ai-timeout" class="font-body text-label-sm text-deep-navy">AI Response Timeout (ms)</label>
+                    <input id="ai-timeout" type="number" value="10000" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between">
+                    <span class="font-body text-body-sm text-midnight">Prevent fabricated property availability claims</span>
+                    <input type="checkbox" checked class="rounded border-border text-royal-blue">
+                  </label>
+                  <label class="p-gutter-sm rounded border border-border flex items-center justify-between">
+                    <span class="font-body text-body-sm text-midnight">Require human review of AI qualification</span>
+                    <input type="checkbox" checked class="rounded border-border text-royal-blue">
+                  </label>
+                </div>
+              </div>
+
+              <!-- 10. NOTIFICATION SETTINGS -->
+              <div data-section="notifications" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Notification Settings</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Platform-wide email and in-app notification defaults.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-midnight">Email Notifications</h3>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Account Registration &amp; Verification</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Password Reset &amp; Security Alerts</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Support Ticket Updates</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-midnight">In-App Notifications</h3>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Administrative Events</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Integration &amp; System Alerts</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                    <label class="p-gutter-sm rounded border border-border flex items-center justify-between"><span class="text-body-sm">Account Changes</span><input type="checkbox" checked class="rounded border-border text-royal-blue"></label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11. INTEGRATION DEFAULTS -->
+              <div data-section="integrations" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-headline text-title-lg text-midnight">Integration Defaults</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Global timeout, retry, and webhook security defaults.</p>
+                  </div>
+                  <a href="../omraya-integrations/OmrayaIntegrations.html" class="h-9 px-gutter-md rounded border border-border bg-cloud-white font-body text-label-md text-deep-navy inline-flex items-center gap-1 hover:bg-pure-white">Open Integration Management</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="int-ai" class="font-body text-label-sm text-deep-navy">Default AI Provider</label>
+                    <select id="int-ai" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>OpenAI</option><option>Anthropic</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="int-email" class="font-body text-label-sm text-deep-navy">Default Email Provider</label>
+                    <select id="int-email" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>SendGrid</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="int-timeout" class="font-body text-label-sm text-deep-navy">Integration Timeout (ms)</label>
+                    <input id="int-timeout" type="number" value="8000" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="int-hc" class="font-body text-label-sm text-deep-navy">Health Check Interval (Minutes)</label>
+                    <input id="int-hc" type="number" value="5" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 12. LEAD MANAGEMENT DEFAULTS -->
+              <div data-section="leads" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Lead Management Defaults</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Platform-wide defaults for new property inquiries.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ld-status" class="font-body text-label-sm text-deep-navy">Default Lead Status</label>
+                    <select id="ld-status" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>New</option><option>Contacted</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ld-pri" class="font-body text-label-sm text-deep-navy">Default Lead Priority</label>
+                    <select id="ld-pri" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option>Low</option><option selected>Medium</option><option>High</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ld-fmt" class="font-body text-label-sm text-deep-navy">Lead ID Format</label>
+                    <input id="ld-fmt" type="text" value="LD-{YYYY}-{SEQ}" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="ld-assign" class="font-body text-label-sm text-deep-navy">Default Assignment Mode</label>
+                    <select id="ld-assign" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>Round-Robin</option><option>Manual Queue</option></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 13. LOCALIZATION & TIMEZONE -->
+              <div data-section="localization" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Localization &amp; Timezone</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Regional display defaults for UAE &amp; international workspaces.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="loc-lang" class="font-body text-label-sm text-deep-navy">Default Language</label>
+                    <select id="loc-lang" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>English</option><option>Arabic</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="loc-tz" class="font-body text-label-sm text-deep-navy">Default Timezone</label>
+                    <select id="loc-tz" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>Asia/Dubai (UTC+04:00)</option><option>UTC</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="loc-curr" class="font-body text-label-sm text-deep-navy">Currency Display Format</label>
+                    <select id="loc-curr" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm"><option selected>AED (Dirham)</option><option>USD</option></select>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="loc-date" class="font-body text-label-sm text-deep-navy">Date Format</label>
+                    <select id="loc-date" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm"><option selected>YYYY-MM-DD</option><option>DD/MM/YYYY</option></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 14. DATA RETENTION & PRIVACY -->
+              <div data-section="retention" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">Data Retention &amp; Privacy</h2>
+                  <p class="font-body text-body-sm text-slate-gray">UAE PDPL-aligned retention schedules and deletion safeguards. Records are never purged without an approved policy.</p>
+                </div>
+                <div class="overflow-x-auto border border-border rounded-lg">
+                  <table class="w-full text-left border-collapse font-body text-body-sm">
+                    <thead class="bg-cloud-white border-b border-border text-deep-navy">
+                      <tr><th class="py-2 px-gutter-sm">Data Category</th><th class="py-2 px-gutter-sm">Retention Period</th><th class="py-2 px-gutter-sm">Status</th><th class="py-2 px-gutter-sm">Last Updated</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      <tr><td class="py-2 px-gutter-sm">User Account Data</td><td class="py-2 px-gutter-sm font-mono">7 Years</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Enforced</span></td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-11-01</td></tr>
+                      <tr><td class="py-2 px-gutter-sm">Lead &amp; Conversation History</td><td class="py-2 px-gutter-sm font-mono">3 Years</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Enforced</span></td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-11-01</td></tr>
+                      <tr><td class="py-2 px-gutter-sm">Audit Logs</td><td class="py-2 px-gutter-sm font-mono">5 Years (Immutable)</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Enforced</span></td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-10-15</td></tr>
+                      <tr><td class="py-2 px-gutter-sm">Support Tickets</td><td class="py-2 px-gutter-sm font-mono">3 Years</td><td class="py-2 px-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">Enforced</span></td><td class="py-2 px-gutter-sm font-mono text-slate-gray">2026-10-15</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 15. SYSTEM CONFIGURATION -->
+              <div data-section="system" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm">
+                  <h2 class="font-headline text-title-lg text-midnight">System Configuration</h2>
+                  <p class="font-body text-body-sm text-slate-gray">Live infrastructure health probes (verified monitoring endpoints only).</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm font-body text-body-sm">
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">API Availability</span><div class="font-mono text-on-success-tint">Operational (99.98%)</div></div>
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Database Connection</span><div class="font-mono text-on-success-tint">Operational (4ms)</div></div>
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Cache Service</span><div class="font-mono text-on-success-tint">Operational</div></div>
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Background Jobs</span><div class="font-mono text-on-warning-tint">Degraded (1 paused)</div></div>
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Environment</span><div class="font-mono text-midnight">Production</div></div>
+                  <div class="p-gutter-sm rounded border border-border"><span class="text-slate-gray">Last Health Check</span><div class="font-mono text-slate-gray">2026-12-13 10:42 UTC</div></div>
+                </div>
+              </div>
+
+              <!-- 16. MAINTENANCE MODE -->
+              <div data-section="maintenance" hidden class="settings-section flex flex-col gap-gutter-md">
+                <div class="border-b border-border pb-gutter-sm flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-title-lg text-midnight">Maintenance Mode</h2>
+                    <p class="font-body text-body-sm text-slate-gray">Controlled maintenance window with administrator recovery access preserved.</p>
+                  </div>
+                  <span id="maint-status-pill" class="px-gutter-sm py-0.5 rounded-full bg-success-tint text-on-success-tint font-mono text-label-sm">DISABLED</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                    <label for="m-msg" class="font-body text-label-sm text-deep-navy">Maintenance Message</label>
+                    <input id="m-msg" type="text" value="OMRAYA is undergoing scheduled maintenance. Service will resume shortly." class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-body text-body-sm text-midnight">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="m-start" class="font-body text-label-sm text-deep-navy">Scheduled Start (UTC)</label>
+                    <input id="m-start" type="datetime-local" value="2026-12-14T02:00" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="m-end" class="font-body text-label-sm text-deep-navy">Scheduled End (UTC)</label>
+                    <input id="m-end" type="datetime-local" value="2026-12-14T03:00" class="h-10 px-gutter-sm rounded border border-border bg-cloud-white font-mono text-body-sm text-midnight">
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                  <button type="button" onclick="confirmMaintenance()" class="h-10 px-gutter-md rounded bg-error text-on-error font-body text-label-md hover:opacity-90 transition-opacity">Enable Maintenance Mode</button>
+                  <button type="button" onclick="showToast(&#39;Maintenance window scheduled and logged to audit trail.&#39;)" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:bg-cloud-white">Schedule Maintenance</button>
+                </div>
+              </div>
+
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- CHANGE HISTORY DRAWER -->
+  <div id="drawer-backdrop" hidden onclick="closeHistoryDrawer()" class="fixed inset-0 z-50 bg-midnight/60"></div>
+  <aside id="history-drawer" hidden aria-label="Configuration Change History" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-pure-white border-l border-border shadow-xl flex flex-col justify-between">
+    <div class="p-gutter-lg border-b border-border flex items-center justify-between">
+      <div>
+        <span class="font-mono text-label-sm text-slate-gray">AUDIT TRAIL (UI-19 SYNCED)</span>
+        <h2 class="font-headline text-title-lg text-midnight">Settings Change History</h2>
+      </div>
+      <button type="button" onclick="closeHistoryDrawer()" aria-label="Close history" class="w-9 h-9 rounded border border-border text-slate-gray hover:text-midnight inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="history-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-sm"></div>
+    <div class="p-gutter-lg border-t border-border bg-cloud-white flex justify-end">
+      <button type="button" onclick="closeHistoryDrawer()" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Close</button>
+    </div>
+  </aside>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-midnight/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-pure-white border border-border rounded-lg shadow-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="confirm-title" class="font-headline text-title-lg text-midnight">Confirm Sensitive Change</h2>
+      <p id="confirm-desc" class="font-body text-body-sm text-slate-gray">This change affects active platform sessions. It will be recorded in System Activity Logs.</p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeConfirmModal()" class="h-10 px-gutter-md rounded border border-border bg-pure-white font-body text-label-md text-deep-navy">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="h-10 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md">Confirm &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-midnight text-on-midnight px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm font-body text-body-sm">
+    <span class="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: 'general', label: 'General Settings', icon: 'tune' },
+      { id: 'info', label: 'Platform Information', icon: 'info' },
+      { id: 'access', label: 'User & Access Policies', icon: 'group' },
+      { id: 'security', label: 'Security Settings', icon: 'security' },
+      { id: 'ai', label: 'AI Configuration', icon: 'smart_toy' },
+      { id: 'notifications', label: 'Notification Settings', icon: 'notifications' },
+      { id: 'integrations', label: 'Integration Defaults', icon: 'hub' },
+      { id: 'leads', label: 'Lead Management Defaults', icon: 'contacts' },
+      { id: 'localization', label: 'Localization & Timezone', icon: 'language' },
+      { id: 'retention', label: 'Data Retention & Privacy', icon: 'privacy_tip' },
+      { id: 'system', label: 'System Configuration', icon: 'dns' },
+      { id: 'maintenance', label: 'Maintenance Mode', icon: 'construction' }
+    ];
+
+    const CHANGE_HISTORY = [
+      { id: 'CHG-904', setting: 'Session Expiration Policy', prev: '24h', next: '12h', by: 'Saeed Al Nuaimi', ts: '2026-12-13 10:34 UTC' },
+      { id: 'CHG-903', setting: 'AI Response Timeout', prev: '8000ms', next: '10000ms', by: 'Saeed Al Nuaimi', ts: '2026-12-13 10:15 UTC' },
+      { id: 'CHG-902', setting: 'Minimum Password Length', prev: '10 chars', next: '12 chars', by: 'Saeed Al Nuaimi', ts: '2026-12-10 14:20 UTC' }
+    ];
+
+    let activeSection = 'general';
+    let isDirty = false;
+    let toastTimer = null;
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = false;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').hidden = true;
+    }
+
+    function toggleDesktopSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const labels = sb.querySelectorAll('.sidebar-label');
+      const collapsed = sb.classList.toggle('w-[76px]');
+      sb.classList.toggle('w-[260px]', !collapsed);
+      labels.forEach(el => { el.hidden = collapsed; });
+    }
+
+    function setRoleMode(mode) {
+      document.getElementById('role-preview').value = mode;
+      const blocked = mode !== 'PLATFORM_ADMIN';
+      document.getElementById('state-denied').hidden = !blocked;
+      document.getElementById('settings-workspace').hidden = blocked;
+    }
+
+    function renderNav(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const filtered = SECTIONS.filter(s => !q || s.label.toLowerCase().includes(q));
+      document.getElementById('settings-nav-list').innerHTML = filtered.map(s => {
+        const active = s.id === activeSection;
+        return `
+          <button type="button" onclick="selectSection('${s.id}')" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-left font-body text-label-md transition-colors ${active ? 'bg-blue-tint text-on-blue-tint' : 'text-slate-gray hover:bg-cloud-white hover:text-midnight'}">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">${s.icon}</span>
+            <span class="truncate">${s.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('mobile-section-select').innerHTML = SECTIONS.map(s => `<option value="${s.id}" ${s.id === activeSection ? 'selected' : ''}>${s.label}</option>`).join('');
+    }
+
+    function filterNavSections(q) {
+      renderNav(q);
+      const match = SECTIONS.find(s => s.label.toLowerCase().includes(q.trim().toLowerCase()));
+      if (match && q.trim()) selectSection(match.id);
+    }
+
+    function selectSection(id) {
+      activeSection = id;
+      document.querySelectorAll('.settings-section').forEach(el => {
+        el.hidden = el.dataset.section !== id;
+      });
+      renderNav(document.getElementById('settings-search').value);
+    }
+
+    function markDirty() {
+      isDirty = true;
+      document.getElementById('unsaved-badge').hidden = false;
+    }
+
+    function discardChanges() {
+      isDirty = false;
+      document.getElementById('unsaved-badge').hidden = true;
+      showToast('Unsaved changes discarded.');
+    }
+
+    function handleSave() {
+      if (activeSection === 'security') {
+        openConfirmModal('Confirm Security Policy Update', 'Updating authentication or session policies may require active users to re-authenticate. Record this change in the audit log?', () => {
+          commitSave('Security Settings');
+        });
+        return;
+      }
+      const sec = SECTIONS.find(s => s.id === activeSection);
+      commitSave(sec ? sec.label : 'Platform Settings');
+    }
+
+    function commitSave(label) {
+      isDirty = false;
+      document.getElementById('unsaved-badge').hidden = true;
+      CHANGE_HISTORY.unshift({
+        id: `CHG-${905 + CHANGE_HISTORY.length}`,
+        setting: label,
+        prev: 'Previous config (redacted)',
+        next: 'Updated config (verified)',
+        by: 'Saeed Al Nuaimi',
+        ts: '2026-12-13 10:45 UTC'
+      });
+      showToast(`${label} saved and recorded in System Activity Logs.`);
+    }
+
+    function confirmMaintenance() {
+      openConfirmModal('Enable Maintenance Mode', 'Non-admin agency users will temporarily see the maintenance screen. Authorized Platform Admin recovery access remains active.', () => {
+        const pill = document.getElementById('maint-status-pill');
+        pill.textContent = 'ENABLED';
+        pill.className = 'px-gutter-sm py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm';
+        commitSave('Maintenance Mode Enabled');
+      });
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeConfirmModal();
+        onConfirm();
+      };
+      document.getElementById('confirm-modal').hidden = false;
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').hidden = true;
+    }
+
+    function openHistoryDrawer() {
+      document.getElementById('history-list').innerHTML = CHANGE_HISTORY.map(c => `
+        <div class="p-gutter-sm rounded-lg border border-border bg-cloud-white/40 flex flex-col gap-1 font-body text-body-sm">
+          <div class="flex justify-between"><span class="font-mono text-label-sm text-royal-blue">${c.id}</span><span class="font-mono text-label-sm text-slate-gray">${c.ts}</span></div>
+          <div class="font-label text-midnight">${c.setting}</div>
+          <div class="text-slate-gray">Prev: <span class="font-mono">${c.prev}</span> → New: <span class="font-mono text-on-success-tint">${c.next}</span></div>
+          <div class="text-label-sm text-slate-gray">Modified by ${c.by}</div>
+        </div>
+      `).join('');
+      document.getElementById('drawer-backdrop').hidden = false;
+      document.getElementById('history-drawer').hidden = false;
+    }
+
+    function closeHistoryDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+      document.getElementById('history-drawer').hidden = true;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    renderNav();
+  </script>
+
+
+</body></html>
