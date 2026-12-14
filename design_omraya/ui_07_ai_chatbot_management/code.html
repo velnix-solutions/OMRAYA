@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-07 — AI Chatbot Management — OMRAYA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#102A43',
+        'on-deep-navy': '#FFFFFF',
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-hover': '#1D4ED8',
+        'electric-cyan': '#06B6D4',
+        'on-electric-cyan': '#001F26',
+        'cyan-glow': '#4CD7F6',
+        'cyan-tint': '#D8F6FF',
+        'on-cyan-tint': '#001F26',
+        'midnight': '#0F172A',
+        'on-midnight': '#FFFFFF',
+        'cloud-white': '#F8FAFC',
+        'on-cloud-white': '#0F172A',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#0F172A',
+        'border': '#E2E8F0',
+        'slate-gray': '#64748B',
+        'navy-surface': '#19324B',
+        'on-navy-surface': '#FFFFFF',
+        'navy-border': '#314863',
+        'navy-muted': '#B0C9E8',
+        'blue-tint': '#EEF0FF',
+        'on-blue-tint': '#00174B',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-tint': '#ECFDF5',
+        'on-success-tint': '#065F46',
+        'warning-tint': '#FFFBEB',
+        'on-warning-tint': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'section-xl': '112px',
+        'container-pad': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sidebar-transition {
+      transition: width 150ms ease-out, transform 200ms ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-transition { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-cloud-white text-midnight font-body antialiased selection:bg-cyan-tint selection:text-on-cyan-tint" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-midnight/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR (Shared Shell) -->
+    <aside id="app-sidebar" aria-label="Primary Sidebar" class="sidebar-transition fixed inset-y-0 left-0 z-50 w-[250px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 bg-deep-navy text-on-deep-navy border-r border-navy-border flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+          <a href="../omraya-landing/OmrayaLanding.html" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#19324B"></rect>
+              <path d="M9 16C9 12.134 12.134 9 16 9C19.866 9 23 12.134 23 16C23 19.866 19.866 23 16 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="16" cy="16" r="3" fill="#06B6D4"></circle>
+            </svg>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-deep-navy leading-tight">OMRAYA</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-cyan-glow">AI LEAD INTELLIGENCE</span>
+            </div>
+          </a>
+          <button type="button" onclick="closeMobileSidebar()" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-navy-muted hover:text-on-deep-navy hover:bg-navy-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Navigation" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">WORKSPACE</span>
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Overview</span>
+            </a>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Leads</span>
+            </a>
+            <a href="OmrayaChatbot.html" aria-current="page" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded bg-navy-surface text-on-deep-navy border-l-2 border-electric-cyan transition-colors">
+              <span class="material-symbols-outlined text-title-md text-cyan-glow shrink-0" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">AI Chatbot</span>
+            </a>
+            <button type="button" onclick="showToast(&#39;Assignments queue selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Assignments</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Follow-ups schedule selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">event_upcoming</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Follow-ups</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">MANAGEMENT</span>
+            <button type="button" onclick="showToast(&#39;Agents directory selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Agents</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Reports &amp; Analytics selected.&#39;)" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Reports &amp; Analytics</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-mono text-label-sm text-navy-muted">CONFIGURATION</span>
+            <button type="button" onclick="openSettingsModal()" class="flex items-center gap-gutter-sm h-10 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy text-left transition-colors">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-royal-blue text-on-royal-blue flex items-center justify-center font-headline text-label-md shrink-0">LA</div>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-deep-navy">Layla Al Mansoori</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Agency Admin</span>
+          </div>
+        </div>
+        <a href="../omraya-login/OmrayaLogin.html" class="flex items-center gap-gutter-sm h-9 px-gutter-sm rounded text-navy-muted hover:bg-navy-surface hover:text-on-deep-navy transition-colors">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="sidebar-label font-body text-label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-16 bg-pure-white border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="openMobileSidebar()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-border text-slate-gray hover:text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <a href="../omraya-dashboard/OmrayaAgencyDashboard.html" class="font-body text-body-sm text-slate-gray hover:text-midnight">Workspace</a>
+            <span class="text-slate-gray">/</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-midnight">AI Chatbot</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="showToast(&#39;All chatbot transcripts are encrypted and audit-logged.&#39;)" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border text-deep-navy hover:bg-cloud-white">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-electric-cyan absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-headline text-label-sm">LA</div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 flex flex-col gap-gutter-md max-w-[1440px] w-full mx-auto">
+
+        <!-- 4. PAGE HEADER -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight">AI Chatbot</h1>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">PROTOTYPE CONSOLE</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-slate-gray">
+              Monitor customer conversations and capture property inquiries through AI.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="openSettingsModal()" class="h-11 px-gutter-md rounded bg-pure-white border border-border font-body text-label-md text-deep-navy inline-flex items-center gap-gutter-xs hover:bg-cloud-white">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>Chatbot Settings</span>
+            </button>
+            <a href="../omraya-leads/OmrayaLeadListing.html" class="h-11 px-gutter-lg rounded bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover">
+              <span>View Captured Leads</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 5. THREE-PANEL WORKSPACE -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+          <!-- LEFT PANEL: Conversation List -->
+          <div id="panel-conv-list" class="lg:col-span-3 bg-pure-white border border-border rounded-lg flex flex-col overflow-hidden">
+            <div class="p-gutter-md border-b border-border flex flex-col gap-gutter-sm">
+              <input id="conv-search" type="search" placeholder="Search conversations..." aria-label="Search conversations" class="h-10 w-full px-gutter-md rounded bg-cloud-white border border-border text-body-sm text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <select id="conv-status-filter" aria-label="Filter by status" class="h-9 px-gutter-xs rounded border border-border bg-pure-white text-body-sm">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Awaiting Customer">Awaiting Customer</option>
+                  <option value="Lead Captured">Lead Captured</option>
+                  <option value="Agent Requested">Agent Requested</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="conv-date-filter" aria-label="Filter by date" class="h-9 px-gutter-xs rounded border border-border bg-pure-white text-body-sm">
+                  <option value="ALL">All Dates</option>
+                  <option value="TODAY">Today</option>
+                  <option value="WEEK">Last 7 Days</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="conv-list-items" class="divide-y divide-border overflow-y-auto max-h-[620px]">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- CENTER PANEL: Chat Window -->
+          <div id="panel-chat" class="hidden md:flex lg:col-span-6 bg-pure-white border border-border rounded-lg flex-col justify-between overflow-hidden min-h-[620px]">
+            <!-- Conversation Header -->
+            <div class="px-gutter-md py-gutter-sm bg-cloud-white border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="backToConvList()" aria-label="Back to conversations" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-pure-white text-deep-navy">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                </button>
+                <div class="w-9 h-9 rounded-full bg-deep-navy text-cyan-glow flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span id="chat-visitor-name" class="font-headline text-title-md text-midnight">Visitor #4821</span>
+                    <span id="chat-status-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-tint text-on-cyan-tint font-mono text-label-sm">Active</span>
+                  </div>
+                  <span class="font-body text-body-sm text-slate-gray">OMRAYA AI Property Assistant</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="requestHumanHandoff()" class="h-9 px-gutter-sm rounded border border-border bg-pure-white font-body text-label-md text-deep-navy hover:border-royal-blue">
+                  Talk to an Agent
+                </button>
+                <button type="button" onclick="openMobileLeadDrawer()" class="lg:hidden h-9 px-gutter-sm rounded bg-blue-tint font-body text-label-md text-on-blue-tint">
+                  Lead Info
+                </button>
+              </div>
+            </div>
+
+            <!-- Privacy Consent Notice -->
+            <div class="px-gutter-md py-gutter-xs bg-blue-tint border-b border-border flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-on-blue-tint">
+                Customer details are collected solely for property inquiry follow-up with explicit consent.
+              </span>
+              <span class="font-mono text-label-sm text-royal-blue shrink-0">UAE PDPL</span>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chat-messages" class="flex-1 p-gutter-md flex flex-col gap-gutter-md overflow-y-auto bg-cloud-white max-h-[430px]">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" hidden class="px-gutter-md py-gutter-xs bg-cloud-white text-body-sm text-slate-gray flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan"></span>
+              <span>OMRAYA AI is analyzing your inquiry...</span>
+            </div>
+
+            <!-- Quick Reply Options + Input -->
+            <div class="p-gutter-md bg-pure-white border-t border-border flex flex-col gap-gutter-sm">
+              <div id="quick-replies" class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="sendQuickReply(&#34;I&#39;m looking to buy.&#34;)" class="px-gutter-sm py-gutter-xs rounded-full border border-border bg-cloud-white text-body-sm text-deep-navy hover:border-royal-blue hover:bg-blue-tint transition-colors">I&#39;m looking to buy.</button>
+                <button type="button" onclick="sendQuickReply(&#34;I&#39;m looking to rent.&#34;)" class="px-gutter-sm py-gutter-xs rounded-full border border-border bg-cloud-white text-body-sm text-deep-navy hover:border-royal-blue hover:bg-blue-tint transition-colors">I&#39;m looking to rent.</button>
+                <button type="button" onclick="sendQuickReply(&#34;I want to sell.&#34;)" class="px-gutter-sm py-gutter-xs rounded-full border border-border bg-cloud-white text-body-sm text-deep-navy hover:border-royal-blue hover:bg-blue-tint transition-colors">I want to sell.</button>
+                <button type="button" onclick="sendQuickReply(&#34;I want to list my property.&#34;)" class="px-gutter-sm py-gutter-xs rounded-full border border-border bg-cloud-white text-body-sm text-deep-navy hover:border-royal-blue hover:bg-blue-tint transition-colors">I want to list my property.</button>
+              </div>
+
+              <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-sm">
+                <input id="chat-input" type="text" placeholder="Type a message or property requirement..." aria-label="Message input" class="flex-1 h-11 px-gutter-md rounded-md border border-border bg-cloud-white text-body-md text-midnight placeholder:text-slate-gray focus:bg-pure-white focus:border-royal-blue focus:ring-2 focus:ring-royal-blue/20 focus:outline-none">
+                <button type="submit" class="h-11 px-gutter-lg rounded-md bg-royal-blue text-on-royal-blue font-body text-label-md inline-flex items-center gap-gutter-xs hover:bg-royal-blue-hover">
+                  <span>Send</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL: Extracted Lead Information -->
+          <aside id="panel-lead-info" class="hidden lg:flex lg:col-span-3 bg-pure-white border border-border rounded-lg p-gutter-md flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-midnight">Extracted Lead Info</h2>
+                <span class="font-mono text-label-sm text-royal-blue">STRUCTURED</span>
+              </div>
+
+              <div id="extracted-fields" class="divide-y divide-border text-body-sm">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border">
+              <button type="button" onclick="openConfirmLeadModal()" class="h-11 w-full rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">
+                Review &amp; Submit Lead
+              </button>
+              <span class="font-body text-body-sm text-slate-gray text-center">Requires backend /api/leads verification</span>
+            </div>
+          </aside>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Chatbot Management Settings Modal (Separate from customer-facing chat) -->
+  <div id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-lg bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h3 id="settings-title" class="font-headline text-title-lg text-midnight">Chatbot Management Controls</h3>
+        <button type="button" onclick="closeSettingsModal()" aria-label="Close settings" class="w-9 h-9 rounded border border-border inline-flex items-center justify-center text-slate-gray hover:text-midnight">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex items-center justify-between p-gutter-sm rounded bg-cloud-white border border-border">
+          <span class="font-body text-label-md text-midnight">Enable AI Chatbot Widget</span>
+          <input type="checkbox" checked class="rounded text-royal-blue focus:ring-royal-blue">
+        </label>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="welcome-editor" class="font-body text-label-md text-midnight">Welcome Message</label>
+          <textarea id="welcome-editor" rows="3" class="px-gutter-md py-gutter-sm rounded border border-border text-body-sm">Hello! Welcome to OMRAYA. I&#39;m your property inquiry assistant. I can help understand what you&#39;re looking for and collect your requirements so the right team can assist you.</textarea>
+        </div>
+        <label class="flex items-center justify-between p-gutter-sm rounded bg-cloud-white border border-border">
+          <span class="font-body text-label-md text-midnight">Require Consent Before Lead Capture</span>
+          <input type="checkbox" checked class="rounded text-royal-blue focus:ring-royal-blue">
+        </label>
+        <label class="flex items-center justify-between p-gutter-sm rounded bg-cloud-white border border-border">
+          <span class="font-body text-label-md text-midnight">Allow Human Agent Handoff Requests</span>
+          <input type="checkbox" checked class="rounded text-royal-blue focus:ring-royal-blue">
+        </label>
+        <button type="button" onclick="closeSettingsModal(); showToast(&#39;Chatbot settings saved.&#39;)" class="h-11 rounded bg-royal-blue text-on-royal-blue font-body text-label-md hover:bg-royal-blue-hover">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lead Submission Confirmation Modal -->
+  <div id="confirm-lead-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-lead-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-midnight/70">
+    <div class="w-full max-w-md bg-pure-white border border-border rounded-lg shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h3 id="confirm-lead-title" class="font-headline text-title-lg text-midnight">Confirm &amp; Create Lead</h3>
+      <p class="font-body text-body-sm text-slate-gray">Review extracted requirements before submitting to the OMRAYA Lead Pipeline.</p>
+      <div id="confirm-summary" class="p-gutter-md rounded bg-cloud-white border border-border text-body-sm flex flex-col gap-gutter-xs"></div>
+      <label class="flex items-start gap-gutter-xs text-body-sm text-midnight">
+        <input id="lead-consent-cb" type="checkbox" class="mt-1 rounded-sm border-border text-royal-blue">
+        <span>Customer has consented to property inquiry follow-up.</span>
+      </label>
+      <div class="flex gap-gutter-sm">
+        <button type="button" onclick="closeConfirmLeadModal()" class="flex-1 h-10 rounded border border-border text-label-md">Cancel</button>
+        <button type="button" onclick="submitLeadToApi()" class="flex-1 h-10 rounded bg-royal-blue text-on-royal-blue text-label-md">Submit Lead</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded-md bg-deep-navy text-on-deep-navy shadow-xl font-body text-body-sm border border-navy-border"></div>
+
+  <script>
+    const WELCOME_MSG = "Hello! Welcome to OMRAYA. I'm your property inquiry assistant. I can help understand what you're looking for and collect your requirements so the right team can assist you.";
+
+    const conversations = [
+      {
+        id: 'c1',
+        visitor: 'Visitor #4821',
+        preview: "Hello! Welcome to OMRAYA. I'm your property...",
+        time: 'Just now',
+        dateGroup: 'TODAY',
+        status: 'Active',
+        leadCaptured: false,
+        messages: [
+          { sender: 'AI', text: WELCOME_MSG, time: '10:12 GST' }
+        ],
+        extracted: {
+          name: 'Not Provided', phone: 'Not Provided', email: 'Not Provided',
+          customerType: 'Not Provided', propertyType: 'Not Provided', location: 'Not Provided',
+          budget: 'Not Provided', bedrooms: 'Not Provided', purpose: 'Not Provided',
+          timeline: 'Not Provided', financing: 'Not Provided'
+        }
+      },
+      {
+        id: 'c2',
+        visitor: 'Ahmed Khan',
+        preview: 'Personal use via mortgage, ideally moving within 3 months.',
+        time: '09:13 GST',
+        dateGroup: 'TODAY',
+        status: 'Lead Captured',
+        leadCaptured: true,
+        messages: [
+          { sender: 'AI', text: WELCOME_MSG, time: '09:11 GST' },
+          { sender: 'USER', text: "I'm looking to buy.", time: '09:12 GST' },
+          { sender: 'USER', text: '2BR apartment in Dubai Marina, budget AED 1.5M–2M, balcony and parking.', time: '09:12 GST' },
+          { sender: 'AI', text: 'Thank you, Ahmed! Are you purchasing for personal use or investment, and with cash or mortgage?', time: '09:12 GST' },
+          { sender: 'USER', text: 'Personal use via mortgage, ideally moving within 3 months.', time: '09:13 GST' }
+        ],
+        extracted: {
+          name: 'Ahmed Khan', phone: '+971 50 742 8810', email: 'ahmed.khan@dubaiholdings.ae',
+          customerType: 'Buyer', propertyType: 'Apartment', location: 'Dubai Marina',
+          budget: 'AED 1.5M–2M', bedrooms: '2', purpose: 'Personal Use',
+          timeline: 'Within 3 Months', financing: 'Mortgage'
+        }
+      },
+      {
+        id: 'c3',
+        visitor: 'Sadia Rahman',
+        preview: 'Can I speak with a Palm Jumeirah specialist?',
+        time: 'Yesterday',
+        dateGroup: 'WEEK',
+        status: 'Agent Requested',
+        leadCaptured: false,
+        messages: [
+          { sender: 'AI', text: WELCOME_MSG, time: 'Yesterday' },
+          { sender: 'USER', text: 'Can I speak with a Palm Jumeirah specialist?', time: 'Yesterday' },
+          { sender: 'AI', text: 'I have recorded your request for a specialist and preserved your conversation history for our agency team.', time: 'Yesterday' }
+        ],
+        extracted: {
+          name: 'Sadia Rahman', phone: '+971 55 301 9912', email: 'Not Provided',
+          customerType: 'Buyer', propertyType: 'Villa', location: 'Palm Jumeirah',
+          budget: 'Not Provided', bedrooms: 'Not Provided', purpose: 'Not Provided',
+          timeline: 'Not Provided', financing: 'Not Provided'
+        }
+      },
+      {
+        id: 'c4',
+        visitor: 'Visitor #4790',
+        preview: 'Looking for a 1BR rental in Business Bay.',
+        time: '2 days ago',
+        dateGroup: 'WEEK',
+        status: 'Awaiting Customer',
+        leadCaptured: false,
+        messages: [
+          { sender: 'AI', text: WELCOME_MSG, time: '2d ago' },
+          { sender: 'USER', text: 'Looking for a 1BR rental in Business Bay.', time: '2d ago' },
+          { sender: 'AI', text: 'What is your annual rental budget range in AED and preferred move-in date?', time: '2d ago' }
+        ],
+        extracted: {
+          name: 'Not Provided', phone: 'Not Provided', email: 'Not Provided',
+          customerType: 'Tenant', propertyType: 'Apartment', location: 'Business Bay',
+          budget: 'Not Provided', bedrooms: '1', purpose: 'Not Provided',
+          timeline: 'Not Provided', financing: 'Not Provided'
+        }
+      }
+    ];
+
+    let activeConvId = 'c1';
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Lead Captured' || status === 'Completed') return 'bg-success-tint text-on-success-tint';
+      if (status === 'Agent Requested' || status === 'Awaiting Customer') return 'bg-warning-tint text-on-warning-tint';
+      return 'bg-cyan-tint text-on-cyan-tint';
+    }
+
+    function renderConvList() {
+      const q = document.getElementById('conv-search').value.toLowerCase();
+      const st = document.getElementById('conv-status-filter').value;
+      const dt = document.getElementById('conv-date-filter').value;
+
+      const filtered = conversations.filter((c) => {
+        if (st !== 'ALL' && c.status !== st) return false;
+        if (dt !== 'ALL' && c.dateGroup !== dt) return false;
+        if (q && !c.visitor.toLowerCase().includes(q) && !c.preview.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById('conv-list-items');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-gutter-lg text-center text-body-sm text-slate-gray">No conversations match your filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((c) => {
+        const isActive = c.id === activeConvId;
+        return `
+          <button type="button" onclick="selectConversation('${c.id}')" class="w-full text-left p-gutter-md flex flex-col gap-gutter-xs transition-colors ${isActive ? 'bg-blue-tint' : 'bg-pure-white hover:bg-cloud-white'}">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-label-md ${isActive ? 'text-on-blue-tint' : 'text-midnight'}">${c.visitor}</span>
+              <span class="font-mono text-label-sm ${isActive ? 'text-on-blue-tint' : 'text-slate-gray'}">${c.time}</span>
+            </div>
+            <p class="font-body text-body-sm ${isActive ? 'text-on-blue-tint' : 'text-slate-gray'} truncate">${c.preview}</p>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm ${getStatusBadgeClass(c.status)}">${c.status}</span>
+              ${c.leadCaptured ? '<span class="font-mono text-label-sm text-on-success-tint">LEAD SAVED</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderChatAndLead() {
+      const conv = conversations.find((c) => c.id === activeConvId);
+      if (!conv) return;
+
+      document.getElementById('chat-visitor-name').textContent = conv.visitor;
+      const badge = document.getElementById('chat-status-badge');
+      badge.textContent = conv.status;
+      badge.className = `px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm ${getStatusBadgeClass(conv.status)}`;
+
+      const msgBox = document.getElementById('chat-messages');
+      msgBox.innerHTML = conv.messages.map((m) => {
+        if (m.sender === 'AI') {
+          return `
+            <div class="p-gutter-md rounded-lg bg-pure-white border border-border max-w-md shadow-sm">
+              <div class="flex items-center gap-gutter-xs mb-gutter-xs">
+                <span class="w-2 h-2 rounded-full bg-electric-cyan"></span>
+                <span class="font-mono text-label-sm text-royal-blue">OMRAYA AI · ${m.time}</span>
+              </div>
+              <p class="font-body text-body-md text-midnight">${m.text}</p>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-gutter-md rounded-lg bg-deep-navy text-on-deep-navy max-w-md self-end">
+            <div class="font-mono text-label-sm text-cyan-glow mb-gutter-xs">${conv.visitor.toUpperCase()} · ${m.time}</div>
+            <p class="font-body text-body-md text-on-deep-navy">${m.text}</p>
+          </div>
+        `;
+      }).join('');
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      const labels = [
+        ['Customer Name', conv.extracted.name],
+        ['Phone Number', conv.extracted.phone],
+        ['Email Address', conv.extracted.email],
+        ['Customer Type', conv.extracted.customerType],
+        ['Property Type', conv.extracted.propertyType],
+        ['Preferred Location', conv.extracted.location],
+        ['Budget Range', conv.extracted.budget],
+        ['Bedrooms', conv.extracted.bedrooms],
+        ['Purpose', conv.extracted.purpose],
+        ['Timeline', conv.extracted.timeline],
+        ['Financing', conv.extracted.financing]
+      ];
+
+      document.getElementById('extracted-fields').innerHTML = labels.map(([k, v]) => `
+        <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <span class="text-slate-gray">${k}</span>
+          <span class="${v === 'Not Provided' ? 'text-slate-gray italic' : 'text-midnight font-medium'} text-right">${v}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectConversation(id) {
+      activeConvId = id;
+      renderConvList();
+      renderChatAndLead();
+      if (window.innerWidth < 768) {
+        document.getElementById('panel-conv-list').classList.add('hidden');
+        document.getElementById('panel-chat').classList.remove('hidden');
+        document.getElementById('panel-chat').classList.add('flex');
+      }
+    }
+
+    function backToConvList() {
+      document.getElementById('panel-chat').classList.add('hidden');
+      document.getElementById('panel-chat').classList.remove('flex');
+      document.getElementById('panel-conv-list').classList.remove('hidden');
+    }
+
+    async function postChatMessage(text) {
+      const conv = conversations.find((c) => c.id === activeConvId);
+      if (!conv || !text.trim()) return;
+      conv.messages.push({ sender: 'USER', text: text.trim(), time: 'Now' });
+      conv.preview = text.trim();
+      renderConvList();
+      renderChatAndLead();
+
+      const typing = document.getElementById('typing-indicator');
+      typing.removeAttribute('hidden');
+      try {
+        const res = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conversationId: conv.id, message: text.trim() })
+        });
+        if (!res.ok) throw new Error('AI service unavailable');
+        const data = await res.json();
+        conv.messages.push({ sender: 'AI', text: data.reply, time: 'Now' });
+        if (data.extracted) Object.assign(conv.extracted, data.extracted);
+      } catch (_err) {
+        conv.messages.push({
+          sender: 'AI',
+          text: 'Live AI processing requires connecting /api/ai/chat. Your message has been preserved, or you can select Talk to an Agent for human assistance.',
+          time: 'Now'
+        });
+      } finally {
+        typing.setAttribute('hidden', '');
+        renderChatAndLead();
+      }
+    }
+
+    function sendQuickReply(text) {
+      postChatMessage(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      postChatMessage(val);
+    }
+
+    function requestHumanHandoff() {
+      const conv = conversations.find((c) => c.id === activeConvId);
+      if (!conv) return;
+      conv.status = 'Agent Requested';
+      conv.messages.push({
+        sender: 'AI',
+        text: 'Your request to speak with an agency advisor has been recorded with your conversation history. Our team will review and follow up based on advisor availability.',
+        time: 'Now'
+      });
+      renderConvList();
+      renderChatAndLead();
+      showToast('Human handoff request recorded and agency team notified.');
+    }
+
+    function openConfirmLeadModal() {
+      const conv = conversations.find((c) => c.id === activeConvId);
+      document.getElementById('confirm-summary').innerHTML = `
+        <div><strong>Visitor:</strong> ${conv.extracted.name}</div>
+        <div><strong>Property:</strong> ${conv.extracted.propertyType} · ${conv.extracted.location}</div>
+        <div><strong>Budget:</strong> ${conv.extracted.budget}</div>
+      `;
+      document.getElementById('confirm-lead-modal').removeAttribute('hidden');
+    }
+    function closeConfirmLeadModal() {
+      document.getElementById('confirm-lead-modal').setAttribute('hidden', '');
+    }
+
+    async function submitLeadToApi() {
+      if (!document.getElementById('lead-consent-cb').checked) {
+        showToast('Please confirm customer consent before submitting.');
+        return;
+      }
+      const conv = conversations.find((c) => c.id === activeConvId);
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conversationId: conv.id, ...conv.extracted, consent: true })
+        });
+        if (!res.ok) throw new Error();
+        conv.status = 'Lead Captured';
+        conv.leadCaptured = true;
+        closeConfirmLeadModal();
+        renderConvList();
+        renderChatAndLead();
+        showToast('Lead created and qualified.');
+      } catch (_err) {
+        closeConfirmLeadModal();
+        showToast('Connect /api/leads backend to persist and qualify captured leads.');
+      }
+    }
+
+    function openSettingsModal() { document.getElementById('settings-modal').removeAttribute('hidden'); }
+    function closeSettingsModal() { document.getElementById('settings-modal').setAttribute('hidden', ''); }
+    function openMobileLeadDrawer() { showToast('Lead Info panel is visible on desktop; expand on tablet/mobile.'); }
+
+    ['conv-search', 'conv-status-filter', 'conv-date-filter'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderConvList);
+      document.getElementById(id).addEventListener('change', renderConvList);
+    });
+
+    function openMobileSidebar() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').removeAttribute('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').setAttribute('hidden', '');
+    }
+    let desktopCollapsed = false;
+    function toggleDesktopSidebar() {
+      desktopCollapsed = !desktopCollapsed;
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('w-[250px]', !desktopCollapsed);
+      sb.classList.toggle('w-[72px]', desktopCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach((el) => el.toggleAttribute('hidden', desktopCollapsed));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.setAttribute('hidden', ''), 3000);
+    }
+
+    renderConvList();
+    renderChatAndLead();
+  </script>
+
+
+</body></html>
